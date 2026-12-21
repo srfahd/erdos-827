@@ -243,7 +243,7 @@ force a large fraction of triangles to have a heavy vertex at
 any one fixed admissible pair of parameters. The exact ties
 supply information absent from that test.
 
-The script `experiments/jets.py` checks the Jacobian,
+The script `experiments/radiusjets.py` checks the Jacobian,
 the exponent margins and small instances of the truncated
 multiplication map. The estimates for growing $d$ are analytic.
 
