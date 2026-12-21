@@ -347,3 +347,40 @@ The per-block bound from the number of circles alone is $O(k^5)$, already
 weaker than the incidence theorem. An improvement must exploit the
 compatibility of the different circles and the absence of rainbow
 subsets together.
+
+### Return to the growth and evaluation bounds
+
+A repeat GitHub search for “distinct circumradii” still points to
+Ranbaixin's lower bound, the rich-circle transfer and the projects
+listed in PRIOR-ART.md. The three receipt URLs do not yet display a
+public review. This is not a verdict.
+
+The block argument alone stalls. In the range $n\gg k^4$, if a fixed
+point belongs to many six-point conflicts then witnesses on a random
+block rarely overlap. Given one support of five other points, there are
+$O(n^{4-i})$ further supports sharing exactly $1\le i\le4$ of those
+points, by completing the last triangle. The conditional expectation of
+such overlaps in a block of size $O(k)$ is $O(k^4/n)$. Thus having many
+blocks with several witnesses need not improve the count by itself.
+Also, a Sidon subset need not be rainbow. In each positive six-point
+query of contacts.py, all 15 distances are distinct.
+
+Three candidates are now under investigation.
+
+* Exchange one point of a maximum rainbow subset to construct all
+  obstructions in one round from at most $2(k-1)$ anchors. The delicate
+  case is a conic component for two bases sharing an endpoint.
+* Use a partition of the eight endpoint coordinates after thickening
+  incidences. Preserve the diagonal term as a function of actual list
+  occupancy. Aim for a polylogarithmic loss in place of arbitrary
+  $k^\varepsilon$.
+* To test a whole table, build a bad set recursively from a half-size
+  subset. Keep candidates with large disjoint-conflict degree. Calibrate
+  the filter by the minimum edge count already computed at a smaller
+  size. The key new estimate needed is for arbitrary candidate pivots,
+  which can have collinear and concyclic subsets even when the anchors
+  are in general position.
+
+Next step: check these proofs separately, including the geometric
+exceptions and the actual cost of testing a negative instance.
+
