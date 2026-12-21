@@ -54,6 +54,14 @@ fibres. On the lower-bound side,
 obtained $k^2\exp(-4\sqrt{(\log 2)\log k}-O(\log\log k))$. We use short
 translations in a lattice shell to reduce that loss to a logarithmic factor.
 
+## Reading the note
+
+The two proofs are independent. In the first, the critical point is the
+multiplicity table in Section 2. A comparison curve may occur many times,
+but a component occurring often belongs to a smaller family. Section 3
+uses this trade-off before the partition argument in Sections 4–5.
+The second proof uses only elementary geometry, probability and counting.
+
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed the arguments,
 wrote the note and code, and performed the internal checks at Fahd Afwallah's
 request. There has been no human referee review or formal verification of this note.

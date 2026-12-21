@@ -1,0 +1,67 @@
+"""Build the note. Requires Pandoc 3.15 on PATH. See README for packages."""
+from io import BytesIO
+from pathlib import Path
+import subprocess
+
+from pypdf import PdfReader, PdfWriter
+from reportlab.pdfgen.canvas import Canvas
+import typst
+
+ROOT = Path(__file__).resolve().parent
+SOURCES = ("overview.md", "incidences.md", "construction.md")
+TITLE = "Distinct circumradii in the plane"
+STYLE = r"""
+#set page(paper: "a4", margin: (x: 25mm, y: 24mm))
+#set text(font: "Libertinus Serif", size: 11.6pt, fill: rgb("#161e29"), lang: "en")
+#set par(leading: 0.70em, justify: true, spacing: 0.86em)
+#show link: set text(fill: rgb("#00655d"))
+#show heading.where(level: 1): set text(size: 19pt, fill: rgb("#112f48"))
+#show heading.where(level: 2): set text(size: 14pt, fill: rgb("#112f48"))
+#set table(stroke: (x,y) => (bottom: 0.35pt + rgb("#cadae1")),
+           inset: (x: 8pt, y: 4pt))
+#show table: set text(size: 10pt)
+"""
+
+
+def typeset(source):
+    md = (ROOT / source).read_text(encoding="utf-8")
+    return subprocess.run(
+        ["pandoc", "-f", "markdown", "-t", "typst", "--wrap=none"],
+        input=md, text=True, capture_output=True, check=True
+    ).stdout
+
+
+def page_furniture(width, height, index, pages):
+    stream = BytesIO()
+    canvas = Canvas(stream, pagesize=(width, height), invariant=1)
+    canvas.setStrokeColorRGB(.73, .79, .82)
+    canvas.setLineWidth(.55)
+    canvas.line(71, height-47, width-71, height-47)
+    canvas.setFillColorRGB(.09, .25, .34)
+    canvas.setFont("Helvetica-Bold", 8)
+    canvas.drawString(71, height-39, "DISCRETE GEOMETRY    /    827  +  831")
+    canvas.setFont("Helvetica", 8)
+    canvas.drawRightString(width-71, height-39, "RESEARCH NOTE     •     DECEMBER 2026")
+    canvas.drawString(71, 37, "Fahd Afwallah     /     " + TITLE)
+    canvas.drawRightString(width-71, 37, f"{index}    /    {pages}")
+    canvas.save()
+    return PdfReader(stream).pages[0]
+
+
+def main():
+    sections = [typeset(s) for s in SOURCES]
+    body = STYLE + "\n#pagebreak(weak: true)\n".join(sections)
+    pdf = PdfReader(BytesIO(typst.compile(body.encode(), timestamp=1797811200)))
+    output = PdfWriter(clone_from=pdf)
+    output.add_metadata({"/Title": TITLE, "/Author": "Fahd Afwallah"})
+    for i, page in enumerate(output.pages, 1):
+        page.merge_page(page_furniture(float(page.mediabox.width),
+                                       float(page.mediabox.height), i, len(pdf.pages)))
+    path = ROOT / "output" / "pdf" / "circumradii.pdf"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    output.write(path)
+    print(f"{len(pdf.pages)} pages written to {path}")
+
+
+if __name__ == "__main__":
+    main()

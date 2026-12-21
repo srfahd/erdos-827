@@ -125,7 +125,8 @@ closure of the affine Zariski closure preserves the dimension.
 Let $B_G$ be the fibre of **quadruples** over $[G]$. This fibre is defined
 before selecting $P$. Split the nonempty fibres into three classes
 according to their real dimension. The following table gives bounds on
-the family dimension $s$ and on the number of quadruples from $P$.
+the family dimension $s$ and, for $\Gamma$ as at the start of Section 2,
+on the number of quadruples from $P$.
 
 | Dimension of $B_G$ | $s$ | Multiplicity |
 |:---|---:|:---|
@@ -164,12 +165,12 @@ I\ll_\zeta n^{s/q}M^{1-1/q+\zeta}
         +n^{2/3}M^{2/3}+n+M.
 $$
 
-One can enlarge a lower dimensional family to the stated dimension by
-a union with a fixed projective linear space. Alternatively the bound
-is applied to each fixed family separately.
+We can enlarge a lower dimensional family to the stated dimension by
+a union with a fixed projective linear space. Sharir–Zahl, Section 3.4,
+explicitly allows reducible parameter varieties.
 
 **Weighted estimate.** Select any collection of $O(n^{2.70})$ distinct
-ordered quadruples of distinct endpoints. The total number of incidences
+ordered quadruples of distinct endpoints in $P$. The total number of incidences
 of $P$ with their comparison curves, counting each quadruple separately,
 is $O_\varepsilon(n^{3+\varepsilon})$.
 
@@ -249,8 +250,8 @@ It is nonzero because evaluations anywhere in the plane span the dual
 of the polynomial space, as no nonzero polynomial vanishes everywhere.
 Algebraic independence therefore suffices even though $f$ has real coefficients.
 
-Omit from the count any triple whose base endpoint has its copy on the partition
-wall, at cost $O(tn^2)$. We do not exclude pivot points on this account.
+Omit any ordered triple if either base endpoint has its copy on the
+partition wall, at cost $O(tn^2)$. We do not exclude pivot points on this account.
 Assign every remaining base endpoint the component containing its copy.
 
 **Occupied groups.** For a fixed $x$ the number of groups is
@@ -284,14 +285,14 @@ each with at most one further point of $P$. There are only constantly
 many choices for the ordering and the common endpoint.
 
 For disjoint bases the total number of candidate ordered quadruples,
-**over all pivots together**, is
+**over all pivots together**, is bounded above by
 
 $$
 \left(\sum_i n_i^2\right)^2
     \ll n^4/t^2=n^{2.70}
 $$
 
-as an upper bound, where $n_i$ denotes the population of cell $i$.
+where $n_i$ denotes the population of cell $i$.
 Here $a,c$ share a cell and $b,d$ share a cell. Each original pivot giving
 equality lies on the comparison curve of that quadruple. Section 3 therefore
 bounds the whole sum of squares by $O_\varepsilon(n^{3+\varepsilon})$.
@@ -355,6 +356,6 @@ $$
 n_k\ll_\eta k^{200/41+\eta}.
 $$
 
-The energy and sampling steps do not give an exact threshold. The
+This last step is the standard random deletion argument. It does not give an exact threshold. The
 superlinear estimate for $h(n)=\min_P h_P$ likewise leaves its order
 of growth undetermined.
