@@ -219,6 +219,59 @@ the number of different local tests, since the current bound
 can absorb only a small power loss. Even an unrestricted upper
 power gain would still leave the lower-bound gap.
 
+### Further tests outside the submission
+
+The [sixteen-copy example](notes/restriction.md) tests the need
+to recompute the metric. Place product sets with interleaved
+digit exponents at the centers of a four by four grid. On the
+whole sample every ball at radius $1/t$ has size $O(n/t^2)$
+for $1\ll t\le\sqrt n/4$, because two exterior probe groups
+detect intermediate rows and columns. Inside one copy of size
+$N=n/16$, sample the triangles again using just that copy. Now
+every ball has size $\gg N/t^{3/2}$ at the small polynomial
+scales of the theorem. A degree-four determinant can keep the
+same leading term after more than half of the two words are
+changed. The exceptional determinants require at least two
+prefix collisions. This rules out a direct argument by heavy
+points on the whole sample alone. It leaves the method on
+induced subsets viable.
+
+The [variable distances note](notes/variable.md) separates
+prefix length from geometric depth in the binary proof. It
+controls both ratios of prefix counts and populations on
+the selected intervals. It covers the fourth-power pattern
+in the single-copy example. The argument still requires
+nontrivial mass at arbitrarily small positive fractions of
+the log-distance range, with a vanishing fraction as the
+geometric depth goes to zero. Both working notes received
+independent adversarial AI reviews. We corrected the two
+intermediate exponents for variable depths and confined
+the whole-sample claim to an upper bound on ball sizes.
+
+The [finite checks](experiments/restriction.py) found 68 zero
+determinants among 1,820 quadruples in an exact, unperturbed
+two-digit example, all with at least two prefix collisions.
+They checked 24,576 strict exterior probe comparisons and the
+multiset property up to four terms for $d=4,10,24$. These
+examples do not serve as general-position witnesses.
+
+**Next step.** For four labels $a,x,b,z$ in the complex plane,
+test separation by the angle modulo $\pi$ of
+$(x-a)(b-z)/((x-z)(b-a))$. The magnitude of its gradient at
+label $i$ is the product of the two opposite diagonal lengths
+divided by $\prod_{j\ne i}|p_i-p_j|$, with the diagonals taken
+in the order of the four factors around the cycle. Test this
+first on a balanced tree with four children at each step
+forming a uniformly nondegenerate parallelogram. For each of
+the three independent sampled labels freeze the prefixes until
+its nearest neighbor separates. Try to show that at least one
+remaining digit per level changes the angle by a controlled
+amount, and bound the simultaneous cancellations by counting
+choices on the three trees at the same effective scale. Prove
+such a bound or identify which distribution of separation
+depths defeats it before applying this to larger branching.
+This last proposal has not been verified.
+
 ## Distance scales and conditional ranks · 21 December 2026
 
 [Distance scales](annuli.md) · [PDF](output/pdf/annuli.pdf) · [Checks](experiments/annuli.py)
