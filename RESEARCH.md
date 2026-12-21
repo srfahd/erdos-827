@@ -25,13 +25,55 @@ all 128 tracked files matched the public archive, all 22 PDFs rebuilt
 byte for byte and the regression suite passed from the extracted
 archive. These checks do not certify the proofs.
 
-**Next step.** The semidefinite test in §5 of the projection note
-succeeds fractionally above a precise transition. Add moments for
-triples, requiring that conditional on choosing $x$ the pairs
-$(y,z)$ with $x+y-z$ also selected be forbidden for four distinct
-vertices. Test whether a uniform second moment matrix can extend
-to these constraints. An actual Sidon set would satisfy all of
-them. Feasibility at second order alone gives no such extension.
+**Next step.** The attempt to extend pair moments has produced
+local distributions through every level $k^\alpha$ with
+$\alpha<1/2$, but the constructed family fails conditional
+covariance positivity. Test a new fourth-moment matrix indexed
+by pairs, allowing disjoint near pairs and setting entries to
+zero on parallelograms. After centering at each vertex, the
+two perfect matchings of cross terms admit a Gram estimate.
+The unresolved terms are the products over a three-edge path
+or four-cycle across the two pairs. A direct row bound loses
+a factor $k^{o(1)}$ that need not tend to zero.
+
+## Local selection laws · 21 December 2026
+
+[Proof](local.md) · [PDF](output/pdf/local.pdf) · [Exact checks](experiments/local.py)
+
+This follow-up to §5 of the projection note does not improve the
+unrestricted threshold. Above the fractional transition it extends
+the pair moments to consistent laws on every set of size at most
+$\lfloor k^\alpha\rfloor$ for any fixed $0<\alpha<1/2$.
+The conditional size equations and individual difference bounds
+survive. The full unconditional covariance is positive semidefinite.
+The particular family constructed here admits no global extension.
+
+* A first correction at the top level, summed over all pairs with
+  a direct sup norm estimate, lost two extra powers of the level.
+  It only gave $\alpha<1/4$. The proof instead uses a norm on the
+  first and second projections of a pair function. A conditional
+  fourth moment estimate allows clipping and geometric correction.
+* The original Lipschitz cutoff error $O(B/D)$ was too large for
+  the required far-pair cap. We localized the Gram part by the
+  normalized overlap of a ball with itself. Keeping the exact
+  smoothed cutoff makes the remaining additive errors
+  $k^{-1+o(1)}$. This is separate from the relative errors on the
+  diagonal and near-pair terms.
+* The constructed laws allow at most one chosen near pair locally.
+  Their unconditional moment matrix must assign total ordered
+  mass $\gg k2^d$ to near pairs by another ball test. Conditioning
+  on a single such pair of positive probability contradicts
+  positive semidefiniteness of the full conditional covariance.
+  Section 4 also limits any lift with that extra restriction to
+  $t=O(\sqrt{k/2^d})$. This restriction is auxiliary.
+* Independent adversarial passes checked the charge normalization,
+  radialization, all four multigraph estimates, repeated labels,
+  cutoff errors and conditioned sums. The pair normalization uses
+  $n^{t-2}/(n-2)_{t-2}$ with two fixed labels. The finite check
+  uses two disjoint squares in five dimensions and a known
+  five-element Sidon law. It checks all 1,697 assignments up to
+  size four, along with the independent-label projection on all
+  64 ordered rows. This example tests identities, not the limit.
 
 ## Projection kernels and the semidefinite transition · 21 December 2026
 

@@ -39,6 +39,12 @@ and the exact general values remain open.
   the transition for a semidefinite relaxation of Sidon selection
   on typical lattice shells. A feasible fractional solution need
   not give an actual subset.
+* [Local distributions](local.md) · [PDF](output/pdf/local.pdf).
+  Above that transition, consistent Sidon selection laws on up
+  to $k^\alpha$ indices exist for every fixed $0<\alpha<1/2$.
+  They satisfy the size and difference constraints under local
+  conditioning. The family we construct cannot come from a global
+  law, as shown by a second moment obstruction.
 * [Nested partitions](nested.md). At each scale count compatible
   cells of positions and motions together. This gives
   $\sum_R m_R^2\ll n^{6-212/205}(\log(2n))^C$ for the numbers
@@ -103,6 +109,7 @@ The proofs use analytic bounds. Arb independently encloses the scalar
 constants in the angular theorem.
 
 ~~~sh
+python3 -B experiments/local.py
 python3 -B experiments/projection.py
 python3 -B experiments/nested.py
 python3 -B experiments/moreno.py

@@ -102,3 +102,4 @@ if __name__ == "__main__":
     build(("rigidity.md",), "Product rigidity for circumradius comparisons", "rigidity.pdf")
     build(("nested.md",), "Nested partitions for distinct circumradii", "nested.pdf")
     build(("projection.md",), "Projection kernels and distinct circumradii", "projection.pdf")
+    build(("local.md",), "Local distributions on a lattice shell", "local.pdf")
