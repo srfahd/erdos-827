@@ -5,16 +5,49 @@
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
 remains open. A [Fourier bound](frequency.md) replaces the coefficient
 $0.23127049\ldots$ in the earlier lower estimate by $0.27109547\ldots$.
-The [upper estimate](scales.md) gives exponent $2725/562$. These
+The [upper estimate](motions.md) now gives exponent $455/94$ up to logarithmic factors. These
 are partial results. The two sides are far apart.
 
-**Next step.** Check whether the loss in the simultaneous path
-argument can be reduced by partitioning the two ordered pairs of
-endpoints separately, using a common time interval for both
-motions. A useful test is whether the label of the product chamber
-can be held fixed on each subproblem while the lists of admissible
-pivots shrink at successive stages. A gain in a single factor is
-insufficient if the cost of the new sublists cancels it.
+**Next step.** The new motion argument iterates until the mass of
+one endpoint class is about $N/D$. A path obstruction of constant
+degree can then meet enough fine cells to exhaust that class.
+Try bounding how often the *same* obstruction can be nearly
+extremal for many different pivot lists, or replacing the path
+choices by a single partition adaptive to those lists. On the
+lower side a genuine further gain must leave at least one of the
+tested families or use integrality beyond pair energy.
+
+## Repeated motions · 21 December 2026
+
+[Proof](motions.md) · [PDF](output/pdf/motions.pdf) · [Tests](experiments/motions.py)
+
+The new bounds are $h(n)\gg n^{94/91}(\log(2n))^{-A}$ and
+$n_k\ll k^{455/94}(\log(2k))^{91(A-1)/94}$ for an absolute $A$.
+The exponent falls from $2725/562$ to $455/94$.
+The logarithmic constant is not optimized.
+
+* The two endpoints now each have their own positive time
+  density. Its integral is set to one by interpolation between
+  consecutive ordered roots of a projection polynomial.
+  If the desired integral occurs exactly on a root, use a
+  slightly larger parameter and shorten the horizontal interval.
+* Choosing a single good path pair per quadruple would destroy
+  the product structure at the next round. Instead, a whole
+  product of chambers gives one new list of pivots. A pointwise
+  identity preserves total weight in the retained products and
+  the two retries. The product of successive degrees reaches
+  $D^{1/4}$ up to losses whose tails are summable.
+* Two internal reviews checked the recursion, the polynomial
+  projection lemma, its multiplicity calculation and the endpoint
+  error. We made the terminal scale explicit and checked the root
+  mass by Cauchy–Schwarz. The exact test checks the power
+  balances and 79,998 terminal states of a finite model of the
+  recurrence. This does not verify the geometry by computation.
+* The proof continues to use the earlier geometric inputs.
+  The [site review of the earlier path note](https://erdosproblemaday.com/submission/cdvk4f)
+  did not verify the path lemma, and the [site review of the filter](https://erdosproblemaday.com/submission/hw549x)
+  left the mixed estimate and recursion unchecked. Both statements
+  are documented here so the dependencies are visible.
 
 ## Fourier method, conjugate metrics and arithmetic · 21 December 2026
 
@@ -28,6 +61,14 @@ insufficient if the cost of the new sublists cancels it.
   checked the shell density, short vectors, conditioning and
   projection. We made the tolerance and range of the tangent
   estimate explicit.
+* [Optimality for a class of Fourier tests](nash.md). The sharp
+  Nash inequality bounds the Laplace transform of the mass in a
+  small ball by heat flow. This gives a matching obstruction
+  for squares of transforms of nonnegative functions, even when
+  the dimension and thickness vary. A second argument uses
+  Rudin's decomposition for the fixed spectral support condition.
+  The reviewer checked the normalization, the two ranges for the
+  dimension and the closed support assumption.
 * **Failed route.** Reweighting the shifts in the previous radial
   proof cannot achieve the new coefficient on typical shells.
   The [obstruction](barrier.md) applies to all probability weights,
@@ -52,6 +93,12 @@ insufficient if the cost of the new sublists cancels it.
   bound used the extension note with $W=n^{2.65}$. The reviewer
   found a shorter argument using only Sharir–Zahl Lemma 3.1 and
   the elementary component multiplicity estimate.
+* [Alternative proof](pencils.md). Two comparisons sharing an
+  irreducible conic require special directions or a translation.
+  This removes the incidence estimate from the exceptional cases
+  and gives $T(L)\ll n^2 L^{2/3}$ at all relevant scales.
+  [Exact identities](experiments/pencils.py) cover the conic
+  remainders and the expansion for parallel bases.
 * [Arithmetic proof](arithmetic.md). Under the explicitly stated
   genus-five uniformity input U5, the threshold is
   $O_D(k^{15/4}(\log(2k))^{-3/4})$ for bounded individual degree.

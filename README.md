@@ -10,11 +10,75 @@ means no three collinear and no four concyclic.
 
 ## Current bounds for arbitrary point sets
 
+[**Fourier lower bound**](output/pdf/frequency.pdf) · [**Repeated motions**](output/pdf/motions.pdf) · [**Limits of translations**](output/pdf/barrier.pdf) · [**Metric degrees**](output/pdf/descent.pdf) · [**Arithmetic bounds**](output/pdf/arithmetic.pdf)
+
+For natural logarithms and some absolute $A$ the current estimates are
+
+$$
+ \liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
+ \ge \frac{64}{e^4}\frac{(6/e)^{3/2}}{8\sqrt\pi}
+ =0.2710954794\ldots ,
+$$
+
+$$
+ n_k\ll k^{455/94}(\log(2k))^{91(A-1)/94},\qquad
+ h(n)\gg n^{94/91}(\log(2n))^{-A}.
+$$
+
+Here $h(n)$ is the least number of distinct circumradii on
+$n$ points in general position, [problem 831](https://www.erdosproblems.com/831).
+The upper exponent for $n_k$ is about **4.84043**. The sharp order
+and the exact general values remain open.
+
+* [Fourier proof](frequency.md). The order and random lattice
+  construction come from [Ranbaixin](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md).
+  The square of a Fourier transform improves the previous
+  coefficient by a factor $64/e^4$. The proof takes three pages.
+  It is independent of the upper estimates and of the arithmetic
+  input below.
+* [Nash inequality](nash.md) and [translation tests](barrier.md).
+  These identify limits of two methods of proof. Neither bounds
+  the true size of the largest Sidon subset of every shell.
+* [Repeated motions](motions.md). Parametrizing two endpoint
+  paths independently by time makes it possible to repeat the
+  comparison using a smaller list of pivots. The proof uses
+  [the planar lemma](paths.md), [its refinement](scales.md),
+  [the derivative argument](tangent.md) and [the transfer](filter.md).
+* [Three metrics](three.md) leaves joint degree at most two at
+  $n\ge C_\epsilon k^{95/34+\epsilon}$. [Two forms](two.md)
+  forces both normalized metric coefficients to belong to the
+  field of input coordinates when
+  $n\ge C k^{10/3}(\log(2k))^{-2/3}$ if there is no rainbow
+  $k$-subset. [An alternative algebraic proof](pencils.md)
+  extends the comparison estimate to every partition scale.
+* [Arithmetic bounds](arithmetic.md). In polynomial-size integer
+  boxes up to similarity, $O(k^3/\log(2k))$ points suffice.
+  On any fixed-degree curve the bound is
+  $O(k^{10/3}(\log(2k))^{-2/3})$. Separately, under the uniform
+  genus-five input U5 stated in the paper, individual degree at
+  most $D$ gives $O_D(k^{15/4}(\log(2k))^{-3/4})$ with no
+  height restriction. We have not replayed the external Lean proof.
+
+The tests below check identities, exponents, finite examples and
+sample histories. The table of convergence in the Fourier test
+uses floating point. The proofs use analytic bounds.
+
+~~~sh
+python3 -B experiments/motions.py
+uv run --with sympy==1.14.0 python -B experiments/frequency.py
+uv run --with sympy==1.14.0 python -B experiments/three.py
+uv run --with sympy==1.14.0 python -B experiments/two.py
+uv run --with sympy==1.14.0 python -B experiments/pencils.py
+uv run --with sympy==1.14.0 python -B experiments/arithmetic.py
+~~~
+
+## Earlier bounds and the six-point Sidon theorem
+
 [Consolidated submission p439nn](SUBMISSION.md) is in the review queue.
 
 [**General bounds**](output/pdf/bounds.pdf) · [**Six-point selection**](output/pdf/sidon.pdf) · [**Arithmetic restrictions**](output/pdf/fields.pdf) · [Previous path lemma](output/pdf/paths.pdf)
 
-For natural logarithms the new estimates are
+That submission gave
 
 $$
 \liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
@@ -103,7 +167,9 @@ uv run --with sympy==1.14.0 python -B experiments/metrics.py
 
 ## A smaller exponent for the upper bound
 
-[Submission cdvk4f](SUBMISSION.md) is in the queue for review.
+The [site review of cdvk4f](https://erdosproblemaday.com/submission/cdvk4f)
+marked this unverified. It checked the arithmetic and left the path
+lemma and the comparison estimate unchecked.
 
 [**Combined paper with path lemma**](output/pdf/paths.pdf) · [Application](tangent.md) · [Path lemma](paths.md) · [Arithmetic checks](experiments/tangent.py)
 
@@ -135,8 +201,10 @@ python3 -B experiments/tangent.py
 
 ## Lower bounds on one rectangular hyperbola
 
-The [submission y4dv9r](SUBMISSION.md) entered the review queue on
-21 December 2026. A verdict is pending.
+The [site review of y4dv9r](https://erdosproblemaday.com/submission/y4dv9r)
+marked this verified after independent numerical checks of the
+constructions. It limits the eight-point check to the combinatorics.
+The review was automated.
 
 [**Read the six-page paper**](output/pdf/hyperbola.pdf) · [Proof and certificates](hyperbola.md) · [Reproduction guide](experiments/SCAN.md)
 
@@ -187,8 +255,9 @@ python3 -B experiments/multiplicity.py
 
 ## Earlier upper bounds and reconstruction
 
-The [consolidated submission hw549x](SUBMISSION.md) is in the review
-queue. The site has not yet issued a verdict.
+The [site review of hw549x](https://erdosproblemaday.com/submission/hw549x)
+marked the consolidation unverified. The mixed estimate and recursive
+filter had not been read in that review.
 
 [**Counting possible extensions**](output/pdf/filter.pdf) · [**Single exchange**](output/pdf/exchange.pdf) · [Proof of the bounds](filter.md) · [Proof of the reconstruction](exchange.md)
 
@@ -381,7 +450,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the Sidon selection](output/pdf/sidon.pdf), [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the Fourier proof](output/pdf/frequency.pdf), [the shell obstruction](output/pdf/barrier.pdf), [the repeated motions paper](output/pdf/motions.pdf), [the degree reductions](output/pdf/descent.pdf), [the arithmetic bounds](output/pdf/arithmetic.pdf), [the Sidon selection](output/pdf/sidon.pdf), [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 

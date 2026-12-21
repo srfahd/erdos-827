@@ -191,3 +191,40 @@ Neither coefficient is asserted optimal.
   still count solutions to two independent homogeneous equations.
   Web, arXiv and GitHub searches did not locate the full six-point
   statement. This does not certify priority.
+
+## Fourier test, arithmetic inputs and review status · 21 December 2026
+
+A repeat GitHub commit search for distinct circumradii, Erdős 827
+and circumradii with Sidon found the
+[Palomar Lean project of Ranbaixin](https://github.com/Ranbaixin/palomar-sidon-shell/blob/8b8bcde7fbfa15f8f0f60d3090400d788dd6d715/README.md).
+Its stated coefficient is $1/640000000000000$ with a specified
+range. It formalizes a version of that author's shell lower bound.
+We checked the statement and parameters and have not replayed the
+project. The argument in [frequency.md](frequency.md) starts
+from the same construction. It uses a square in frequency space
+and a uniform bound on the overlap density for two different
+sphere radii. These searches do not establish priority.
+
+* [Carlen and Loss](https://doi.org/10.1155/S1073792893000224)
+  give the best Nash constant. We use the normalization in
+  [Bouin, Dolbeault and Schmeiser, Theorem 1.1](https://www.ceremade.dauphine.fr/~dolbeaul/Preprints/Fichiers/Nashproof-9.pdf#page=1).
+  [Ehm, Gneiting and Richards, Theorems 3.8 and 5.1](https://doi.org/10.1090/S0002-9947-04-03502-0)
+  give Rudin's decomposition and the related second moment result.
+  The sharpness statement in [nash.md](nash.md) needs the small
+  radius concentration, not just a second moment.
+* [Alpöge, Anonymous and Claude, UniformMordellCount.lean](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/UniformMordellCount.lean)
+  states the general arithmetic input used in §§1–5 of the
+  [arithmetic note](arithmetic.md). We compared the definitions
+  of the smooth curve, genus and point count with the informal
+  hypotheses and read the [project 08 verification report](https://math.mit.edu/~drew/alpoge-anon-claude/projects/08-uniform-mordell-count/index.html).
+  The public statement file is a specification with a placeholder.
+  The report covers the proof submitted separately. It does not
+  certify the mathematical translation or the geometric argument.
+  None of the unrestricted bounds needs this input.
+* The [problem page](https://erdosproblemaday.com/problem/827)
+  lists six automated reviews of earlier submissions. The
+  [hyperbola review](https://erdosproblemaday.com/submission/y4dv9r)
+  reproduced the finite constructions by high-precision computation.
+  Its verification has explicit limits. The two most recent
+  displayed upper-bound attempts were marked unverified because
+  the reviewer did not check the main geometric proofs.
