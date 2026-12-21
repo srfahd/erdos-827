@@ -130,6 +130,31 @@ normalization, the Bézout check for distinct rich curves and the fixed
 constant in the weighted lemma explicit. Neither reader reported an
 unresolved mathematical objection. All five scripts ran successfully.
 
+## Supplement on points of bounded degree
+
+The [supplement](output/pdf/curves.pdf) gives a separate upper bound
+$O_D(k^{10/3})$ for points contained in a plane algebraic curve of
+degree at most $D$, as well as $\Omega_D(n^{3/2})$ distinct radii.
+The subscript matters. Interpolating a curve through an arbitrary
+point set gives growing degree and the constants would depend on $n$.
+
+Our first approach partitioned real arcs into short blocks. It left
+the conflicts on five vertices at $O(n^4)$, so it could not justify
+sampling with probability of order $n^{-7/10}$. We changed to two
+applications of [Raz, Sharir and de Zeeuw, Theorem 1.1](https://arxiv.org/pdf/1607.03600#page=2).
+Right angles on the complex curve give a zero of a derivative quotient
+in a two-by-two grid with the other three entries nonzero. This rules
+out the local additive exception, including for all but $O_D(1)$ fixed
+pivots. The two applications give energy $O_D(n^{9/2})$ and five-vertex
+conflicts $O_D(n^{11/3})$, sufficient for deletion.
+
+Two adversarial readers checked the hypotheses, projections and sampling.
+We specified general position and explicitly excluded the diagonal
+$x=b$ before considering projections of the right-angle locus. We also
+detailed the degree bounds and the implicit differentiation argument.
+No mathematical objection remained. The [exact examples](experiments/curves.py)
+are checks on specific curves, independent of the proof.
+
 ## Balance and obstruction
 
 The original table lost a power at the dimension-six family of components

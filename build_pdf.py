@@ -1,4 +1,4 @@
-"""Build the note. Requires Pandoc 3.15 on PATH. See README for packages."""
+"""Build the note and its supplement. Requires Pandoc 3.15 on PATH. See README for packages."""
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -31,7 +31,7 @@ def typeset(source):
     ).stdout
 
 
-def page_furniture(width, height, index, pages):
+def page_furniture(width, height, index, pages, title):
     stream = BytesIO()
     canvas = Canvas(stream, pagesize=(width, height), invariant=1)
     canvas.setStrokeColorRGB(.73, .79, .82)
@@ -42,26 +42,27 @@ def page_furniture(width, height, index, pages):
     canvas.drawString(71, height-39, "DISCRETE GEOMETRY    /    827  +  831")
     canvas.setFont("Helvetica", 8)
     canvas.drawRightString(width-71, height-39, "RESEARCH NOTE     •     DECEMBER 2026")
-    canvas.drawString(71, 37, "Fahd Afwallah     /     " + TITLE)
+    canvas.drawString(71, 37, "Fahd Afwallah     /     " + title)
     canvas.drawRightString(width-71, 37, f"{index}    /    {pages}")
     canvas.save()
     return PdfReader(stream).pages[0]
 
 
-def main():
-    sections = [typeset(s) for s in SOURCES]
+def build(sources, title, filename):
+    sections = [typeset(s) for s in sources]
     body = STYLE + "\n#pagebreak(weak: true)\n".join(sections)
     pdf = PdfReader(BytesIO(typst.compile(body.encode(), timestamp=1797811200)))
     output = PdfWriter(clone_from=pdf)
-    output.add_metadata({"/Title": TITLE, "/Author": "Fahd Afwallah"})
+    output.add_metadata({"/Title": title, "/Author": "Fahd Afwallah"})
     for i, page in enumerate(output.pages, 1):
         page.merge_page(page_furniture(float(page.mediabox.width),
-                                       float(page.mediabox.height), i, len(pdf.pages)))
-    path = ROOT / "output" / "pdf" / "circumradii.pdf"
+                                       float(page.mediabox.height), i, len(pdf.pages), title))
+    path = ROOT / "output" / "pdf" / filename
     path.parent.mkdir(parents=True, exist_ok=True)
     output.write(path)
     print(f"{len(pdf.pages)} pages written to {path}")
 
 
 if __name__ == "__main__":
-    main()
+    build(SOURCES, TITLE, "circumradii.pdf")
+    build(("curves.md",), "Points on an algebraic curve", "curves.pdf")

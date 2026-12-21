@@ -72,6 +72,26 @@ not adopted mathematical dependencies.
   not supply our bound on that number. Our proof gives the elementary
   sampling step in full and does not assume the sharper hypergraph transfer.
 
+## Scope of the supplement
+
+The [original Lemma 4.1](https://arxiv.org/pdf/1402.6276) assumes an
+irreducible algebraic curve of degree at most six and gives $O(k^5)$.
+We checked the statement directly. Our supplement treats arbitrary
+fixed degree via [the four-variable theorem](https://arxiv.org/pdf/1607.03600#page=2).
+Additional GitHub code and commit searches paired “circumradii” with
+“Elekes”, “algebraic curve” and “10/3”. We checked the following leads
+for scope without adopting their proofs.
+
+* [The GPT Erdős candidate for 831](https://github.com/neelsomani/gpt-erdos/blob/21b48ae6b97279e9fe6781e3744e1cdd835e2cc1/data/solutions/831/candidate_solution.md)
+  counts triangles at a fixed pair, giving a linear estimate.
+* [Craig Vander Galien's note](https://github.com/CraigVG/erdos-831-general-position-circles/blob/a4b95dc983c282a2bddf2a63a685a5a67eb6a6bc/note.tex)
+  targets the exact values for five, six and seven points. The discussion
+  of projective images of regular polygons concerns a restricted class of
+  subsets on conics. No finite computation from the paper is used here.
+* [Lean Genius metadata for 827](https://github.com/rjwalters/lean-genius/blob/cdf4f0f68af711f82131b4b1a4fa014777870eb8/src/data/proofs/erdos-827/meta.json)
+  labels the entry as axiomatized and suggests Elekes–Rónyai methods.
+  A suggestion of a method provides no estimate to transfer.
+
 This search cannot rule out other work. It also illustrates why a repository
 description, a search snippet or a formalization label alone is insufficient
 evidence of an asymptotic theorem.
