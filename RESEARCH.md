@@ -64,6 +64,114 @@ all 151 files matched the public archive. All 26 PDFs rebuilt
 byte for byte and the regression suite passed from the extracted
 archive. The receipt indicates queue placement. No verdict yet.
 
+## Arrays and displacement grids · 21 December 2026
+
+[Three arrays](arrays.md) · [PDF](output/pdf/arrays.pdf) · [Exact tests](experiments/arrays.py)
+
+[Displacement grids](displacement.md) · [PDF](output/pdf/displacement.pdf) · [Exact tests](experiments/velocity.py)
+
+**Scope.** Both results are partial. Neither exponent for the
+unrestricted problem at the top of this file has changed.
+We checked the [catalogue](https://erdosproblemaday.com/problem/827),
+the [community repository](https://github.com/teorth/erdosproblems)
+and GitHub commits for circumradii outside this repository. We
+again found [Ranbaixin's shell](https://github.com/Ranbaixin/palomar-sidon-shell)
+and [open-math-agents](https://github.com/lefttosolve2/open-math-agents),
+covered in earlier entries. We found no full solution in this
+search. The catalogue still lists the problem as open. For context
+see [Erdős's 1975 problem list](https://www.renyi.hu/~p_erdos/1975-41.pdf#page=2).
+Searches cannot guarantee novelty.
+
+**Why three arrays.** The abstract product construction in
+[the Cartesian reduction](notes/cartesian.md) has each pair in
+at most one triple. It could therefore survive the usual
+two-circle bound. The new proof excludes a positive density
+of those triples even with repetitions outside rows and columns
+and one prescribed radius per first index. We fix six auxiliary
+indices, obtain algebraic choices from pairs of short records
+and use a dimension descent with density loss. Bounded complexity
+uses [Guth–Zahl 2.4](https://arxiv.org/pdf/1503.02173#page=3).
+At a dominant nonexceptional component, independent conjugates
+force three double covers with one common centre of symmetry.
+Parity along moving divisors leaves just one type of bidegree
+$(2,2)$ curve, which persistent double contacts exclude.
+The savings are $1/63$ in the exponent with variable radii and
+$1/56$ with one fixed radius. The latter passes to arbitrary
+finite groups by a three-index parametrization of multiplication.
+
+The [script](experiments/arrays.py) constructs 12 rational points
+in general position realizing all eight triples at $s=2$, and
+checks the precise lifting factor for six different labellings of
+the group on three letters. The small example rules out extending
+a bare forbidden-pattern assertion to all sizes. The proof gives
+no bound on how frequently this pattern must occur among arbitrary
+equal-radius triangles. That missing implication is substantive.
+
+**Counting motion failures.** The new argument fixes velocity walls
+to compare the change in each measured coordinate with a real cut.
+The motion duration is exactly one. This yields a box for the
+displacements in each history. In the position tree add a weighted
+partition with weights given by numbers of close neighbours at one
+scale. The number of occupied measurement cubes a translated
+box can see is controlled in the original plane. Thus a list of
+polylogarithmic length costs only logarithmic powers even in the
+count of cubes. At the endpoint we obtain a sufficient exponent
+$693925/144254=4.8104385\ldots$ for the selection threshold when
+only $\lesssim n$ pairs are within $n^{-450239/832710}$, allowing
+the joint measurements of §1. The proof also gives a separate
+angular condition and an estimate for groups of points with
+independent measurement lists.
+
+**Rejected calculation.** An early count of the spacing contribution
+dropped a factor of $D$ in the diagonal term. It suggested
+$t=0.0028$, which this argument does **not** justify. The correct
+mass ratio contains $P^2 QD/n$, apart from the degree losses.
+Keeping $(P/Q)^2$ in that term and balancing the scale of the
+other part gives $t\le146/83271$. The new proof uses this
+restriction throughout. Independent adversarial checks also
+prompted clarification of the inherited angular intervals, the
+sign in the grouping, and the logarithmic overhead for horizontal
+overlaps. Reviewers checked the revised proofs and the cluster
+extension without outstanding mathematical objections. This was
+an internal AI review.
+
+[Finite regressions](experiments/velocity.py) check all affine
+exponent margins by rational arithmetic at their corners, 924
+ordered minors, 220 distinct radii on 12 points, 90 directed
+displacement tests and a configuration of 18 points with 26
+ordered overlaps between 20 intervals. The first attempted set
+of rotation parameters for the last example had a collinear
+triple and was rejected by the exact test. The tests do not
+establish the geometric theorems.
+
+**Obstruction and next step.** Section 7 proves that optimizing
+all the permitted measurements still misses some sets with every
+radius different. Section 8 shows that arbitrarily chosen internal
+configurations can satisfy the necessary local concentration
+test, even on large subsets. To control actual equalities, §9
+bounds the energy using the number $K$ of overlaps between
+intervals for triples of clusters. For $m$ balanced clusters
+of size $s$ and $e=4+3(66/205)$, the bound is
+
+$$
+ E\lesssim s^e K+\min(m^4s^e,n^3s^2).
+$$
+
+If the clusters are sufficiently small at fixed markers we can
+use the energy of the markers for $K$. With both levels near the
+general upper bound this gives no power gain. For general
+clusters the intervals may overlap without any actual repetition.
+The next step is to count **actual** common radius supports in
+pairs of index triples and test whether near saturation forces
+many compatible choices across the same three arrays. A weaker
+target is a power loss in the union-of-six-clusters estimate
+when the same cluster occurs with many different partners.
+[Feature tests](notes/features.md) and [thin packets](notes/packets.md)
+record two other exploratory approaches. These drafts are outside
+both proofs. The latter explains why a change of horizontal
+order alone does not force the red paths needed by the previous
+combinatorial argument.
+
 ## Definable curves and the remaining obstruction · 21 December 2026
 
 [Note](definable.md) · [PDF](output/pdf/definable.pdf) · [Exact examples](experiments/definable.py)

@@ -40,6 +40,22 @@ $n$ points in general position, [problem 831](https://www.erdosproblems.com/831)
 The upper exponent for $n_k$ is about **4.83491**. The sharp order
 and the exact general values remain open.
 
+* [Three arrays and group tables](arrays.md) · [PDF](output/pdf/arrays.pdf).
+  Fill $X_{ij},Y_{jk},Z_{ki}$ from the points, injectively in
+  each row and column of each $s$-by-$s$ array. Even with one
+  prescribed radius per $i$, only $O(s^{3-1/63})$ index triples
+  can give that radius. For a fixed radius the saving is $1/56$.
+  Any three injective labellings by the same finite group have
+  $\gg s^{1/56}$ distinct radii on the genuine triangles indexed
+  by $(g,h,(gh)^{-1})$. See the [exact examples](experiments/arrays.py).
+* [Displacement grids](displacement.md) · [PDF](output/pdf/displacement.pdf).
+  Normalize the diameter to one. If there are only
+  $n\log^{O(1)}(2n)$ ordered pairs within distance
+  $n^{-450239/832710}$, then $k^{693925/144254}\log^{O(1)}(2k)$
+  points suffice in this class, with exponent about **4.81044**.
+  The paper gives a family of exponents for more general measurements,
+  examples outside the criterion and an estimate using intervals
+  of radii on triples of clusters. See the [checks](experiments/velocity.py).
 * [Definable curves](definable.md) · [PDF](output/pdf/definable.pdf).
   On a member of any fixed definable family of dimension at
   most one in an o-minimal expansion of the real field,
@@ -146,6 +162,8 @@ The proofs use analytic bounds. Arb independently encloses the scalar
 constants in the angular theorem.
 
 ~~~sh
+python3 -B experiments/arrays.py
+python3 -B experiments/velocity.py
 python3 -B experiments/definable.py
 python3 -B experiments/resistance.py
 python3 -B experiments/minimax.py
@@ -545,7 +563,9 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the rigidity proof](output/pdf/rigidity.pdf), [the angular proof](output/pdf/angular.pdf), [the close triples proof](output/pdf/close.pdf), [the Fourier proof](output/pdf/frequency.pdf), [the shell obstruction](output/pdf/barrier.pdf), [the repeated motions paper](output/pdf/motions.pdf), [the degree reductions](output/pdf/descent.pdf), [the arithmetic bounds](output/pdf/arithmetic.pdf), [the Sidon selection](output/pdf/sidon.pdf), [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes the 28 documents in
+[output/pdf](output/pdf). See [build_pdf.py](build_pdf.py) for the exact
+source files of each PDF.
 
 ## Authorship and review
 
