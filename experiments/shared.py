@@ -2,7 +2,7 @@
 """Rational checks for shared.md. Standard Python 3.9+."""
 from collections import Counter, defaultdict
 from fractions import Fraction as F
-from itertools import product, permutations
+from itertools import islice
 
 if __package__:
     from . import cube
@@ -67,8 +67,15 @@ def partitions():
     cube.certify_position(points)
     table = cube.radius_table(points)
     trials = 0
-    for axes in permutations(range(4), 3):
-        keys = [tuple(v[i] for i in axes) for v in cube.CUBE]
+    masks = ((a, b) for a in range(1, 16) for b in range(a+1, 16) if b < (a ^ b))
+    seen = set()
+    for a0, b0 in islice(masks, 24):
+        keys = [tuple(bin(mask & i).count("1") % 2 for mask in (a0, b0))
+                for i in range(len(points))]
+        blocks = frozenset(frozenset(i for i, key in enumerate(keys) if key == k)
+                           for k in set(keys))
+        check(blocks not in seen and len(blocks) == 4, "New partition")
+        seen.add(blocks)
         for mode in range(3):
             by_type = defaultdict(Counter)
             by_radius = Counter()
@@ -77,7 +84,7 @@ def partitions():
                 labels = tuple(sorted(keys[i] for i in triangle))
                 if mode == 1 and len(set(labels)) < 3:
                     continue
-                if mode == 2 and (sum(triangle) + axes[0]) % 3:
+                if mode == 2 and (sum(triangle) + a0) % 3:
                     continue
                 by_type[labels][radius] += 1
                 by_radius[radius] += 1
@@ -86,6 +93,7 @@ def partitions():
                     pinned[keys[a], keys[b], x][radius] += 1
             def energy(counts):
                 return sum(v*v for v in counts.values())
+            check(by_radius, "Nonempty collection")
             total, within = energy(by_radius), sum(map(energy, by_type.values()))
             degrees = Counter(r for group in by_type.values() for r in group)
             check(total <= max(degrees.values(), default=0)*within, "Support sum")
