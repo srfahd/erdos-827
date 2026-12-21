@@ -495,3 +495,20 @@ reuse. A next test is to fix a near pair $a,c$ and count the allowed
 partners $b,d$ for which many different pivots from the same pool give
 equality, summing over the first pairs only after controlling the overlap
 of their pivot sets.
+
+### Scope of the tangent obstruction
+
+An adversarial check found a distinction between the midpoint and the
+whole segment. With four of the example pivots the Jacobian *does*
+become singular away from the midpoint, at
+$s=-(3791/6)t^2+O(t^4)$. A fifth pivot, of abscissa $-4$, rules out
+a common null direction even there. The code now tests the extra
+minor and all the new general-position determinants. An independent
+reviewer reproduced the calculation. For irreducible sextics there
+is a shorter obstruction at any base when there are at least 23
+pivots. A tangent polynomial of degree at most five must already
+spend eight of its 30 possible intersections at the circular points.
+For generic pivots, eight suffice by dimension. The exact trace count
+in the continuous family is $\Theta(m^8)$ even in the two-disk
+restriction. The remaining lead is to use the size of the common
+anchor pool, which this obstruction does not constrain.

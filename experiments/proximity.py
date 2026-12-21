@@ -80,7 +80,7 @@ def simultaneous():
     check(rows[0][5]*rows[1][4] != rows[1][5]*rows[0][4], "Separate Rolle points")
     print("Determinant with the cubic column:", det)
     # Pivots have even analytic expansions, so replacing them by their
-    # order-two Taylor polynomials incurs O(t^4). Order <= 2 suffices here.
+    # order-two Taylor polynomials incurs O(t^4). A nonzero coefficient before order four suffices.
     for size in (3, 4):
         for subset in combinations(points, size):
             mat = sp.Matrix([[1, a, b, a*a+b*b][:size] for a, b in subset])
@@ -88,6 +88,37 @@ def simultaneous():
             check(any(sp.simplify(poly.coeff(t, j)) != 0 for j in range(4)),
                   "Uncertified position determinant")
     print("All 56 triples and 70 quadruples have a nonzero term before order four.")
+    # A fifth pivot rules out every common direction anywhere on the segment.
+    z = sp.Symbol("z")
+    quartic = 9*z**4+14*z**3+120*z**2+30*z-225
+    modulus = sp.Poly(quartic, z, extension=root)
+    check(quartic.subs(z, 1) < 0 < quartic.subs(z, 2), "Real root")
+    check(sp.expand(cross.coeff(t, 0).subs({x: -4, y: z}) + 16*z*quartic) == 0,
+          "Fifth pivot polynomial")
+    check(modulus.gcd(modulus.diff()).degree() == 0, "Simple roots")
+
+    def coprime(expr):
+        num, den = sp.cancel(expr).as_numer_denom()
+        return all(sp.Poly(piece, z, extension=root).gcd(modulus).degree() == 0
+                   for piece in (num, den))
+
+    for count in (2, 3):
+        for ids in combinations(range(8), count):
+            extra = [points[i] for i in ids]+[(-4, z)]
+            mat = sp.Matrix([[1, a, b, a*a+b*b][:count+1] for a, b in extra])
+            poly = mat.det(method="berkowitz").expand()
+            check(any(coprime(poly.coeff(t, j)) for j in (0, 1)),
+                  "Fifth pivot position")
+    d2 = sp.simplify(sp.Matrix([row[:3]+[row[4]] for row in rows]).det())
+    check(sp.simplify(d2+768*root/3125) == 0, "Singular point on segment")
+    height = sp.simplify(det/(2*d2))
+    check(height == -sp.Rational(3791, 6), "Singular location")
+    fifth = [sp.cancel(g.subs({x: -4, y: z})) for g in gradient+[f2, f3]]
+    matrix = sp.Matrix([row[:3]+[2*height*row[4]-row[5]] for row in rows[:3]+[fifth]])
+    obstruction = sp.cancel(matrix.det(method="berkowitz"), extension=root)
+    check(coprime(obstruction), "Joint rank along segment")
+    print("Fifth pivot: all extra position tests and the second rank minor passed.")
+
 
 
 if __name__ == "__main__":
