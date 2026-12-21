@@ -96,6 +96,14 @@ all 193 tracked files matched the public archive. All 37 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+[Three nonlinear projections and rounded heights, n656v4](SUBMISSION.md) were
+submitted as one partial result on 21 December 2026. We requested
+grouping with uc2t8y. The form and email confirmed
+queue placement. At [db72b0d](https://github.com/srfahd/erdos-827/tree/db72b0d17c3b89908e810c0f909383bc1761fb4b)
+all 207 tracked files matched the public archive. All 40 PDFs
+rebuilt byte for byte and the regression suite passed there.
+There is no verdict on this submission yet.
+
 ## Three nonlinear projections and rounded heights · 21 December 2026
 
 **Upper side.** [The new selection theorem](transverse.md) applies

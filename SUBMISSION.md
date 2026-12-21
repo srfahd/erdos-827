@@ -1,5 +1,48 @@
 # Erdős Problem a Day submission log
 
+## Three nonlinear projections and rounded heights · n656v4
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**n656v4** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/n656v4`. We requested grouping with uc2t8y.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 207 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/db72b0d17c3b89908e810c0f909383bc1761fb4b).
+
+### Submitted text
+
+**Erdős 827 — three nonlinear projections and the limit of rounded-height constructions**
+
+Please group these partial results with uc2t8y as a single supplement. The main new proofs are transverse.pdf and height.pdf. Gradient.pdf gives an independent approach under an extra hypothesis. The other papers linked below are earlier inputs. The general growth rate is open.
+
+Let $n_k$ be the least size forcing a subset of $k$ points with all triangle circumradii distinct in every planar point set with no three collinear and no four concyclic. Write $\alpha(P)$ for the largest such subset. Our earlier general upper threshold was $k^{1025/212}$ up to logarithmic factors. On the lower side our earlier construction gave a liminf of at least $C_*=(6\pi/e)^{3/2}/(8e^2)=0.308909319651716\ldots$ for $n_k\log k/(k^2\log\log k)$. Both estimates are unchanged here and depend on the earlier work identified in the papers.
+
+**A selection gain in separated hierarchies.** Fix $B\ge3,C\ge1,s>0$. Label $n=B^d$ points by all words of length $d$ on $B$ symbols. Distances at first split depth $j$ must lie in $[\rho_j/C,C\rho_j]$. At every node of depth $j$ suppose no strip of width $s\rho_j$ meets all its children. There exist $r_*>0,\epsilon>0$ depending only on the fixed parameters such that if $\rho_{j+1}\le r_*\rho_j$, then $\alpha(P)\ge n^{212/1025+\epsilon}$ for large $n$. There is no lower bound on the contractions. Even $B-1$ child sites can be collinear at each split before perturbation.
+
+The key is the local theorem (2) in transverse.pdf. Three real functions close in derivative to pairwise transverse projections cannot all take few values at the specified resolution on any subset of a separated tree. Two rounded coordinates define a bipartite graph. Row and column neighborhoods inherit separated distances. For their products, a strict four-variable inequality bounds collisions of the third coordinate even with nonlinear errors. Summing over rectangles gives an exponent strictly above one half. We use this to remove rich angle bins and apply the random circumdisk criterion from uc2t8y. The other scale regime uses one-dimensional ranks. Gradient.pdf instead counts four interleaved lists of digits by an antichain bound. Its additional finite condition can fail already for six children with five aligned.
+
+**A sharp obstruction on the lower side.** Instead of a single lattice shell, lift a whole base ball by a strongly convex height. Height.pdf proves that the continuous translation-invariant positive definite kernel test (2), allowing signed kernels, has optimal leading coefficient $C_*$ for the unit band. It gives the same sharp value for integer graphs under the upper Hessian hypothesis (4), or when a common kernel must succeed for all rounding phases. For one phase without (4) the upper estimate is $2C_*$. Section 7 also gets the sharp $C_*$ for arbitrarily many disjoint radial layers of squared-radius width at most $B^2$ with distinct discrete labels in arbitrary dimension, where $B$ is the volume normalization in that paper. These are limits on specified certificates. They do not upper-bound the general threshold. The projection of parallelograms and the lattice-shell approach come from SamKorsky and Ranbaixin respectively, with sources and the analytic inputs in projection.pdf.
+
+**Checks.** All three linked Python scripts use the standard library. Run each with Python 3. They test finite counting and rounding identities and illustrate limits numerically. They do not certify the asymptotic arguments. Please review the geometry and analytic hypotheses in the papers independently.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [transverse.pdf](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/output/pdf/transverse.pdf)
+* [gradient.pdf](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/output/pdf/gradient.pdf)
+* [height.pdf](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/output/pdf/height.pdf)
+* [transverse.py](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/experiments/transverse.py)
+* [gradient.py](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/experiments/gradient.py)
+* [height.py](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/experiments/height.py)
+* [disks.pdf](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/output/pdf/disks.pdf)
+* [shared.pdf](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/output/pdf/shared.pdf)
+* [nested.pdf](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/output/pdf/nested.pdf)
+* [projection.pdf](https://github.com/srfahd/erdos-827/blob/db72b0d17c3b89908e810c0f909383bc1761fb4b/output/pdf/projection.pdf)
+
 ## Circumdisks, two hierarchies and dense lattices · uc2t8y
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
