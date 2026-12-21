@@ -33,6 +33,11 @@ general threshold.
 
 ## Current result
 
+The [revised submission hu6tkr](SUBMISSION.md) was acknowledged on 21 December 2026.
+The revised note, curve supplement, priority correction and six checks are
+[frozen together](https://github.com/srfahd/erdos-827/tree/f94ca0df0fbba73876193ee9d93b56ba9c9ecb4d).
+We requested that this replace qncgrv. The external verdict is pending.
+
 The [original partial submission qncgrv](SUBMISSION.md) on 21 December
 gave $200/41$ as the upper exponent, up to an arbitrarily small loss.
 The [revised note](output/pdf/circumradii.pdf) gives, for all fixed $\varepsilon>0$,
