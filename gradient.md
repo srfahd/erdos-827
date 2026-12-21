@@ -257,7 +257,8 @@ $R(v)/R(u)\le r_*^{[v]-[u]}\to0$.
 
 ## 4. Rapid contraction and two directions
 
-Assume (4). Work in one node $Q$ at depth $[h]$, with
+Suppose (3) fails at every index, so $U(q)>100T U(p)$.
+Fix $L,M$ as in (4). Work in one node $Q$ at depth $[h]$, with
 $N=B^{d-[h]}$ labels. First omit triangles with two vertices
 in the same depth $[p_0]$ node, a fraction $O(B^{-(p_0-h)d})$.
 For remaining triangles write $x,b,z$ for any ordering.
