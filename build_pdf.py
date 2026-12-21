@@ -98,3 +98,4 @@ if __name__ == "__main__":
     build(("barrier.md",), "Limits of the shell argument", "barrier.pdf")
     build(("motions.md",), "Filtering by repeated motions", "motions.pdf")
     build(("angular.md", "angular-limit.md"), "An angular kernel for distinct circumradii", "angular.pdf")
+    build(("close.md",), "Close triples on algebraic curves", "close.pdf")
