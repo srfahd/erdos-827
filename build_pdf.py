@@ -109,3 +109,4 @@ if __name__ == "__main__":
     build(("arrays.md",), "Circumradii in three arrays and in group tables", "arrays.pdf")
     build(("displacement.md",), "Displacement grids for distinct circumradii", "displacement.pdf")
     build(("shared.md",), "How many groups must share a circumradius?", "shared.pdf")
+    build(("tubes.md",), "Distinct circumradii from projection estimates", "tubes.pdf")
