@@ -88,6 +88,129 @@ all 181 tracked files matched the public archive. All 33 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+## Circumdisks, two hierarchies and dense lattices · 21 December 2026
+
+[Random circumdisks](disks.md) · [PDF](output/pdf/disks.pdf) · [Checks](experiments/disks.py)
+
+[Binary hierarchies](binary.md) · [PDF](output/pdf/binary.pdf) · [Checks](experiments/binary.py)
+
+[Three evaluations](special.md) · [PDF](output/pdf/special.pdf) · [Checks](experiments/special.py)
+
+[Dense lattices](packing.md) · [PDF](output/pdf/packing.pdf) · [Checks](experiments/packing.py)
+
+**Scope and prior art.** The [catalogue](https://erdosproblemaday.com/problem/827)
+still lists this as open. We rechecked the GitHub searches for
+“Erdos 827” and for “circumradii” with “erdos”, excluding our repository.
+No new full solution surfaced. The earlier finite subproblems and
+the cases of 831 and 89 remain distinct from the present question.
+The four notes do not claim a new general leading constant or
+a new unrestricted exponent. No priority claim is certified.
+
+**An inverse theorem for the unrestricted problem.** Define
+$d(a,c)$ to be the probability that a uniformly random triangle
+has exactly one of $a,c$ inside its open circumdisk. For
+$0<\varepsilon\le1$ and $t=n^\tau$, $0<\tau\le1/1000$, a heavy
+point has at least $n/t^{2-\varepsilon}$ points within distance
+$1/t$ in this pseudometric. If $\alpha(P)\le n^{212/1025+o(1)}$,
+then at most $nt^{-\beta\varepsilon/(200e)}$ points are heavy,
+where $\beta=43/205$ and $e=1018/205$. The proof bounds the
+energy of triangles touching the heavy points. Its main estimate
+also works with the pseudometric defined using any nonempty
+triangle subcollection and testing only those triangles.
+
+Earlier rank sampling produced a loss of $3/410$ in the exponent
+of the number of groups. Incorporating all the strict sign tests
+in the first motion partition counts joint histories even for
+disconnected sign classes. This reaches the dimension-two threshold
+exactly for the criterion. Changing signs along a pencil of circles
+can move a short interval through infinity. Using only the ordinary
+interval loses this case. On two sets of 560 and 336 triangles,
+76,028 threshold and tolerance tests exercised both kinds of arcs.
+The review prompted the explicit sum of test degrees and the
+orientation condition in the asymmetric variant.
+
+**The earlier binary target.** For $n=2^d$ and comparable
+distances $r^l$ at common prefix length $l$, $0<r\le n^{-100}$,
+the proof saves a fixed positive power in selection, uniformly
+in the angles. It uses a chart for each distance from a pivot
+up to a fixed factor. Inside a block with $V$ children and $B$
+distinct prefixes, four projected values satisfying an approximate
+additive relation have count at most $n^{6\delta}V^3 B^{-0.4}$.
+When $B>V^{0.48}$, three transverse small projections would give
+at least a constant times $V^{2.82}n^{-60\delta}$, too many.
+For smaller $B$ one controls the slope directly. At the final
+common scale the supported products have count at most $M^{1.492}$
+per pivot and radius. This beats the required exponent by
+$7/10250$. The net gain in selection is much smaller.
+
+The first version had no room for the interval grid in Case 1.
+The review exposed this and the final choice $e_1=10^{-24}s_1$
+fixes it. A second review checked the modified scales, including
+the relaxed hypothesis $r\le n^{-100}$ in place of $\exp(-n)$,
+and the hypotheses used from the earlier project notes. The script
+checks the margins, 259 finite subtrees, all 4,095 nonempty
+graphs in a three by four rectangle and one example with actual
+pruning. It does not instantiate the asymptotic regularization.
+
+**Two axes with common digit weights.** On the product of two
+binary digit sets with common ratio $0<r\le d^{-12}$, $n=4^d$,
+arbitrary general-position perturbations of norm at most
+$r^{10d}$ give $\alpha(P)\ge n^{1/2-o(1)}$. This is a different
+hypothesis from the arbitrary-angle binary tree. Every actual tie
+induces a polynomial identity, so we can evaluate it in several
+integer grids. Base 2 alone admits spurious parallelograms
+from carries. Together with base $-2$ it detects digitwise sums.
+We used [Ghosal, Goenka and Keevash, Theorem 1.3](https://arxiv.org/pdf/2509.06935#page=3)
+to count the remaining cyclic quadruples, including those
+obtained by a half-turn. At base 3 the pattern count gives
+$\sum_S w_S^2\le10^{2d}$. A random affine image of a binary
+Sidon set also controls affine-dependent six-label events.
+The review checked the source and the probability calculation.
+At $d=2$, eleven additional evaluations certify 1,084, 1,880
+and 4,220 polynomial ties on four, five and six labels among
+the 512 eligible triples.
+
+**A finite-dimensional improvement on the lower side.** For
+$L=\log k/\log\log k$ let $U_k$ be the optimized continuous
+shell benchmark of packing §6, including signed kernels.
+The new lower bound is
+$n_k\ge(1+(2-o(1))\log L/L)U_k$. We choose a lattice close
+to the packing supremum and smooth the kernel on a fundamental
+domain. Its covariance can be anisotropic, so just using an
+average radius is insufficient. A quadratic correction to the
+host shell absorbs the resulting error at relative cost $O(1/d)$.
+The unconditional estimate uses
+[Klartag, Theorem 1.1](https://link.springer.com/article/10.1007/s00222-026-01412-w).
+The improvement to 3 in the comparison is conditional on
+[Gu's preprint](https://hexagonmath.org/pdf/2612.02192v4#page=1).
+These factors are relative to the optimized continuous test.
+The speed of convergence of the older projection construction
+is unknown at that precision, precluding a numerical second
+term after $0.308909319651716\ldots$. The review prompted a
+clarification of where the upper and lower bounds on the sphere
+integral are used. The tests include a signed autocorrelation,
+4,067 exact density identities and 45 covariance checks.
+
+**Remaining obstruction and next experiment.** These reviews
+were adversarial AI reviews, conditional on the cited results.
+Computations test finite steps only. The argument for a binary
+tree uses a uniform gap at every digit. With large branching a
+long arithmetic progression can have additive energy of order
+the cube of its size. The disk criterion still needs a positive
+dimension deficit. Try the following local test on an arbitrary
+set. Fix two separated pivot and anchor groups. Restrict the
+circumdisk distribution to triangles with one vertex in each,
+letting the last vertex vary in a third group. Compare the
+sign classes in that group for three different pairs of groups.
+Either extract heavy points for the restricted disk metric at
+a polynomial scale or show that the three induced projections
+have too little common concentration to saturate the sign
+partition bound. A useful test case is a tree with successively
+larger Cartesian grids of children. The main cost to control is
+the number of different local tests, since the current bound
+can absorb only a small power loss. Even an unrestricted upper
+power gain would still leave the lower-bound gap.
+
 ## Distance scales and conditional ranks · 21 December 2026
 
 [Distance scales](annuli.md) · [PDF](output/pdf/annuli.pdf) · [Checks](experiments/annuli.py)

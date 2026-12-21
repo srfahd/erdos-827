@@ -52,6 +52,27 @@ $n$ points in general position, [problem 831](https://www.erdosproblems.com/831)
 The upper exponent for $n_k$ is about **4.83491**. The sharp order
 and the exact general values remain open.
 
+* [Random circumdisks](disks.md) · [PDF](output/pdf/disks.pdf).
+  Measure the distance between two points by the probability that
+  a random open circumdisk separates them. If a set nearly attains
+  the general selection exponent, then almost every point has
+  small balls in this pseudometric at polynomial scales.
+  See the [pencil and sampling checks](experiments/disks.py).
+* [Three projections](binary.md) · [PDF](output/pdf/binary.pdf).
+  Balanced binary trees with arbitrary angles and distances
+  comparable to $r^l$ at common prefix length $l$, $0<r\le n^{-100}$,
+  admit a fixed power gain over the general selection bound.
+  See the [energy and scale checks](experiments/binary.py).
+* [Three integer evaluations](special.md) · [PDF](output/pdf/special.pdf).
+  On a product of two length-$d$ binary digit sets of ratio
+  $0<r\le d^{-12}$, $n=4^d$, every general-position perturbation
+  of size at most $r^{10d}$ admits a rainbow subset of size
+  $n^{1/2-o(1)}$. See the [exact tests](experiments/special.py).
+* [Dense lattices](packing.md) · [PDF](output/pdf/packing.pdf).
+  With $L=\log k/\log\log k$ the lower bound exceeds the optimized
+  continuous shell benchmark by a relative $(2-o(1))\log L/L$.
+  The leading explicit constant above stays unchanged.
+  See the [finite tests](experiments/packing.py).
 * [Many distance scales](annuli.md) · [PDF](output/pdf/annuli.pdf).
   For any origin put $B$ equal to the maximum occupancy of
   $r\le |p-o|\le2r$ over $r>0$, and $L=\min(n/B,n^{11/16})$.
@@ -209,6 +230,10 @@ The proofs use analytic bounds. Arb independently encloses the scalar
 constants in the angular theorem.
 
 ~~~sh
+python3 -B experiments/disks.py
+python3 -B experiments/binary.py
+python3 -B experiments/special.py
+python3 -B experiments/packing.py
 python3 -B experiments/annuli.py
 python3 -B experiments/gaps.py
 python3 -B experiments/joint.py
