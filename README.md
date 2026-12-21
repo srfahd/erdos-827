@@ -276,6 +276,15 @@ uv run --with sympy==1.14.0 python -B experiments/pencils.py
 uv run --with sympy==1.14.0 python -B experiments/arithmetic.py
 ~~~
 
+### Recovering digits from equal radii
+
+[Truncated comparisons](output/pdf/jets.pdf) give a power gain
+on a growing digit grid with larger perturbations than allowed
+by integer specialization. This uses the exact ties between
+triangles and the earlier energy bound for exceptional sets.
+[Finite checks](experiments/radiusjets.py) verify the determinant,
+exponent margins and sample ranks.
+
 ### Unequal trees and a limitation of disk tests
 
 [The tree theorem with variable scales](output/pdf/asynchronous.pdf)

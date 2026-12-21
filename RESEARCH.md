@@ -112,6 +112,55 @@ all 221 tracked files matched the public archive. All 44 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+## Truncated radius comparisons on the growing grid · 21 December 2026
+
+**Progress on the obstruction below.** [Recovering late digits](jets.md)
+proves a selection exponent strictly above $212/1025$ with arbitrary
+general-position perturbations of size at most $t^{1.41d}$, where
+$t=2^{-d^8}$ and the coordinate digits at position $i$ are integers
+of absolute value below $2^{i^2}$. The previous transfer to an
+integer grid used $t^{10d}$ and gave a larger selection exponent
+on that smaller perturbation range. The failure of the heavy-ball
+test persists at the new precision. Neither result addresses all
+planar sets.
+
+For most ordered triples the numerator of the four derivatives
+of the squared radius has no short polynomial relation to the
+needed precision. In a hypothetical relation retain a minimal
+set of independent coefficient columns. Extend them to a large
+minor using high digit columns, guaranteed by the nonzero
+Jacobian. With all remaining digits fixed, the resulting system
+has few nonsingular solutions by an elementary perturbation
+and a quotient dimension count. At a fixed actual radius this
+allows recovery of all four tails of the displacement vector.
+A different use of the first derivative recovers most of an
+earlier coordinate. The squared multiplicities of exceptional
+triangles are handled by [shared groups](shared.md) (1).
+
+Two adversarial reviews found no outstanding objection conditional
+on the energy inputs. The regular multiplicity exponent before
+rounding is $1.9654469125294996$ to sixteen decimal places.
+Run `python3 -B experiments/radiusjets.py` for a separate
+calculation by finite differences and exact interpolation.
+The test gives Jacobian determinant $-172032000$ and ranks
+$4,8,12,16$ on regular examples with deficient controls at
+$1,2,3,4$. An initial filename collision with the older
+multiple-root check was corrected. That file is unchanged
+from b649ef8, and both checks were rerun.
+
+**Next step.** After fixing a first vertex the direct counting
+argument with a cutoff at fraction $z$ of the digits pays
+$1+3z^3/2$ in the exponent. The precision exponent must exceed
+$z+4(1-z)$ for full recovery by this rank test. Thus these
+inequalities alone cannot get below
+$4-3(2(2-212/205)/3)^{1/3}=1.409434\ldots$. To use only the
+natural precision of the labels, count **simultaneous** relations
+from several triangles sharing the same radius and some labels.
+The repeated radius constraint is missing from the disk argument
+and is the next potential source of a saving. This is open.
+A separate step is needed to pass from digit grids to arbitrary
+sets. The general upper and lower bounds remain far apart.
+
 ## Arbitrary separated trees and a limitation of disk tests · 21 December 2026
 
 **Selection.** [The unequal-tree proof](asynchronous.md) now
