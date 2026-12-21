@@ -135,3 +135,4 @@ if __name__ == "__main__":
     build(("triples.md",), "Separating algebraic graphs at three common points", "triples.pdf")
     build(("curvature.md",), "Second derivatives and the distinct circumradius threshold", "curvature.pdf")
     build(("cutting.md",), "Cutting algebraic curves to at most two intersections", "cutting.pdf")
+    build(("neighbors.md",), "Pairs of points inside triples on algebraic curves", "neighbors.pdf")
