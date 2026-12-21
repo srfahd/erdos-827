@@ -86,3 +86,4 @@ if __name__ == "__main__":
     build(("projective.md", "degrees.md"), "Projective images and metric degrees", "images.pdf")
     build(("scales.md", "radial.md"), "Upper and lower bounds for distinct circumradii", "bounds.pdf")
     build(("five.md", "translate.md", "quadratic.md"), "Arithmetic restrictions and translations", "fields.pdf")
+    build(("six.md", "cycle.md", "four.md"), "Sidon selection and four conjugate metrics", "sidon.pdf")
