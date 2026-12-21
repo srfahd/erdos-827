@@ -42,15 +42,123 @@ the public archive at [d479a4d](https://github.com/srfahd/erdos-827/tree/d479a4d
 All 24 PDFs rebuilt byte for byte and the full regression suite
 passed there. The acknowledgment is not a verdict.
 
-**Next step.** The fourth-moment construction below reaches the
-same limit as the earlier pair relaxation. Further improvements
-of the lower bound on these shells must use information beyond
-this test. One concrete target is the matrix indexed by triples.
-It has to allow disjoint nearby triples. Write the six-index
-entries for those blocks first and use a Schur complement to
-determine the required lower bound on the mass of these entries.
-A different route is to replace the host configuration, so the
-persistent radius ties are no longer just parallelograms.
+[Rich comparisons](pivots.md) give an upper threshold of
+$O(k^4/(\log(2k))^{4/5})$ when only $O(n^3)$ comparison pivots
+in total exceed a fixed allowance per quadruple. In the general
+case the new inverse theorem gives necessary conditions for
+near equality in the nested bound. It does not improve the
+unrestricted exponent.
+
+**Next step.** Try to contradict (6) of the new note by a second
+construction chosen separately on each first pivot list $L_i$.
+It suffices to cover many of the required sextics by second
+lists which contain their rich pivots except for $O(\log\log n)$
+exceptions, have at most $S^6 n^{o(1)}$ memberships per pivot
+for fixed $i$, and have intersection with $L_i$ smaller than
+$n S^{-13/7} n^{-11\eta}$. A direct cut in eight parameters
+at scale $S^{6/7}$ spends exactly that membership budget and
+misses the target by the factor $n^{11\eta}$ for a typical
+first list of size $n/S$. Test separately the products in which
+one endpoint motion failed. Try to exploit the planar support
+restriction below to save a power on that cost.
+
+## Rich comparisons · 21 December 2026
+
+[Proof](pivots.md) · [PDF](output/pdf/pivots.pdf) · [Exact checks](experiments/pivots.py)
+
+* For an ordered quadruple $Q=(a,b,c,d)$ write $r_Q$ for the
+  number of other points $x$ with $R(xab)=R(xcd)$. A single
+  partition works for all ranks by preserving comparisons
+  against the full list of separators. Only $O(D)$ radii can
+  occupy too many groups. Apply Cauchy–Schwarz once inside
+  each remaining radius. With
+  $V=(u^3(1+n^{-3}\sum_Q(r_Q-u)_+))^{1/4}$, we get energy
+  $O(n^{19/4}V)$ and a rainbow subset of size
+  $\gg n^{1/4}(\log(2n)/V)^{1/5}$. The logarithm uses
+  [Duke, Lefmann and Rödl](https://onlinelibrary.wiley.com/doi/abs/10.1002/rsa.3240060208).
+* The tempting constant bound for individual $r_Q$ fails at
+  every scale. One absolutely irreducible sextic can have
+  $n-4$ valid pivots by Bézout and smooth real continuation.
+  The reproducible example has 42 points including 38 pivots.
+  The verification isolates roots and uses integer interval
+  bounds on all 11,480 triple and 111,930 quadruple determinants.
+  The smooth rational point in [the original example](incidences.md)
+  lies on the line through two anchors. We use it only in the
+  argument for irreducibility.
+* At $D=n^{66/205}$ the matched sextics satisfy
+  $\sum r_Q^{278/73}\lesssim n^{278/73}$. The schedule with
+  denominator 10 permits interpolation of selected mass,
+  crossing loss and obstruction loss with weights $14,2,1$
+  divided by 17. To count both orientations the pivot wall
+  includes the determinant of the moving triangle.
+* For $0<\eta\le10^{-4}$, energy at least $n^{1018/205-\eta}$
+  forces at least $n^{556/205+\eta}$ distinct matched irreducible
+  sextics with richness between $n^{59/205-4\eta}$ and
+  $n^{59/205+2\eta}$. The lower bound survives the exclusion
+  of any $n^{1-5\eta}$ pivots. A single pivot and radius support
+  at least $n^{9\eta/5}$ disjoint bases with all these pairwise
+  comparisons. Distinctness follows by recovering the second
+  line from the polynomial when one base is shared, and by
+  intersecting with an auxiliary quartic in the disjoint case.
+* Two cuts started from the full pivot set must have large
+  intersections of the corresponding lists for almost all
+  representatives. A second construction per first label is
+  allowed. The sum of intersection sizes is $n^{1+o(1)}S^{12}$
+  at most, by the wall crossing bound. Apply the full
+  [Sharir–Zahl theorem](https://arxiv.org/pdf/1604.07877#page=5)
+  with loss $\eta/72$ to the small intersections. The restricted
+  incidence estimate in [the nested note](nested.md) alone
+  does not apply at these sizes.
+* Uniform proper random triple colorings match the powers of
+  the numerical list and energy bounds and have even smaller
+  comparison counts. Yet every sufficiently large subset has
+  many disjoint ties. This shows a limitation of extraction
+  based only on the numerical inequalities. These colorings
+  cannot be realized by the point sets in the problem.
+* Separate adversarial reviews checked the energy transfer,
+  nested counts, smaller components, conditioning on proper
+  colorings, the two-cut argument and the finite example.
+  The reviewers requested an explicit $n\ge3$, the full
+  initial pivot list for each cut, and explicit handling of
+  small intersections. We incorporated these and rechecked
+  the stronger conclusions about excluded pivots and disjoint
+  bases. The reviews are by AI agents. No external human
+  review or formal verification is claimed.
+* Checked the [catalogue](https://erdosproblemaday.com/problem/827),
+  [teorth database](https://github.com/teorth/erdosproblems)
+  and GitHub commits mentioning circumradii again. The results
+  included the previously examined lower bound of Ranbaixin.
+  No complete solution identified. See [prior work and independent
+  checks](PRIOR-ART.md) for what we use from other submissions.
+
+**Approaches still short of a bound.** Normalizing the first
+motion to its own horizontal length makes the other motion's
+clock depend on the first pair and spoils independence of the
+two assignments. Projecting out the relative speed introduces
+a quadratic cost in the wall degree. Merging histories with
+the same pivot list creates correlated pairs of nodes. None
+of these attempts justifies another round on the remaining
+[one-sided failures](notes/diffuse.md).
+
+* [Two-colour calculation](notes/cartesian.md). Removing vertices
+  of low internal weight in one of two classes would suffice
+  if the remaining set had size at most $n^{1-3/100000}$ up to
+  logarithms. A linear triple system on pairs of indices shows
+  why merely changing the pivot need not achieve this.
+* [Planar support calculation](notes/support.md). A crossing
+  argument limits the number of ordered pairs of test chambers
+  occupied after removing some old chambers. The test is a
+  polynomial in two variables. We still cannot transfer the
+  restriction to an arbitrary cut in eight variables. Both
+  calculations are exploratory and outside the submitted proofs.
+
+**Lower-bound direction.** The fourth-moment construction below
+reaches the same limit as the earlier pair relaxation. To go
+further, write the matrix indexed by triples, including the
+six-index entries for disjoint nearby triples. Test the required
+mass in these entries by a Schur complement. Another possibility
+is to replace the host configuration so the persistent radius
+ties are no longer just parallelograms.
 
 ## Fourth moments and a cubic obstruction · 21 December 2026
 

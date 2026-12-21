@@ -34,6 +34,16 @@ $n$ points in general position, [problem 831](https://www.erdosproblems.com/831)
 The upper exponent for $n_k$ is about **4.83491**. The sharp order
 and the exact general values remain open.
 
+* [Rich comparisons](pivots.md) · [PDF](output/pdf/pivots.pdf).
+  Count the other points $x$ giving $R(xab)=R(xcd)$ for each
+  ordered quadruple of distinct anchors. If the total excess
+  above a fixed allowance per quadruple is $O(n^3)$, then
+  $O(k^4/(\log(2k))^{4/5})$ points suffice. In general we
+  prove necessary conditions for the upper exponent to be
+  sharp. Many distinct comparison sextics must each pass
+  through many points, even after excluding a prescribed
+  set of pivots. The example in the code has 38 pivots for
+  one quadruple among 42 points.
 * [Projection kernels](projection.md). Sections 1–3 prove the lower
   bound. We use a mean cosine estimate from the projection argument
   of [Ten Advances, Chapter 2](https://cdn.openai.com/pdf/ten-proofs-oai.pdf#page=53).
@@ -119,6 +129,7 @@ The proofs use analytic bounds. Arb independently encloses the scalar
 constants in the angular theorem.
 
 ~~~sh
+uv run --with sympy==1.14.0 python -B experiments/pivots.py
 uv run --with python-flint==0.9.0 python -B experiments/moments.py
 python3 -B experiments/local.py
 python3 -B experiments/projection.py
