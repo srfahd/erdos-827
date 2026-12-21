@@ -46,6 +46,11 @@ and the exact general values remain open.
   The proof controls repeated comparisons using a second incidence
   estimate. Section 6 applies the hyperbola estimate to reduce the
   algebraic degree bound for models of arbitrary counterexamples.
+* [Product rigidity](rigidity.md). After removing ties with a common
+  side length, the relation on three copies of $P^2$ has no complete
+  tripartite product of sufficiently large size. Grouping two parts
+  together still allows arbitrarily large complete bipartite graphs.
+  Section 8 gives an example.
 * [Fourier proof](frequency.md). The order and random lattice
   construction come from [Ranbaixin](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md).
   The earlier Fourier argument gave
@@ -85,6 +90,7 @@ constants in the angular theorem.
 python3 -B experiments/angular.py
 uv run --with python-flint==0.9.0 python -B experiments/angular_interval.py
 uv run --with sympy==1.14.0 python -B experiments/close.py
+uv run --with sympy==1.14.0 python -B experiments/rigidity.py
 python3 -B experiments/motions.py
 uv run --with sympy==1.14.0 python -B experiments/frequency.py
 uv run --with sympy==1.14.0 python -B experiments/three.py
@@ -471,7 +477,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the angular proof](output/pdf/angular.pdf), [the close triples proof](output/pdf/close.pdf), [the Fourier proof](output/pdf/frequency.pdf), [the shell obstruction](output/pdf/barrier.pdf), [the repeated motions paper](output/pdf/motions.pdf), [the degree reductions](output/pdf/descent.pdf), [the arithmetic bounds](output/pdf/arithmetic.pdf), [the Sidon selection](output/pdf/sidon.pdf), [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the rigidity proof](output/pdf/rigidity.pdf), [the angular proof](output/pdf/angular.pdf), [the close triples proof](output/pdf/close.pdf), [the Fourier proof](output/pdf/frequency.pdf), [the shell obstruction](output/pdf/barrier.pdf), [the repeated motions paper](output/pdf/motions.pdf), [the degree reductions](output/pdf/descent.pdf), [the arithmetic bounds](output/pdf/arithmetic.pdf), [the Sidon selection](output/pdf/sidon.pdf), [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 

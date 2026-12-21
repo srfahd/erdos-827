@@ -21,6 +21,41 @@ position and direction of the two endpoints, and try to bound a
 single obstructed endpoint against a second one that still admits
 balanced paths.
 
+## Products of circumradius comparisons · 21 December 2026
+
+[Proof](rigidity.md) · [PDF](output/pdf/rigidity.pdf) · [Exact tests](experiments/rigidity.py)
+
+* Forbid ties that share any side length. For four, five and six
+  vertices their counts are $O(n^3),O(n^{7/2}),O(n^4)$ respectively.
+  The middle case when the shared vertex is opposite both equal
+  sides uses weighted Bézout. Sampling retains $\gg n^{1/3}$ points
+  without these ties. Other ties can still occur.
+* Encode the remaining comparisons as a tripartite relation on three
+  copies of $P^2$. It has no $K_{s,s,s}$ for an absolute $s$.
+  Enlarging three finite lists using polynomial interpolation
+  produces three algebraic correspondences. The key classification
+  says the maps in a product preserving all radii come from one
+  isometry, with possible independent central signs on one
+  rectangular hyperbola. Two signs must agree.
+* **Failed simplification.** After grouping two lists as one, there
+  can still be arbitrarily large complete bipartite graphs, even for
+  disjoint triangles without a common side length. An initial inversion
+  example failed because two inverse pairs would be concyclic.
+  Section 8 now uses two noncongruent hyperbolas. A sign change on
+  one of the target anchors makes the squared base lengths differ by
+  ten. The finite rational example checks 64 comparisons, 17,296
+  triples and 194,580 quadruples of 48 points by exact arithmetic.
+* An independent adversarial review covered the two types of poles,
+  the slope maps, real affine compatibility, parameter fibers and
+  the sharpness example. The revised proof uses a real line in §6
+  and includes the generic finite-fiber justification in §5.
+  A second pass checked the finite product theorem, the change of
+  sign and the count through a common pivot.
+* The product result is independent of the two notes in submission
+  jdydaa. It does not improve the unrestricted exponent by itself.
+  A search for product identities preserving circumradius and
+  related incidence problems did not establish priority.
+
 ## Three nearby vertices · 21 December 2026
 
 [Proof](close.md) · [PDF](output/pdf/close.pdf) · [Exact tests](experiments/close.py)
