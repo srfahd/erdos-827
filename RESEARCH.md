@@ -3,10 +3,44 @@
 ## Current status
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
-remains open. The new [angular construction](angular.md) gives
+remains open. The [nested upper bound](nested.md) gives
+$k^{1025/212}$ up to logarithmic factors. The last submitted
+[angular construction](angular.md) gives
 $\liminf n_k\log k/(k^2\log\log k)\ge0.30436538386589633$.
-The [upper estimate](motions.md) gives exponent $455/94$ up to
-logarithmic factors. These are partial results.
+These are partial results.
+
+**Next step.** Check the projection kernels of Chapter 2 of
+[Ten Advances](https://cdn.openai.com/pdf/ten-proofs-oai.pdf)
+against the shell energy and the sign-uncertainty estimate of
+Chapter 1. In the converse approximation the negative Fourier
+eigenfunction is $(1-4\pi |x|^2/d)e^{-\pi |x|^2}$.
+
+## Nested position partitions · 21 December 2026
+
+[Proof](nested.md) · [PDF](output/pdf/nested.pdf) · [Exact tests](experiments/nested.py)
+
+* The previous calculation left the case of one concentrated
+  endpoint history unresolved. A single global position partition
+  paid for each motion node independently, losing four powers of
+  the prefix scale in the failure count.
+* In the new hierarchy, compatible histories of position and motion
+  are witnessed in just four dimensions by the initial point of a
+  lifted path. A separate final position partition leaves enough
+  degree for the obstruction polynomial. This controls the total
+  one-sided failure mass through scale $D^{1/3}$ without a uniform
+  estimate for individual history weights. The elementary path
+  argument with planar degree $O(k_i^{10})$ suffices.
+* The tests check the exponent identities, the full parameter
+  rectangle for the auxiliary incidence estimate by linearity,
+  and 4,597 sample schedules. They do not prove existence of paths.
+  The first independent review suggested clarifying which limiting
+  polynomial controls failures, which finite choice assigns paths
+  and how whole products determine their pivot history.
+* Continuing beyond $D^{1/3}$ by the same count would cost at
+  least the full mass at the final level. The loss is the factor
+  $(P')^2 Q/D$ in (6) even for a bounded final local degree.
+
+## Previous update and open approaches · 21 December 2026
 
 [Submission jdydaa](SUBMISSION.md) was acknowledged by the form and
 email on 21 December 2026 as a partial update to 96dww8. A verdict
