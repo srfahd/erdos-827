@@ -123,6 +123,143 @@ the full regression suite passed. All previously tested scripts
 were unchanged between these two revisions.
 There is no verdict on this submission yet.
 
+## Binary seven-cube and chord tests · 21 December 2026
+
+**What remains open.** [The catalogue](https://erdosproblemaday.com/problem/827)
+asks for $n_k$ itself. Neither a finite Sidon maximum nor a selection
+theorem with a distribution hypothesis determines it. The current
+unrestricted estimates above have different exponents. The public
+[community repository](https://github.com/teorth/erdosproblems)
+and the [problem page](https://www.erdosproblems.com/827) were checked
+again. A GitHub search for circumradii and problem 827 found no verified
+full solution. The [recent Lean work](https://github.com/lefttosolve2/open-math-agents/commit/64f88e7cc7b684dee13fca8ee4fde98fec8d7574)
+is a subcase in the five-point variant. We inspected its scope and did
+not build it or rely on it. None of these searches proves priority.
+
+**Finite result.** [Binary seven-cube](cubes67.md) · [PDF](output/pdf/cubes67.pdf).
+We obtained $f(7)=24$ for Sidon sets in the binary cube with ordinary
+integer addition. [OEIS A309370](https://oeis.org/A309370) already
+credits Christian Sievers for the lower bound. We checked
+[Wilder's repository](https://github.com/jaredwilder/binary-sidon-f7/blob/3cc86365f2864cf8509032a31c529684c2c5c21c/README.md)
+including the 300 pair sums of its witness with doubles. That search
+leaves 25 unresolved. The new upper calculation is independent of
+its solver. In a split of size 25 the larger section has size 13–15.
+Even if the individual sections are Sidon their nonzero difference
+sets must be disjoint. The budget of 48 for three times the number of
+edges plus the number of distance-two pairs, counted within each
+section and summed over sections, matters
+most in the 13+12 split. Ignoring compatibility gives only 30.
+
+Both C++17 programs were run to completion. The second was written
+from the mathematical description without the first source. It uses
+ternary arithmetic, different symmetry choices and reversed order
+in the second search. Both share the slice lemma and cost thresholds.
+The reported first-search leaves and second searches were as follows.
+
+| Larger size | First program, leaves | Second searches | Alternate, leaves | Second searches |
+|---:|---:|---:|---:|---:|
+| 15 | 579900 | 1019 | 200994 | 21763 |
+| 14 | 24938160 | 38405 | 7846306 | 908336 |
+| 13 | 195927276 | 281220 | 54172166 | 6906929 |
+
+No compatible completion reached 25. On one local CPU thread these
+runs took about 91 and 397 seconds. Exact commands are in the paper.
+The alternate source differs from the original run only in a comment
+giving the path from the project root. No extra RunPod rental was
+needed. The earlier discovery scan on RunPod remains separate.
+
+[Integer projections](experiments/cubes67.py) verify general position
+and the witnesses directly, computing centers and squared radii over
+the rationals. A second check used primitive circle equations and
+the side-length formula. The 64-point set has 9,622 distinct radii,
+and the 128-point set has 68,082. The largest rainbow subsets have
+15 and 24 members by the slice theorem and the explicit witnesses.
+Thus $n_{16}\ge65$ and $n_{25}\ge129$. For $m$ sections the same
+argument gives $n_{1+\lfloor(81m+144)/10\rfloor}\ge64m+1$.
+Two adversarial AI reviews checked the finite arguments, including
+the symmetry rules, costs and the projection. No unresolved objections
+remain. These are computational proofs subject to external review.
+
+**Upper result.** [Chord directions](chords.md) · [PDF](output/pdf/chords.pdf).
+At scale $L$, partition by position and label ordered chords by
+signs of scalar comparisons. A comparison curve splits into $O(L)$
+arcs on which these signs agree. A long arc supplies many determining
+tuples. Counting all of them instead of disjoint consecutive tuples
+absorbs unbounded multiplicities by a power of $L$. This yields
+a bound for any point set in terms of a seventh moment. In a chart
+satisfying the rectangle condition the exponent for the threshold
+is at most $80/17$, with logarithmic gain $(\log k)^{-16/17}$.
+The turning-angle method for grids in
+[Ezra and Sharir, pp. 6–7](https://doi.org/10.4230/LIPIcs.ISAAC.2025.30)
+is a related precedent. The new tests also allow any fixed definable
+family. The proof uses the earlier coefficient classification and
+energy-to-selection transfer, with the subcollection bound for the
+inverse result. Independent adversarial checks gave no open objection
+conditional on these inputs. We clarified algebraic containment,
+direction counts and the quantifiers on test families.
+
+Run `python3 -B experiments/chords.py` for the power calculations,
+mixed moments and finite chain checks. The 16-point cube projection
+with two levels per axis gives $M=112$ and $Z=4489744$ with linear
+probes, $Z=1968232$ with logarithmic probes. On 32 parabola points
+the two lists have equal counts. These examples do not prove any
+asymptotic conclusion.
+
+**Failed routes and next step.** The conic bound at a fixed pivot still
+costs $n^{21339/6970+o(1)}$ on summing all matched blocks, above the
+required $n^3$. A sign test that demands a low moment on a large
+subset is also insufficient. Section 5 constructs $n^{0.58}$ groups
+of $n^{0.42}$ points, defeating every list of the allowed size from a
+fixed definable family, on every subset of $n^{1-o(1)}$ points.
+The moment is at least $n^{3.94-o(1)}$ even though a generic choice
+has no equal radii. Finally the two-intersection hypothesis in the
+[Chan–Zheng preprint](https://arxiv.org/abs/2612.08300) fails here
+by [the local example](proximity.md).
+
+**A way past that example.** For the disks in §5 of the chord note
+we may also choose the markers with any 28 evaluation rows on plane
+polynomials of degree at most six independent. These are finitely many
+open dense conditions, since those evaluations span the dual of the
+28-dimensional space. By continuity the disks can be so small that
+any degree-six curve or curve of smaller degree meets at most 27 disks,
+even allowing the points inside to be chosen later. Thus a comparison
+curve cannot collect arbitrary contributions from all the disks.
+
+Here is a separate calculation for exploring this step, outside the
+two papers. Suppose $P$ has a partition into clusters of size at most
+$m=n^{21/50}$, and each relevant irreducible curve meets at most
+$H\le n^{23/100}$ clusters. Take $v=n^{47/850}$ and cut off the pivot
+counts of individual components at $2Hv$. For the three families
+$(s,j)=(8,0),(6,1),(5,2)$ of the incidence note, write $r_i$ for
+the curve population in cluster $i$. If $r=\sum r_i>2Hv$, then
+$r^{1+j}\le 2^{1+j} H^j\sum_{r_i>v}r_i^{1+j}$.
+Sum first within each cluster of size $m_i$. The rich-curve estimate
+in §6 of the nested proof gives, for $p_s=(5s-4)/2$, at most
+$$
+ n^{o(1)}H^j
+ \left(nm^{s-1}v^{1+j-p_s}+nm v^{j-2}+nm^j\right)
+$$
+after summing dyadic richness and using $\sum m_i=n$.
+The $m_i/u$ term at local richness $u$ uses $u\le m_i$.
+The bound is $n^{3+o(1)}$ for each family. In the first term for
+$s=8$ the exponent is exactly $1+7(21/50)-17(47/850)=3$.
+Here $n^{o(1)}$ means an arbitrarily small fixed power with
+constant allowed to depend on it. Each quadruple has at most six components, so use the cutoff
+$12Hv$ in the excess estimate of [rich comparisons](pivots.md).
+Bounded-population components lie under the individual cutoff for
+large $n$. This gives
+$\alpha(P)\ge n^{1/4-o(1)}(Hv)^{-3/20}$, a power improvement even
+at this upper limit on $H$. This calculation concerns actual curves
+and uses the input incidence theorems. It is not a general bound.
+
+**Next step.** For nongeneric centers a polynomial partition into
+$n^{0.58}$ clusters may allow order $n^{0.29}$ visits by a curve.
+The calculation only permits $n^{0.23}$. Look for a reduction on
+the number of visits to clusters carrying over $n^{47/850}$ pivots,
+counting with the true anchor multiplicities. In particular distinguish
+a low-degree curve followed by many nearly collinear centers from a
+curve supporting many exact ties.
+
 ## Pair comparisons below the single-triangle precision · 21 December 2026
 
 [Counting pairs](pairjets.md) gets past the single-triangle

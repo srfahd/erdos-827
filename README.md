@@ -281,6 +281,30 @@ uv run --with sympy==1.14.0 python -B experiments/pencils.py
 uv run --with sympy==1.14.0 python -B experiments/arithmetic.py
 ~~~
 
+### Binary seven-cube and finite thresholds
+
+[Proof](cubes67.md) · [PDF](output/pdf/cubes67.pdf) · [First enumeration](experiments/cubes67.cpp) · [Alternate enumeration](experiments/cubes67_alt.cpp) · [Planar witnesses](experiments/cubes67.py)
+
+The maximum size of a Sidon set in $\{0,1\}^7$ with ordinary integer
+addition is 24, by two exhaustive implementations using a common
+reduction. The explicit configurations of 64 and 128 planar points
+have maximum rainbow sizes 15 and 24. Consequently $n_{16}\ge65$
+and $n_{25}\ge129$. Section 1 gives further bounds for products
+with a simplex. See [the research log](RESEARCH.md) for counts,
+references and limitations.
+
+### Chord directions and repeated circumradii
+
+[Proof](chords.md) · [PDF](output/pdf/chords.pdf) · [Finite checks](experiments/chords.py)
+
+If in some projective chart in the unit square every rectangle of
+dimensions $n^{-1/4}$ by $n^{-1/2}$ contains $O(n^{1/4})$ points,
+$O(k^{80/17}(\log(2k))^{-16/17})$ points suffice. Radii are always
+measured in the original coordinates. The paper also gives an
+unrestricted necessary condition via a seventh moment of counts of
+chord directions. Section 5 shows why small moments on a large
+subset cannot be assumed for scalar tests in a fixed definable family.
+
 ### Counting pairs of triangles on digit grids
 
 [Two triangles at once](output/pdf/pairjets.pdf) allows
