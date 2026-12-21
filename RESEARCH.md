@@ -8,13 +8,12 @@ $\liminf n_k\log k/(k^2\log\log k)\ge0.30436538386589633$.
 The [upper estimate](motions.md) gives exponent $455/94$ up to
 logarithmic factors. These are partial results.
 
-[Submission 96dww8](SUBMISSION.md) was acknowledged by the form and
-email on 21 December 2026. Its Fourier coefficient was
-$0.2710954794\ldots$. A verdict on that update is pending.
-At [e6a5fa9](https://github.com/srfahd/erdos-827/tree/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853)
-all 108 tracked files matched the public archive, all 17 PDFs
-rebuilt byte for byte, and the test suite passed from the extracted
-archive.
+[Submission jdydaa](SUBMISSION.md) was acknowledged by the form and
+email on 21 December 2026 as a partial update to 96dww8. A verdict
+is pending. At [835fd9f](https://github.com/srfahd/erdos-827/tree/835fd9f011c468e2f3df566294e01607988fac0e)
+all 116 tracked files matched the public archive, all 19 PDFs rebuilt
+byte for byte and the regression suite passed from the extracted
+archive. The two new notes are independent of the moving path proof.
 
 **Next step.** The repeated motion proof still stalls at mass $N/D$
 in a single endpoint plane. Separate parameters controlling the

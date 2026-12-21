@@ -1,5 +1,59 @@
 # Erdős Problem a Day submission log
 
+## Angular lower bound and close triples · jdydaa
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**jdydaa** for problem 827 on 21 December 2026 in the queue.
+The confirmation email gave the same reference. The indicated path
+if published is `/submission/jdydaa`. This was a partial update to
+96dww8, signed Fahd Afwallah with permission to publish. The private
+email field is omitted. All 116 tracked files matched the public archive at
+[the submitted revision](https://github.com/srfahd/erdos-827/tree/835fd9f011c468e2f3df566294e01607988fac0e).
+All 19 PDFs rebuilt byte for byte from the archive and the regression
+suite passed there.
+
+### Submitted text
+
+**Erdős 827 — an angular kernel and close triples on algebraic curves**
+
+Please treat this as one consolidated partial update to 96dww8. The two notes are independent of each other and of the earlier upper bound via moving paths. The first four pages of angular.pdf contain the general lower bound. Neither the sharp growth nor the exact unrestricted threshold is settled.
+
+Write $n_k$ for the least size forcing a $k$-subset whose unordered triples have pairwise distinct circumradii in a planar set with no three collinear and no four concyclic. With natural logarithms we obtain
+
+$$
+\liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
+\ge \frac{(6/e)^{3/2}}{2\sqrt\pi\, m_*^4}
+=0.30436538386589633\ldots ,
+$$
+
+where $m_*$ is the minimum over $\alpha>0$ of
+
+$$
+\exp((1+\alpha)\log(1+\alpha)-\alpha\log\alpha)
+\sqrt{2-\frac{4\sqrt{\alpha(1+\alpha)}}{1+2\alpha}}.
+$$
+
+The parallelogram obstruction and generic projection are due to SamKorsky, the order of growth and lattice construction to Ranbaixin. Our previous Fourier test gave $0.2710954794\ldots$. The new ingredient is to apply the Cohn–Zhao transform from their Theorem 3.4 to the square of a band of orthonormal zonal polynomials. The three-term recurrence forces the cosine between shifts to concentrate. The induced radial kernel gives a uniform energy lower bound by rotation averaging, and the lattice choice works simultaneously for every candidate subset.
+
+The appendix to angular.pdf proves a matching limit for the specified class of mixtures of angular squares. The square roots have nonnegative orthogonal coefficients. The proof uses a degree truncation and a Chebyshev estimate on the compressed multiplication operator. This is a limitation of that test only.
+
+Separately, close.pdf gives threshold $O_{D,\epsilon}(k^{3+\epsilon})$ on any real algebraic curve of bounded degree $D$, and $O_\epsilon(k^{50/17+\epsilon})$ on a rectangular hyperbola. On an absolutely irreducible support the sum of squared radius multiplicities is $O_{D,\epsilon}(n^{13/3+\epsilon})$, improving to $O_\epsilon(n^{43/10+\epsilon})$ on the hyperbola. We adapt Orit E. Raz's proximity argument to three vertices. A critical-value argument bounds the exceptional components of highest multiplicity. For generic comparisons, monodromy gives irreducibility. Lifting matched pairs to alternate isotropic zeros and pulling the image curve back to real pairs then controls weights by a second incidence bound. The hyperbola has an explicit reciprocal identity in place of that argument. Section 6 gives consequences for fields of definition of arbitrary counterexamples.
+
+The README gives reproduction commands and dependencies. All 19 PDFs rebuilt byte for byte from the linked revision, and the regression suite passed there. Arb encloses the scalar constants. The finite tables illustrate the proof and do not certify its asymptotic or geometric steps.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [angular.pdf](https://github.com/srfahd/erdos-827/blob/835fd9f011c468e2f3df566294e01607988fac0e/output/pdf/angular.pdf)
+* [close.pdf](https://github.com/srfahd/erdos-827/blob/835fd9f011c468e2f3df566294e01607988fac0e/output/pdf/close.pdf)
+* [README.md](https://github.com/srfahd/erdos-827/blob/835fd9f011c468e2f3df566294e01607988fac0e/README.md)
+* [angular.py](https://github.com/srfahd/erdos-827/blob/835fd9f011c468e2f3df566294e01607988fac0e/experiments/angular.py)
+* [angular_interval.py](https://github.com/srfahd/erdos-827/blob/835fd9f011c468e2f3df566294e01607988fac0e/experiments/angular_interval.py)
+* [close.py](https://github.com/srfahd/erdos-827/blob/835fd9f011c468e2f3df566294e01607988fac0e/experiments/close.py)
+
 ## Fourier lower bound and repeated motions · 96dww8
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

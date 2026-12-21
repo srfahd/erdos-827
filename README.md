@@ -10,7 +10,7 @@ means no three collinear and no four concyclic.
 
 ## Current bounds for arbitrary point sets
 
-[Partial submission 96dww8](SUBMISSION.md) is in the review queue.
+[Partial update jdydaa](SUBMISSION.md) is in the review queue.
 
 [**Angular lower bound**](output/pdf/angular.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Repeated motions**](output/pdf/motions.pdf) · [**Limits of translations**](output/pdf/barrier.pdf) · [**Metric degrees**](output/pdf/descent.pdf) · [**Arithmetic bounds**](output/pdf/arithmetic.pdf)
 
