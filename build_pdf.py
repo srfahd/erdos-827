@@ -1,4 +1,4 @@
-"""Build the note and its supplement. Requires Pandoc 3.15 on PATH. See README for packages."""
+"""Build the research notes. Requires Pandoc 3.15 on PATH. See README for packages."""
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -66,3 +66,4 @@ def build(sources, title, filename):
 if __name__ == "__main__":
     build(SOURCES, TITLE, "circumradii.pdf")
     build(("curves.md",), "Points on an algebraic curve", "curves.pdf")
+    build(("reconstruction.md",), "Reconstructing counterexamples", "reconstruction.pdf")

@@ -33,6 +33,11 @@ general threshold.
 
 ## Current result
 
+The [arithmetic reduction](#reconstruction-and-the-general-determination-problem)
+and [reference code](experiments/threshold.py) are the current work on
+determining the entire sequence. The quantitative results below remain
+the bounds on its growth.
+
 The [revised submission hu6tkr](SUBMISSION.md) was acknowledged on 21 December 2026.
 The revised note, curve supplement, priority correction and six checks are
 [frozen together](https://github.com/srfahd/erdos-827/tree/f94ca0df0fbba73876193ee9d93b56ba9c9ecb4d).
@@ -220,20 +225,87 @@ before elimination. We have checked its design in the source but have
 no independent Lean build or verdict. Simply stating that the function
 is computable would add little.
 
-A new approach is to reconstruct a counterexample from relatively few
-of its own points. For a point $x$, mark a base $ab$ if $R(xab)=R(cde)$
-where $x$ is absent from the second triangle. The other vertices may
-overlap. Two distinct marked bases make $x$ one of finitely many circle
-intersections determined without $x$. An alteration argument controls
-how many points have fewer than two marks. Sampling can then reduce the
-number of real parameters needed for the entire threshold to
-$O(k\log k)$. The next step is to prove both directions of the resulting
-finite formula, including tangencies and the absence of spurious patterns
-in sign determination.
+## Reconstruction and the general determination problem
 
-A separate obstacle to enumerating the full collection of good subsets
-is its size. Two transverse circles prescribed by ten independent anchor
-points encode ten choices in one new point. The [exact test](experiments/contacts.py)
-uses two new points at once, with twenty anchors. Among 128 six-point
-queries exactly the four prescribed choices have repeated radii.
-The test motivates a lower bound for enumeration, not for $n_k$.
+The [new note](output/pdf/reconstruction.pdf) gives a finite arithmetic
+formula for every $n_k$, with an explicit input-size reduction for the
+geometric step. The proof does not give a new numerical value for
+$n_5$ or the sharp asymptotic. The earlier asymptotic submission hu6tkr
+is independent of this work.
+
+* **Elimination.** A first idea was to use the sum of squares of all
+  radius-discriminant products on $k$-sets. The [12 December proposal
+  by asieke](https://github.com/lefttosolve2/open-math-agents/pull/261260)
+  already took that route. We inspected its definitions and conclusion,
+  without compiling the Lean file. We do not claim priority for a finite
+  algorithm. The reference formula here instead reconstructs the possible
+  counterexamples from their own points in a much smaller dimension.
+* **Geometry.** Retaining only a maximal rainbow subset need not give
+  two independent circles for each external point. Two equal triangles
+  may have the new point in common. Instead, count bases of an exclusive
+  vertex. The initial alteration proof gave fewer than $3k$ exceptional
+  vertices. Using disjoint differences from each radius class's common
+  intersection gave $2(k-1)$. Padding a hitting-set problem to uniform
+  size four and applying [Chvátal–McDiarmid](https://arxiv.org/pdf/1401.4851#page=2)
+  improved this to $3(k-1)/2$. The odd equality obstruction and an
+  integer configuration of six points give the precise exceptional
+  maximum for each residue of $k-1$ modulo four. This maximum is an
+  auxiliary quantity and can differ from $n_k-1$.
+* **One round and successive rounds.** Averaging within a random
+  $(3k+1)$-set gives blocks of $3k$ original points which halve the
+  remaining population. The resulting bounded-depth radical tests use
+  $O(k\log k)$ real inputs. Successive intersections can start from at
+  most $\lfloor 3(k-1)/2\rfloor$ points, but the square roots then nest
+  to potentially growing depth. The bound on transcendence degree is
+  $\lfloor5(k-1)/2\rfloor$.
+* **Bit formula.** Applying the standard [Basu–Pollack–Roy algorithms,
+  Chapters 4 and 13](https://mariefrancoiseroy.pages.math.cnrs.fr/bpr-ed2-posted3.pdf#page=554)
+  gives a sign list. The note also spells out an integer recipe using a
+  single product, three successive parameter choices and Hermite traces.
+  A positive ball margin is needed to prevent spurious boundary patterns.
+  A more involved approach using all active-constraint subsets and
+  Lagrange multipliers was dropped. It required additional regularity
+  arguments with no advantage for this stage.
+* **Counting.** [Sauermann's Appendix A.1](https://arxiv.org/pdf/1908.11575#page=29)
+  states the Alon–Scheinerman sign bound allowing zeros. A construction
+  prescribing two circles using ten anchor pools gives the matching
+  leading exponent ten for the number of labelled rainbow-query tables
+  when $6\le r=o(n)$. This is a lower bound for explicitly enumerating
+  these tables, not for evaluation by arbitrary methods. The sum of
+  generating block indices is at most twice the size of the witness.
+  Pruning by that sum removes a factor of $\log k$ in the base of the
+  search bound.
+* **Adversarial review.** Independent AI readers examined the sampling
+  argument, the exact residue correction, the generic copies and
+  position tests, the ten-pool construction, the use of infinitesimals,
+  the bit bound and the possibility of circularity. We made the bad-set
+  hypothesis explicit in sampling, added the open-ball margin, detailed
+  the coefficient norms and clarified what the code actually computes.
+  The code's trace signatures use symmetric elimination, and the final
+  scan stores only conflict supports. Neither changes the mathematical
+  decision. The reviewers found no outstanding mathematical objection
+  to the stated reduction. They distinguished this from settling the
+  expected order of growth.
+
+### Verification status and next step
+
+The new [experiments](README.md#reproduce-the-reconstruction-checks) are
+finite checks. The code generated the restricted table of six points,
+reproduced the four-cube seed count and compared the two polynomial
+computations on small examples. It has not generated the whole unrestricted
+list at any $k\ge4$. Even with the reduced number of variables, the
+number of slots per block is an obstacle to direct evaluation. The
+faithful scope is an exact structural reduction and arithmetic formula.
+There is no verdict of acceptance as a solution of the open problem.
+
+A concrete next question is how many **simultaneously selectable**
+intersections there can be. In any admissible selection containing the
+anchors, two different exterior points cannot use the same circle
+through two anchors, by general position. This constraint is lost in
+the bound of $O(k^{10})$ slots per block. Encode it as a matching on the
+circle records of a chosen block, preserving equal radii across blocks,
+and bound the matching size under the absence of a rainbow $k$-set.
+The per-block bound from the number of circles alone is $O(k^5)$, already
+weaker than the incidence theorem. An improvement must exploit the
+compatibility of the different circles and the absence of rainbow
+subsets together.

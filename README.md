@@ -1,12 +1,84 @@
 # Distinct circumradii in the plane
 
-[**Main note**](output/pdf/circumradii.pdf) · [**Curve supplement**](output/pdf/curves.pdf) · [Problem 827](https://www.erdosproblems.com/827) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md)
+[**Reconstruction**](output/pdf/reconstruction.pdf) · [**Incidence bound**](output/pdf/circumradii.pdf) · [**Curve supplement**](output/pdf/curves.pdf) · [Problem 827](https://www.erdosproblems.com/827) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md)
 
 **Fahd Afwallah · 21 December 2026 · Partial results for external review**
 
 Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
-means no three collinear and no four concyclic. The note gives, for every
+means no three collinear and no four concyclic.
+
+## Exact reconstruction and finite formula
+
+[Read the nine-page paper](output/pdf/reconstruction.pdf) · [Markdown proof](reconstruction.md) · [Reference code](experiments/threshold.py)
+
+Any set without a rainbow $k$-subset can be reconstructed from
+$O(k\log k)$ of its own points, using one round of circle intersections.
+Allowing successive constructions reduces the starting set to at most
+$\lfloor 3(k-1)/2\rfloor$ points. Section 2 determines the maximum
+number of points having fewer than two witness bases, for every $k$.
+
+Sections 3–5 turn reconstruction into an exact arithmetic formula.
+For a finite list of realizable tables, $B_T$ is the independence
+polynomial of a hypergraph on the point slots. Both the list and the
+hypergraphs are specified from $k$ alone. The result is
+
+$$
+n_k=1+\deg\left(\sum_{T\in\mathcal T_k} B_T(z)\right)
+\quad(k\ge4).
+$$
+
+Section 6 proves that even recording just the rainbow six-subsets gives
+$n^{(10+o(1))n}$ different labelled tables in the unrestricted problem.
+The reconstructed list only needs to cover the obstructions.
+
+**Scope.** This is an algorithmic determination. The formulas and
+experiments have not produced a new evaluated small threshold or a sharp
+asymptotic. The earlier [proposal by asieke](https://github.com/lefttosolve2/open-math-agents/pull/261260)
+already gave an arithmetic approach. We make no claim of priority for
+computability or of an accepted full resolution.
+
+### Reproduce the reconstruction checks
+
+Use Python 3.10 or later, with assertions enabled.
+
+~~~sh
+python3 -B experiments/sharp.py
+python3 -B experiments/seeds.py
+python3 -B experiments/contacts.py
+python3 -B experiments/radical.py
+python3 -B experiments/table.py
+uv run --with python-flint==0.9.0 --with sympy==1.14.0 python experiments/hermite.py
+uv run --with python-flint==0.9.0 --with sympy==1.14.0 python experiments/threshold.py
+uv run --with python-flint==0.9.0 --with sympy==1.14.0 python experiments/replay.py
+~~~
+
+| Check | What is verified |
+|---|---|
+| Exceptional points | The six integral points have exactly three collisions, one witness base per point and no rainbow five-subset. |
+| Generating sets | The projected four-cube has 400 minimum generating subsets of size seven. Both centres are verified for every external point. |
+| Ten anchor choices | The constructed 22-point set has exactly four prescribed repeated radii. All 128 queries have the predicted answers. |
+| Radical signs | Nested and dependent square roots, both tangencies, near-zero signs and degenerate inputs. |
+| Table counts | Direct counts agree with inclusion–exclusion on a small table. A separate exhaustive check validates the pruning by block index. |
+| Hermite traces | Multiple roots, nonreal conjugate pairs, formal signs, fixed margins for known one-variable tests and an excluded boundary. |
+| Predicate replay | On a four-anchor restriction with one intersection, 1,442 predicates agree after eight substitutions, including three disabled branches. This local test bypasses sign sampling. |
+| Composition | The initial values, fixed six-point data, a variable coincidence test and intersections in homogeneous coordinates. |
+
+The command-line scripts run small examples. The function
+`threshold(k)` is a reference implementation of the composition.
+**Do not run the unrestricted construction for $k\ge4$ on a workstation.**
+The memory and time requirements are prohibitive. The proof gives the
+algorithm in arbitrary-precision arithmetic. This Python version also
+faces ordinary machine and library size limits. It stores conflict
+supports sufficient for the hypergraph calculation. It does not emit
+the full equality patterns counted in Section 6. The optional
+`hermite.py --full` only exercises the three formal parameters on
+one variable and can take substantial time.
+
+## Quantitative bounds for the original problem
+
+
+The incidence note gives, for every
 $\varepsilon>0$ and all sufficiently large $k$,
 
 $$
@@ -14,7 +86,7 @@ c\, k^2\frac{\log\log k}{\log k}
 \ \le\ n_k\ \le\ C_\varepsilon k^{34/7+\varepsilon}.
 $$
 
-The exact threshold remains open. **Priority correction, 21 December 2026.**
+The asymptotic gap remains open. **Priority correction, 21 December 2026.**
 The lower bound and its method were already given by [Ranbaixin, 16 December 2026](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md).
 The first release missed that paper. The contribution submitted for
 assessment concerns the **upper bound**, the concentration theorem and the separate result on algebraic curves.
@@ -36,7 +108,7 @@ assessment concerns the **upper bound**, the concentration theorem and the separ
 
 [Context and attribution](overview.md) · [Internal review and remaining gap](RESEARCH.md)
 
-## Reproduce the checks
+### Reproduce the quantitative checks
 
 The proofs do not rely on code. Use Python 3.10 or later. The first three
 scripts use only the standard library. Each remaining script uses SymPy and should
@@ -69,7 +141,7 @@ at most 228 and residue one. The support size is strictly below $6162^2/8$.
 This illustrates the finite counting argument, without a claim of priority for
 this numerical instance.
 
-## Build the PDF
+## Build the PDFs
 
 With Pandoc 3.15 on the executable path, run
 
@@ -77,7 +149,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 
