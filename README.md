@@ -268,6 +268,17 @@ uv run --with sympy==1.14.0 python -B experiments/pencils.py
 uv run --with sympy==1.14.0 python -B experiments/arithmetic.py
 ~~~
 
+### Nonlinear projections and height tests
+
+[Three nonlinear projections](output/pdf/transverse.pdf) improve the
+selection exponent for separated hierarchies of any fixed branching
+with uniformly nonflat splits, including arbitrary gaps between
+scales. [The angle argument](output/pdf/gradient.pdf) gives a separate
+proof with an additional finite hypothesis. [Rounded heights](output/pdf/height.pdf)
+give a sharp limit on a class of lower bound constructions. The
+general bounds above are unchanged. See [the log](RESEARCH.md)
+for assumptions, limitations, review and reproduction instructions.
+
 ## Earlier bounds and the six-point Sidon theorem
 
 [Consolidated submission p439nn](SUBMISSION.md) is in the review queue.

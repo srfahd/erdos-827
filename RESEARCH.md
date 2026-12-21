@@ -96,6 +96,83 @@ all 193 tracked files matched the public archive. All 37 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+## Three nonlinear projections and rounded heights · 21 December 2026
+
+**Upper side.** [The new selection theorem](transverse.md) applies
+to a balanced tree of fixed branching $B\ge3$ on $n=B^d$ points.
+Distances at a first split at depth $j$ are within fixed factors
+of $\rho_j$. The ratio $\rho_{j+1}/\rho_j$ can be arbitrarily
+small, and is bounded above by a sufficiently small fixed constant.
+No strip of width $s\rho_j$ can meet all children, for fixed $s>0$.
+There are no restrictions on orientations. Under these assumptions
+the exponent in the guaranteed subset size exceeds $212/1025$ by
+a fixed positive amount depending on the parameters. The theorem
+does not improve the unrestricted exponent.
+
+[The angle proof](gradient.md) first got the result under an
+additional finite test on the number of children per strip.
+The central coefficient for four lists can be too large, for
+example if five children out of six line up. I considered using
+incidence bounds for approximate angles. Turning all such incidences
+into exact ones simultaneously required an extra gap at a prescribed
+precision. The proof in transverse.md avoids that requirement.
+If three sufficiently different directions all have few bins,
+a large set of points defines a bipartite graph. A row neighborhood
+and a column neighborhood inherit separated tree distances.
+On their product, a strict four-variable counting inequality bounds
+coincidences of the third coordinate even after nonlinear errors.
+Summing over rectangles gives a gain beyond one half. Pruning
+rich bins makes the disk criterion apply to the surviving triangles.
+Two independent adversarial reviews of this proof checked the
+exponents and the hypotheses of D, S and N. We clarified the
+rapid case hypothesis and the use of template sites before generic
+perturbation. The cited earlier results remain inputs.
+
+**Lower side.** [The height test](height.md) lifts the whole base
+ball by rounding a strongly convex height. The leading coefficient
+in the continuous signed positive definite kernel test cannot
+beat that of [the projection construction](projection.md) for
+bands, graphs with the stated upper Hessian control, or common
+kernels at all phases. One arbitrary phase without that control
+costs a factor two in the upper estimate. The same sharp coefficient
+holds for any finite number of disjoint radial layers of squared
+width at most $B^2$ with distinct discrete labels, even if the
+label dimension grows. Here $B$ has the volume normalization of
+height.md. The proof uses the horizontal marginal of a product
+with an autocorrelation before radializing. The reviewers asked
+to make the graph assumptions and the uniformity in the layers
+explicit. These are limits specific to these tests.
+
+**Other obstruction.** [Forced motion failures](notes/forced.md)
+explains why changing only the last cut or the weights can leave
+almost all red pairs failing with old cuts fixed. The blue bound
+requires a specified prefix assignment and a certified last step.
+Neither colour is asserted to represent actual equal radii.
+
+**Checks.** Run the following in the repository root with Python 3.
+
+```sh
+for name in gradient transverse height forced; do python3 -B experiments/$name.py; done
+```
+
+These check central coefficients, rectangle counts, fibers, phases
+and a two-stage model. They do not prove any asymptotic result.
+[The newest k=5 GitHub lead inspected](https://github.com/lefttosolve2/open-math-agents/commit/64f88e7cc7b684dee13fca8ee4fde98fec8d7574)
+concerns a local orthocentric configuration. I read the changed
+Lean file, did not compile it, and use no result from it. The
+[catalogue](https://erdosproblemaday.com/problem/827) still listed
+the main question as open at this check.
+
+**Next step.** Remove the strip assumption. When many projections
+point in the same direction, their angles can be nearly constant
+along a very thin arc. Try the lift and change of chart of
+[binary trees](binary.md) on such arcs. The specific difficulty
+is that on a tilted chart the two coordinates of a fixed fiber
+need not inherit the original prefix gaps together. One must pay
+for the extra height information without losing the strict gain
+in (2) of transverse.md. Even that step would leave arbitrary
+point sets without balanced hierarchies.
+
 ## Circumdisks, two hierarchies and dense lattices · 21 December 2026
 
 [Random circumdisks](disks.md) · [PDF](output/pdf/disks.pdf) · [Checks](experiments/disks.py)
