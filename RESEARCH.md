@@ -25,6 +25,13 @@ all 128 tracked files matched the public archive, all 22 PDFs rebuilt
 byte for byte and the regression suite passed from the extracted
 archive. These checks do not certify the proofs.
 
+[Supplement 4869ne](SUBMISSION.md) on local distributions was
+acknowledged by the form and email. We requested grouping with
+yud68a. The public archive at [86a4fc5](https://github.com/srfahd/erdos-827/tree/86a4fc50c491896cd0cdd019042aa925224d5a5e)
+matched all 131 tracked files. All 23 PDFs rebuilt byte for byte
+and the checks for projection, nested partitions and local laws
+passed there. The acknowledgment is not a verdict.
+
 **Next step.** The attempt to extend pair moments has produced
 local distributions through every level $k^\alpha$ with
 $\alpha<1/2$, but the constructed family fails conditional

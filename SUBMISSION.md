@@ -1,5 +1,37 @@
 # Erdős Problem a Day submission log
 
+## Local distributions supplement · 4869ne
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**4869ne** on 21 December 2026 in the queue. The confirmation email
+gave the same reference. The indicated path if published is
+`/submission/4869ne`. We requested grouping with yud68a. It was signed
+Fahd Afwallah with permission to publish. The private email field
+is omitted. All 131 files matched the public archive at
+[the submitted revision](https://github.com/srfahd/erdos-827/tree/86a4fc50c491896cd0cdd019042aa925224d5a5e).
+
+### Submitted text
+
+**Supplement to yud68a — local Sidon laws on the random shell**
+
+Please group this with yud68a if possible. It is a limitation of the method in projection.pdf §5. It makes no further claim on the value of $n_k$.
+
+Use the same random lattice shell as in that section. Let $a>\Phi(m_0r)$ and fix $0<\alpha<1/2$. With probability tending to one there are consistent probability laws on all subsets of at most $\lfloor k^\alpha\rfloor$ indices, supported on Sidon selections, with uniform one-point probabilities $k/n$ and positive semidefinite full unconditional covariance. The fixed-size equations and per-difference bounds hold under every positive local assignment with room for one and two additional indices respectively.
+
+The construction in local.pdf first uses a localized Fourier estimate to control distant pair entries. It corrects the desired pair marginals directly at the top level using orthogonal projections and a conditional fourth moment estimate. The local laws do not extend to any global law. The obstruction in §4 is that the construction allows at most one chosen near pair locally, whereas positive semidefinite covariance and the size constraint force a large expected number of near pairs globally. This particular auxiliary restriction also gives a limiting exponent of 1/2. Neither obstruction applies to arbitrary Sidon sets.
+
+The independent finite check runs with "python3 -B experiments/local.py". It tests all 1,697 assignments through size four on two disjoint squares and the conditional projection on 64 ordered rows. These finite checks illustrate identities only. All 131 files matched the public archive at the linked revision, and all 23 PDFs rebuilt byte for byte.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [local.pdf](https://github.com/srfahd/erdos-827/blob/86a4fc50c491896cd0cdd019042aa925224d5a5e/output/pdf/local.pdf)
+* [projection.pdf](https://github.com/srfahd/erdos-827/blob/86a4fc50c491896cd0cdd019042aa925224d5a5e/output/pdf/projection.pdf)
+* [local.py](https://github.com/srfahd/erdos-827/blob/86a4fc50c491896cd0cdd019042aa925224d5a5e/experiments/local.py)
+
 ## General bounds and the semidefinite transition · yud68a
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
