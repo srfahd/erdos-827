@@ -48,6 +48,26 @@ $n$ points in general position, [problem 831](https://www.erdosproblems.com/831)
 The upper exponent for $n_k$ is about **4.83491**. The sharp order
 and the exact general values remain open.
 
+* [Many distance scales](annuli.md) · [PDF](output/pdf/annuli.pdf).
+  For any origin put $B$ equal to the maximum occupancy of
+  $r\le |p-o|\le2r$ over $r>0$, and $L=\min(n/B,n^{11/16})$.
+  There is a subset with distinct circumradii of size at least
+  $(n^{212/205}L^{3569/50840})^{1/5}$ up to logarithmic losses.
+  For lacunary distances the exponent is $859/3968$.
+  See the [exact tests](experiments/annuli.py).
+* [Separated clusters](gaps.md) · [PDF](output/pdf/gaps.pdf).
+  An explicit power gain holds for balanced clusters at a
+  sufficiently large gap between the scales of distances
+  within and between clusters. The gap hypothesis is strong.
+  It includes the binary hierarchies with distances comparable
+  to $\exp(-2^j)$ at the first differing digit $j$.
+  See the [exact tests](experiments/gaps.py).
+* [Joint partitions and conditional ranks](joint.md) · [PDF](output/pdf/joint.pdf).
+  The exponent in the sufficient test for the fraction of
+  occupied group pairs at a pivot and radius drops from
+  $122/205$ to $104/205$ for balanced groups. A second test
+  uses just one grouped endpoint. See the [checks](experiments/joint.py)
+  and the separate [digit grid example](notes/digits.md).
 * [How many groups must share a radius?](shared.md) · [PDF](output/pdf/shared.pdf).
   On any list of $L$ radii there are at most
   $n^3\min(1,(L/n^{212/205})^{205/367})$ triangles up to
@@ -185,6 +205,13 @@ The proofs use analytic bounds. Arb independently encloses the scalar
 constants in the angular theorem.
 
 ~~~sh
+python3 -B experiments/annuli.py
+python3 -B experiments/gaps.py
+python3 -B experiments/joint.py
+python3 -B experiments/digits.py
+python3 -B experiments/shared.py
+python3 -B experiments/tubes.py
+python3 -B experiments/ranks.py
 python3 -B experiments/arrays.py
 python3 -B experiments/velocity.py
 python3 -B experiments/definable.py

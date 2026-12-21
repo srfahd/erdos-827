@@ -80,6 +80,128 @@ all 168 tracked files matched the public archive. All 30 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+## Distance scales and conditional ranks · 21 December 2026
+
+[Distance scales](annuli.md) · [PDF](output/pdf/annuli.pdf) · [Checks](experiments/annuli.py)
+
+[Separated clusters](gaps.md) · [PDF](output/pdf/gaps.pdf) · [Checks](experiments/gaps.py)
+
+[Joint partitions](joint.md) · [PDF](output/pdf/joint.pdf) · [Checks](experiments/joint.py)
+
+**Scope.** These three partial results leave the general bounds
+at the top unchanged. The [problem page](https://erdosproblemaday.com/problem/827)
+still lists the problem as open. In a fresh GitHub search, the
+[Lean reduction on isolated bowties](https://github.com/lefttosolve2/open-math-agents/commit/e46ada6f1a94e87bc4eb4f98f9dbedb48fb0d2a0)
+uses 37 points in a subproblem for $k=5$. The
+[hyperbola and Cassini commit](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/commit/e1a584bce4a7122a958d1b8e751ecd66f153a610)
+contains special identities and files for $n_4\le9$.
+I checked the scope in the actual changes. I did not compile
+those Lean modules and none of our proofs uses them.
+The other hits with “circumradii” and “erdos” were again
+the problems 89 and 831 and the axiomatized gallery entry
+discussed below. No general resolution surfaced. Priority and
+human verification are open.
+
+**Results.** Let $\gamma=212/205$, $e=6-\gamma$, and let $\alpha$
+be the largest size of a subset with all circumradii distinct.
+At any origin let $B$ be the maximum occupancy of a factor-two
+annulus. Set $L=\min(n/B,n^{11/16})$. Then up to logarithmic
+losses
+$$
+ \alpha\gtrsim(n^\gamma L^{3569/50840})^{1/5}.
+$$
+For $\alpha\le n^{\gamma/5+o(1)}$, at **every** origin and
+every fixed $0<\tau\le1/2$, all but $O(n^{1-\tau/20})$ points
+must be in at most $n^\tau$ dyadic annuli. A first argument
+required additional sparsity of the slopes to every pivot.
+It could not handle cancellation near circles and lines.
+The replacement fits each class to a circle or line in the
+coordinates $1,x,x^2+y^2$, works with the signed reciprocal
+diameter, and uses an interval covering bound for the terms
+where no single residual dominates.
+
+For $0<a<1/100$ put $\epsilon=a/10^6$. In a set of diameter
+at most one with $n^{a+o(1)}$ clusters of size at most
+$n^{1-a+o(1)}$, suppose the intercluster separation is at least
+$\rho\le n^{-10}$ and the diameters at most $\rho^D$ for
+$D=(10^{12})^{10^8+10}$. Then
+$\alpha\ge n^{(\gamma+43\epsilon/410)/5}$ for large $n$.
+One example is a balanced binary hierarchy with pair distances
+comparable to $\exp(-2^j)$ at the first differing digit $j$.
+The proof first projects the lifted set onto a plane preserving
+areas across distinct clusters, even at collinear planar markers.
+It then separates the height and direction tests, using conic
+arcs in one case and a crossing bound on rich narrow strips in
+the other. The gap hypothesis cannot be removed by treating
+the fine labels in a cell as exactly coincident.
+
+For the joint bound we pool matched pairs across all first
+anchor groups in one motion tree and across all second groups
+in another. For two common balanced partitions into $m$ groups
+each, the exponent needed on the fraction of supporting group
+pairs per pivot and radius falls from $122/205$ to $104/205$,
+up to $m=n^{11/17}$. The elementary rank sampling argument
+still gives only $1/2$, missing by $3/410$. Using a single
+grouped endpoint gives a different conditional test. For a
+sequence with energy at least $n^{e-o(1)}$, there must be
+$n^{3-o(1)}$ triangles such that for every ordering, changing
+the third point uniformly lands within rank distance $u$ at
+the first point with probability less than $u^\zeta$. This
+holds simultaneously for $n^{-\delta_1}\le u\le n^{-\delta_0}$,
+for any fixed $0<\delta_0<\delta_1<1/2$ and $0<\zeta<101/205$.
+It does not rule out such configurations.
+
+**A failed dichotomy and a way around the example.**
+[Four digit grids](notes/digits.md) block the chart, annulus
+and gap criteria even after passage to any subset of size
+$n^{1-o(1)}$. They also block the balanced global rank test
+on the entire sample. This is a limitation of these methods.
+Generic perturbations can make every radius distinct.
+Even without genericity beyond general position, one can pick
+the pivot by the first nonconstant horizontal digit in a
+triangle. This reduces the level set to a thin neighborhood
+of a monotone graph. It gives $\alpha\ge n^{263/1230-o(1)}$
+for the example and $n^{467/2050-o(1)}$ for a variant.
+The first trial with three binary digits and equal base ratios
+had only two separated rows at the chosen width. A finer
+horizontal scale allowed all eight rows, after reducing the
+perturbation to meet the last-digit error bound.
+The [exact experiment](experiments/digits.py) checks that
+variant. This separate example is outside the three papers.
+
+**Checks and reviews.** The annulus experiment makes 336 exact
+comparisons on 168 triangles close to a line or circles of
+opposite signed curvature. It prescribes reference fits and
+does not optimize them. The joint test uses exact ranks with
+ties in the 16-point projection, finding 4,502 valid ordered
+witnesses over six trials. The gap test checks exponent margins,
+four collinear-marker projections and 32 finite conic tests.
+Its local scale $\rho^{200}$ does not instantiate $D$. The
+digit test checks 18,816 surviving triples on 64 points.
+Separate adversarial reviews of the final notes found no
+unresolved objection relative to the cited estimates. Changes
+include explicit summation over repeated products, the simultaneous
+range of rank scales, a subdivision for subpolynomial size
+losses and the independence of the normalized graph test from
+the pivot. These are AI reviews and computational checks only.
+
+**Remaining obstruction and next experiment.** Try comparable
+horizontal and vertical steps $s_j=\exp(-nj)$ with arbitrary
+orientations in a balanced tree. A descent of $o(\log n)$
+levels from $j\asymp\log n$ cannot make $s_{j+L}\le s_j^D$,
+and the odd-digit estimate no longer controls the determinant
+error. For a fixed early pair of branches, record the direction
+from one branch to the other. Count pairs of later descendant
+subtrees that can both hit a narrow strip through the first
+point. The goal is to bound surviving anchor products per
+pivot and radius by $m^{2-104/205-\eta}$ outside a power-small
+fraction of triples for some fixed $\eta>0$. Sorting the other
+endpoint by radius separately at every pivot is insufficient.
+The corresponding list of matched comparisons then changes
+with the pivot and cannot be fed directly into the incidence
+bound of [nested partitions](nested.md). Even a new upper
+power would leave the lower-bound gap to be closed.
+
 ## Shared groups and two projections · 21 December 2026
 
 [Shared groups](shared.md) · [PDF](output/pdf/shared.pdf) · [Exact tests](experiments/shared.py)
