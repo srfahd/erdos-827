@@ -105,3 +105,4 @@ if __name__ == "__main__":
     build(("local.md",), "Local distributions on a lattice shell", "local.pdf")
     build(("moments.md",), "Fourth moments for distinct circumradii", "moments.pdf")
     build(("pivots.md",), "Rich comparisons and distinct circumradii", "pivots.pdf")
+    build(("definable.md",), "Distinct circumradii on definable curves", "definable.pdf")
