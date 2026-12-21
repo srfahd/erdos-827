@@ -117,3 +117,4 @@ if __name__ == "__main__":
     build(("binary.md",), "Three projections on a binary hierarchy", "binary.pdf")
     build(("disks.md",), "Heavy balls of the random circumdisk metric", "disks.pdf")
     build(("packing.md",), "Passing the continuous shell test with dense lattices", "packing.pdf")
+    build(("gradient.md",), "Distinct circumradii on hierarchies with arbitrary scale gaps", "gradient.pdf")
