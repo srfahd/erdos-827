@@ -8,6 +8,21 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+## Quadratic threshold outside finitely many affine images
+
+[**Five-page paper**](output/pdf/metrics.pdf) · [Proof](metrics.md) · [Exact checks](experiments/metrics.py)
+
+Fix any planar point pattern with no three collinear and vary its
+invertible affine image, up to similarity. For $n\ge C_0 k^2$,
+at most $O(k^{10})$ images in general position lack a rainbow
+$k$-subset. On a fixed line of metrics the count is $O(k^5)$.
+The exponent two is optimal for the variant allowing finitely
+many exceptions. The original metric could lie in that finite list.
+
+~~~sh
+uv run --with sympy==1.14.0 python -B experiments/metrics.py
+~~~
+
 ## A smaller exponent for the upper bound
 
 [Submission cdvk4f](SUBMISSION.md) is in the queue for review.
@@ -288,7 +303,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 

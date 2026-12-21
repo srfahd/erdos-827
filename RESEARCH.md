@@ -2,14 +2,53 @@
 
 ## Current status
 
-A [new upper bound](output/pdf/paths.pdf) passed internal adversarial review.
-The [partial submission cdvk4f](SUBMISSION.md) is in the queue.
-The revision includes the two nine-point supplements.
-The general threshold and the sharp order are still open. The
-[hyperbola paper](output/pdf/hyperbola.pdf) was submitted as a
-partial result on 21 December 2026 under [y4dv9r](SUBMISSION.md).
-The earlier upper estimate and algorithm are in
-[hw549x](SUBMISSION.md#consolidated-update--hw549x).
+A [quadratic bound in each affine class](output/pdf/metrics.pdf)
+has passed internal adversarial review. It applies outside a finite
+list of metrics in each class. The unrestricted problem is still open.
+The general [upper bound](output/pdf/paths.pdf) was sent as
+[cdvk4f](SUBMISSION.md), including two supplements to the earlier
+[hyperbola paper](output/pdf/hyperbola.pdf). The original
+[algorithm and extension estimate](filter.md) were sent as hw549x.
+
+## Varying the metric · 21 December 2026
+
+[Proof](metrics.md) · [Exact checks](experiments/metrics.py)
+
+We have $n\ge C_0 k^2$ sufficient outside $O(k^{10})$ admissible
+metrics on any fixed affine point pattern, and outside $O(k^5)$ on
+any given line of metrics. The exceptional metric ratios must have
+joint degree at most nine over the field of at most twelve points.
+The optimal exponent for this variant is two, by the
+[existing lattice example](PRIOR-ART.md). The theorem also gives
+a count for problem 831 in terms of translation classes of triangles.
+
+* Starting with ordinary [Sidon selection](https://arxiv.org/abs/2605.03181)
+  only handles identities under every metric. On a diagonal pencil,
+  a shared edge can persist by reflection of the remaining slopes.
+  A one-coordinate Sidon test has no immediate uniform triple bound.
+  The two independent circle maps with half a finite parabola allow
+  reflected edge gaps and $O(n^2)$ forbidden triples simultaneously.
+* For nonlinear components the key is squarefreeness after restricting
+  to one direction line. Three distinct projective directions cannot
+  be zeros of a single nonzero binary quadratic. This avoids any
+  assumption of smoothness or generic intersection.
+* The checks cover eight small primes including repeated labels.
+  The worst linear/quadratic fiber reaches $2p$ in each test.
+  The examples include a persistent reflected triple, four links on
+  a nonsingular conic and a pair of cubic comparisons meeting
+  transversely at the Euclidean metric. The last example only realizes
+  two ties. It gives no large counterexample to the quadratic threshold.
+* Blind review examined the torus measures, small-height cases, signs,
+  paired nonreal lines, the field argument, the translation count and
+  the scope of the threshold. The revised wording makes the size
+  hypothesis explicit in the arithmetic consequence. Further GitHub
+  and web searches on affine metrics, Sidon sets and circumradii
+  found no matching theorem. The search does not certify novelty.
+* **Next step.** Try to exclude low-degree metric exceptions by
+  classifying the cubic comparison identities through their conjugate
+  metrics. Extending the same argument to all point sets requires
+  handling rational configurations as well. Finiteness within an
+  affine class alone gives no uniform control over that case.
 
 ## Simultaneous paths · 21 December 2026
 
