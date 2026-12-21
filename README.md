@@ -28,6 +28,10 @@ The form and email acknowledged receipt.
 submitted together as a partial update to the upper-bound work.
 The form and email acknowledged receipt.
 
+[Distance scales and conditional ranks, q8np4w](SUBMISSION.md) were
+submitted together as a partial update to the upper-bound work.
+The form and email acknowledged receipt.
+
 [**New lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/nested.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Product rigidity**](output/pdf/rigidity.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
 For natural logarithms and some absolute $C$ the current estimates are

@@ -80,6 +80,14 @@ all 168 tracked files matched the public archive. All 30 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+[Distance scales and conditional ranks, q8np4w](SUBMISSION.md) were
+submitted as one partial result on 21 December 2026. We requested
+grouping with 7t9a73. The form and email confirmed
+queue placement. At [461a1d9](https://github.com/srfahd/erdos-827/tree/461a1d9915da075364455816c96f548ba6fca6fc)
+all 181 tracked files matched the public archive. All 33 PDFs
+rebuilt byte for byte and the regression suite passed there.
+There is no verdict on this submission yet.
+
 ## Distance scales and conditional ranks · 21 December 2026
 
 [Distance scales](annuli.md) · [PDF](output/pdf/annuli.pdf) · [Checks](experiments/annuli.py)

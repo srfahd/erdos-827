@@ -1,5 +1,56 @@
 # Erdős Problem a Day submission log
 
+## Distance scales and conditional ranks · q8np4w
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**q8np4w** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/q8np4w`. We requested grouping with 7t9a73.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 181 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/461a1d9915da075364455816c96f548ba6fca6fc).
+
+### Submitted text
+
+**Erdős 827 — distance scales, separated clusters and conditional ranks**
+
+Please treat this as one supplement to 7t9a73 and group it with that submission for review. The three new notes are annuli.pdf, gaps.pdf and joint.pdf. The other papers linked below are dependencies. The exploratory material in the repository is outside this submission.
+
+For $n$ planar points $P$ with no three collinear and no four concyclic, let $\alpha(P)$ be the largest size of a subset with all triangle circumradii pairwise distinct. Problem 827 asks for the least size $n_k$ guaranteeing $\alpha(P)\ge k$. This is a partial result. The exact threshold and even the general order remain open. The new conclusions concern geometric classes and a necessary condition for approaching the general energy bound in nested.pdf.
+
+**Many distance scales.** Fix any origin. Let $B$ be the maximum number of points at distances in $[r,2r]$ over $r>0$ and let $L=\min(n/B,n^{11/16})$. Then
+$$\alpha(P)\gtrsim (n^{212/205}L^{3569/50840})^{1/5},$$
+allowing a loss polynomial in $\log(2n)$. This gives the exponent $859/3968$ if successive positive distances grow by a factor at least two. Conversely, if $\alpha(P)\le n^{212/1025+o(1)}$, then for each fixed $0<\tau\le1/2$ at every origin all but $O(n^{1-\tau/20})$ points must fit into at most $n^\tau$ dyadic annuli. The proof in annuli.pdf fits successive classes in a narrow sector by lines or circles, compares signed reciprocal diameters with a relative residual estimate, and handles small residuals separately by bounding overlap of intervals. It uses (1) and (6) of shared.pdf.
+
+**Separated clusters.** Fix $0<a<1/100$ and $\epsilon=a/10^6$. Suppose a set of diameter at most one has $n^{a+o(1)}$ clusters of size at most $n^{1-a+o(1)}$, mutual distance at least $\rho$ and diameter at most $\rho^D$, where $0<\rho\le n^{-10}$ and $D=(10^{12})^{10^8+10}$. Then for large $n$,
+$$\alpha(P)\ge n^{(212/205+43\epsilon/410)/5}.$$
+This strong hypothesis allows balanced binary trees with distances comparable to $\exp(-2^j)$ at the first differing digit $j$, including cases missed by both the annulus and chart criteria. The argument in gaps.pdf uses the record estimate of annuli.pdf, a generic projection of the paraboloid lift, the quadratic test from tubes.pdf §6, and a crossing bound on rich narrow strips. It does not need the radial projection theorem for the new strip bound.
+
+**Joint partitions.** Write $E(P)=\sum_R m_R^2$ for the sum of squared triangle multiplicities and $e=6-212/205$. For balanced partitions of each of the two anchor roles into $m\le n^{11/17}$ groups, assign each triangle a pivot and an ordering of its anchors. If at most $m^2 w$ group pairs are occupied at each pivot and radius then
+$$E(P)\lesssim n^e m^{104/205}w.$$
+Joint.pdf obtains this by combining matched-pair lists across groups in the motion argument of nested.pdf. Treating groups separately previously gave $122/205$. The elementary rank sampling estimate only gives exponent $1/2$, still short by $3/410$.
+
+There is also a test using only one grouped endpoint. For a pivot $x$ let $f(x,a,b)$ be the right cumulative rank, normalized to $[0,1]$, of the radius of $xab$ among all triangles through $x$, extended to zero for repeated labels. If $E(P)\ge n^{e-o(1)}$, fix $0<\delta_0<\delta_1<1/2$ and $0<\zeta<101/205$. There must be $n^{3-o(1)}$ triangles for which, simultaneously for all six orderings and every $n^{-\delta_1}\le u\le n^{-\delta_0}$, the proportion of $b'\in P$ with $|f(x,a,b')-f(x,a,b)|\le u$ is less than $u^\zeta$. This uses an interval covering argument for conditional rank distributions and (1) of shared.pdf. It also applies when $\alpha(P)\le n^{212/1025+o(1)}$ by pivots.pdf §1.
+
+**Checks.** Run each of the three linked Python scripts with Python 3.9 or later from the repository. They check exponent margins, 336 exact comparisons on 168 triangles near a line and two circles, 32 conic tests, and six conditional rank experiments with ties. The conic examples test local estimates at feasible scales. They do not instantiate the gap constant $D$. All 181 tracked files matched the public archive at the linked revision, all 33 PDFs rebuilt byte for byte and the regression suite passed there. The arguments received separate adversarial AI reviews, conditional on their cited dependencies. The finite computations do not prove the asymptotic statements.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [annuli.pdf](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/output/pdf/annuli.pdf)
+* [gaps.pdf](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/output/pdf/gaps.pdf)
+* [joint.pdf](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/output/pdf/joint.pdf)
+* [annuli.py](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/experiments/annuli.py)
+* [gaps.py](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/experiments/gaps.py)
+* [joint.py](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/experiments/joint.py)
+* [shared.pdf](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/output/pdf/shared.pdf)
+* [nested.pdf](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/output/pdf/nested.pdf)
+* [tubes.pdf](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/output/pdf/tubes.pdf)
+* [pivots.pdf](https://github.com/srfahd/erdos-827/blob/461a1d9915da075364455816c96f548ba6fca6fc/output/pdf/pivots.pdf)
+
 ## Shared groups and projection estimates · 7t9a73
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
