@@ -8,7 +8,7 @@ For any list of $L\ge 1$ distinct positive numbers, let $T$ count the
 **Theorem.** Uniformly in the list, for every $\varepsilon>0$,
 
 $$
-T^2\ll_\varepsilon n^{199/40+\varepsilon} L.
+T^2\ll_\varepsilon n^{169/34+\varepsilon} L.
 $$
 
 Two consequences are a superlinear lower bound on the number of radii and a
@@ -87,8 +87,10 @@ $$
 
 For $c\notin E$ at least one of $\bar a,\bar b$ is a root of $G(c,w)$.
 Neither $G(z,\bar a)$ nor $G(z,\bar b)$ vanishes identically since $G$
-has no line factor. Consequently, given $a,b$, there are only $O(1)$
-choices of $c,d$. The argument applies to either base.
+has no line factor. Repeating the specialization at $z=d$ puts both
+$c,d$ in the union of $E$ and the zero sets of these two univariate
+polynomials. Thus given $a,b$, there are only $O(1)$ choices of $c,d$.
+The argument applies to either base.
 
 **An endpoint off the curve.** Suppose, after relabeling, that $c$ is
 outside $\Gamma$. Then $d$ is on it. If $c\in E$, choose $c,d$ in $O(r)$
@@ -112,6 +114,62 @@ coefficients of the cofactor, clearing the nonzero squared base lengths,
 and projecting. Its dimension is at most eight, because over each
 quadruple the possible $[G]$ are finite by unique factorization.
 
+**Why positive-dimensional fibres lose an extra parameter.** For an
+absolutely irreducible $G$ of degree six dividing $F$, the homogeneous
+forms agree up to scale. Every endpoint is singular on $F$, since both
+summands vanish there to order at least two. An irreducible sextic has
+only finitely many singular points by Bézout with a nonzero partial
+derivative. Thus only finitely many endpoint quadruples are possible.
+
+For every affine divisor of degree 2 through 5, the homogeneous sextic
+must be reducible over $\mathbb C$, including the case of an affine
+degree drop. Reducible sextics form a Zariski closed set in projective
+coefficient space. Indeed they are the union, for $i=1,2,3$, of the
+images of multiplication on the product of projective spaces of forms
+of degrees $i$ and $6-i$. These images are closed by projectivity.
+The sextic map is polynomial in the eight real coordinates after clearing
+denominators, and never zero on our domain. We show below that it misses
+this closed set at one real quadruple. The inverse image therefore lies in
+the zero set of a nonzero polynomial in eight variables, taking a real or
+imaginary part as needed. Its real dimension is at most seven. Finiteness
+of the divisor choices then bounds the dimension of the entire relation
+for degrees 2 through 5 by seven.
+
+**An explicit witness.** Use $(a,b,c,d)=((1,1),(5,4),(0,5),(2,2))$.
+The four signed double areas in lexicographic order are $19,1,-5,13$.
+With $X=(x,y)$, clear denominators to get
+
+$$
+H=25 Q_a Q_b(3x+2y-10)^2-13 Q_c Q_d(4y-3x-1)^2 .
+$$
+
+Modulo seven, $H(x,0)$ is
+$h=3x^6+5x^5+5x^4+6x^3+x+2$. For a short check by polynomial division,
+the remainders of $x^{49}-x$ and $x^{343}-x$ modulo $h$ are respectively
+
+$$
+-2x^5+3x^3-x^2-2x+2,\qquad x^5-3x^4+x^3-3x^2+1 .
+$$
+
+Both have monic gcd one with $h$ over $\mathbb F_7$. This rules out
+factors of degrees one, two and three, hence proves irreducibility.
+By Gauss's lemma $H(x,0)$ is irreducible over $\mathbb Q$. Specialization
+preserves the full total degree six, so a nontrivial factorization of $H$
+over $\mathbb Q$ would specialize to one of $H(x,0)$.
+
+Finally $H(20,1)=0$ and $H_x(20,1)=209382888$. This smooth rational
+point gives absolute irreducibility. Indeed the absolutely irreducible
+factors over $\overline{\mathbb Q}$, normalized by a leading coefficient,
+are permuted transitively by Galois since $H$ is irreducible over
+$\mathbb Q$. A rational zero lies on all conjugate factors and would be
+singular if there were more than one. A factorization over $\mathbb C$
+would already exist over $\overline{\mathbb Q}$ by the Nullstellensatz
+applied to the coefficient equations. Here one fixes positive degrees
+summing to six and normalizes a top-degree coefficient of one factor
+to one, absorbing its scale into the other. Homogenization preserves this
+irreducibility since the affine degree is six.
+
+
 For clarity, we use the following standard consequences of semialgebraic
 triviality. In a fixed semialgebraic family the finite fibres have uniformly
 bounded cardinality. The locus of parameters with fibres of dimension $j$
@@ -131,10 +189,12 @@ on the number of quadruples from $P$.
 | Dimension of $B_G$ | $s$ | Multiplicity |
 |:---|---:|:---|
 | 0 | 8 | $O(1)$ |
-| 1 | 7 | $O(r)$ |
-| At least 2 | 6 | $O(r^2)$ |
+| 1 | 6 | $O(r)$ |
+| At least 2 | 5 | $O(r^2)$ |
 
-Indeed the family dimensions follow by the preceding dimension bound.
+For degree six the table retains only absolutely irreducible $G$.
+For $j=\dim B_G>0$ only degrees below six remain and the dimension
+bound is $7-j$. For $j=0$ we use the original bound of eight.
 The first multiplicity follows by uniform finiteness and the last was
 proved above. For the middle case we need only count quadruples entirely
 on $\Gamma$. Project $B_G$ to the first point $a$. Since $\dim B_G=1$,
@@ -169,48 +229,50 @@ We can enlarge a lower dimensional family to the stated dimension by
 a union with a fixed projective linear space. Sharir–Zahl, Section 3.4,
 explicitly allows reducible parameter varieties.
 
-**Weighted estimate.** Select any collection of $O(n^{2.70})$ distinct
+**Weighted estimate.** Fix $C>0$ and select at most $C n^{46/17}$ distinct
 ordered quadruples of distinct endpoints in $P$. The total number of incidences
 of $P$ with their comparison curves, counting each quadruple separately,
-is $O_\varepsilon(n^{3+\varepsilon})$.
+is $O_{C,\varepsilon}(n^{3+\varepsilon})$. We suppress the fixed $C$ below.
 
 To see this, split the polynomials into irreducible factors and count
 each factor once per quadruple. This only overcounts. A real irreducible
 factor which is not absolutely irreducible has only $O(1)$ real points,
 since they lie on the intersection of two distinct conjugate factors.
 Lines and circles also have $O(1)$ points by general position. The sum
-of all weights is $O(n^{2.70})$ since the degree is bounded. Thus all
-components with at most $n^{0.30}$ points together contribute $O(n^3)$.
+of all weights is $O(n^{46/17})$ since the degree is bounded. Thus all
+components with at most $n^{5/17}$ points together contribute $O(n^3)$.
 
 Group the rest by the three families above and by dyadic ranges $[u,2u)$
-starting at $u=n^{0.30}$. If there are $M$ distinct curves in a group,
-then $uM\le I$. Absorb the $O(M)$ term for large $n$ and use
-$M=O(n^{2.70})$ in $M^\zeta$. Solving separately for the three possible
+starting at $u=n^{5/17}$. If there are $M$ distinct curves in a group,
+then $uM\le I$. For $u>36$, Bézout ensures that two absolutely
+irreducible factors distinct up to scale cannot give the same rich
+curve. Absorb the $O(M)$ term for large $n$ and use
+$M=O(n^{46/17})$ in $M^\zeta$. Solving separately for the three possible
 dominant terms yields
 
 $$
-M\ll_\zeta n^{s+2.70q\zeta}u^{-q}+n^2u^{-3}+n/u.
+M\ll_\zeta n^{s+\tfrac{46}{17}q\zeta}u^{-q}+n^2u^{-3}+n/u.
 $$
 
 By Section 2 each curve contributes, including its weight, $O(u)$
-for $s=8$, $O(u^2)$ for $s=7$, and $O(u^3)$ for $s=6$. The following
+for $s=8$, $O(u^2)$ for $s=6$, and $O(u^3)$ for $s=5$. The following
 are the largest exponents of $n$ after multiplication by the indicated
-cost, ignoring $2.70q\zeta$ in the first term. Each maximum is at an
-endpoint of $0.30\le\log_n u\le1$.
+cost, ignoring $\tfrac{46}{17}q\zeta$ in the first term. Each maximum is at an
+endpoint of $5/17\le\log_n u\le1$.
 
 | $s$ | Cost | First term | Second term | Third term |
 |---:|:---|---:|---:|---:|
-| 8 | $u$ | 2.90 | 1.40 | 1 |
-| 7 | $u^2$ | 2.95 | 1.70 | 2 |
-| 6 | $u^3$ | 3 | 2 | 3 |
+| 8 | $u$ | 3 | $24/17$ | 1 |
+| 6 | $u^2$ | $47/17$ | $29/17$ | 2 |
+| 5 | $u^3$ | $95/34$ | 2 | 3 |
 
-Choose $\zeta$ with $2.70\cdot18\zeta\le\varepsilon/2$ and absorb the
+Choose $\zeta$ with $\tfrac{46}{17}\cdot18\zeta\le\varepsilon/2$ and absorb the
 logarithmic number of levels into $O_\varepsilon(n^{\varepsilon/2})$.
 This proves the weighted estimate.
 
 ## 4. Grouping bases by cells and radius
 
-Set $t=n^{13/20}$ and $D=\lceil\sqrt t\rceil$. We will assign each point
+Set $t=n^{11/17}$ and $D=\lceil\sqrt t\rceil$. We will assign each point
 apart from $O(t)$ exceptions to one of $O(t)$ cells with $O(n/t)$ points
 each. For a fixed $x\in P$ we want few occupied groups of the form
 
@@ -289,7 +351,7 @@ For disjoint bases the total number of candidate ordered quadruples,
 
 $$
 \left(\sum_i n_i^2\right)^2
-    \ll n^4/t^2=n^{2.70}
+    \ll n^4/t^2=n^{46/17}
 $$
 
 where $n_i$ denotes the population of cell $i$.
@@ -303,9 +365,9 @@ U^2\ll_\varepsilon n^{4+\varepsilon}(t^2+L t^{3/2}).
 $$
 
 Since $6T=U+O(tn^2)$ the same bound holds for $T^2$.
-For $L\ge\sqrt t$ the second term dominates and $4+(3/2)(13/20)=4.975$.
+For $L\ge\sqrt t$ the second term dominates and $4+(3/2)(11/17)=169/34$.
 For smaller $L$ use $T\le Ln^2$, by fixing one pair and a radius and
-again using the two possible circles. Then $T^2\le L n^{4.325}$.
+again using the two possible circles. Then $T^2\le L n^{147/34}$.
 This proves the theorem.
 
 ## 6. Consequences for the two problems
@@ -316,14 +378,14 @@ Let $h_P$ be the number of distinct circumradii and $m_1\ge\cdots\ge m_{h_P}$
 their triangle counts. Taking all radii in the theorem gives
 
 $$
-h_P\gg_\varepsilon n^{41/40-\varepsilon}.
+h_P\gg_\varepsilon n^{35/34-\varepsilon}.
 $$
 
-Taking the first $i$ radii gives $(i m_i)^2\ll_\varepsilon n^{4.975+\varepsilon}i$.
+Taking the first $i$ radii gives $(i m_i)^2\ll_\varepsilon n^{169/34+\varepsilon}i$.
 Summing the resulting bounds and using $h_P\le n^3$ gives
 
 $$
-\sum_i m_i^2\ll_\varepsilon n^{4.975+\varepsilon}\log n .
+\sum_i m_i^2\ll_\varepsilon n^{169/34+\varepsilon}\log n .
 $$
 
 Call two distinct unordered triples with the same radius a conflict.
@@ -333,27 +395,27 @@ In the first case choose one triangle and a shared edge. In the second
 choose a triangle, its shared vertex and one further vertex. In both
 cases the last vertex has at most two choices.
 
-Write $\beta=41/200$ and fix $0<\varepsilon<\beta$. Keep each point
+Write $\beta=7/34$ and fix $0<\varepsilon<\beta$. Keep each point
 independently with probability $p=n^{\beta-1-\varepsilon}$. The expected
 sample size is $n^{\beta-\varepsilon}$. The expected number of conflicts
 remaining is at most a constant depending on $\varepsilon$ times
 
 $$
-n^3p^4+n^4p^5+n^{4.975+\varepsilon}(\log n)p^6
+n^3p^4+n^4p^5+n^{169/34+\varepsilon}(\log n)p^6
 =o(n^{\beta-\varepsilon}).
 $$
 
-Indeed the three powers of $n$ are $-0.18-4\varepsilon$,
-$0.025-5\varepsilon$ and $\beta-5\varepsilon$, respectively.
+Indeed the three powers of $n$ are $-3/17-4\varepsilon$,
+$1/34-5\varepsilon$ and $\beta-5\varepsilon$, respectively.
 Some sample has size minus conflict count at least
 $\tfrac12 n^{\beta-\varepsilon}$ for all sufficiently large $n$.
 Deleting one point per surviving conflict leaves a subset of at least
 that size with all its triangle radii distinct. For any $\eta>0$ take
-$\varepsilon$ small enough that $1/(\beta-\varepsilon)<200/41+\eta$.
+$\varepsilon$ small enough that $1/(\beta-\varepsilon)<34/7+\eta$.
 This gives
 
 $$
-n_k\ll_\eta k^{200/41+\eta}.
+n_k\ll_\eta k^{34/7+\eta}.
 $$
 
 This last step is the standard random deletion argument. It does not give an exact threshold. The

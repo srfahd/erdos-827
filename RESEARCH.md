@@ -33,17 +33,17 @@ general threshold.
 
 ## Current result
 
-Submitted as a partial result on 21 December 2026.
-[Receipt qncgrv and submitted text](SUBMISSION.md). External verdict pending. The [note](output/pdf/circumradii.pdf)
-proves, for all fixed $\varepsilon>0$,
+The [original partial submission qncgrv](SUBMISSION.md) on 21 December
+gave $200/41$ as the upper exponent, up to an arbitrarily small loss.
+The [revised note](output/pdf/circumradii.pdf) gives, for all fixed $\varepsilon>0$,
 
 $$
-k^2\frac{\log\log k}{\log k}\ll n_k\ll_\varepsilon k^{200/41+\varepsilon}.
+k^2\frac{\log\log k}{\log k}\ll n_k\ll_\varepsilon k^{34/7+\varepsilon}.
 $$
 
-The main geometric estimate is $T^2\ll_\varepsilon n^{199/40+\varepsilon}L$
+The main geometric estimate is $T^2\ll_\varepsilon n^{169/34+\varepsilon}L$
 for the number of triangles using any list of $L$ radii. It also gives
-$h(n)\gg_\varepsilon n^{41/40-\varepsilon}$ for
+$h(n)\gg_\varepsilon n^{35/34-\varepsilon}$ for
 [problem 831](https://www.erdosproblems.com/831). Neither threshold is
 determined. The [scripts and commands](README.md) distinguish exact finite
 checks from the two general proofs.
@@ -93,7 +93,7 @@ checks from the two general proofs.
    in dimension in an argument counting the enlarged ball.
 3. On the upper side a naive coincidence count includes the diagonal.
    More than $n^{2/3}$ cells can make this contribution alone exceed the
-   lower count when $L$ is of order $n$. We keep $n^{13/20}$ cells and
+   lower count when $L$ is of order $n$. We keep $n^{11/17}$ cells and
    bound the whole second moment, including that diagonal.
 4. Assuming bounded multiplicity for a common component fails. Antipodal
    chords on $xy=1$ supply many copies of one conic. The symbolic experiment
@@ -121,17 +121,59 @@ separate. No proof assistant was used for our arguments.
   checked the wall loss and verified every exponent. The arithmetic script
   uses rational numbers and failed-parameter controls.
 
-## Concrete next step and obstruction
+Two further independent adversarial reads of the revision covered
+the new sextic and the full upper argument without being given a verdict.
+The readers recomputed the witness and the table, including an independent
+division test against all 399 monic polynomials of degrees 1 to 3 modulo
+seven. We made the specialization for the second endpoint, the factor
+normalization, the Bézout check for distinct rich curves and the fixed
+constant in the weighted lemma explicit. Neither reader reported an
+unresolved mathematical objection. All five scripts ran successfully.
 
-Check the external verdict against the frozen submission and address any
-specific mathematical objection before using the bounds in further work.
+## Balance and obstruction
 
-The method loses information when it replaces the actual comparison
-quadruples by all quadruples with a given component. The $s=6$ term at
-$u=n^{3/10}$ is critical in the incidence table. To improve it, study
-components for which the subset of $B_G$ with all four endpoints on
-$\Gamma$ has dimension two. In particular, test whether the second root
-in a bidegree $(2,2)$ fibre induces an involution forcing those components
-into a family of dimension at most five. No such classification is assumed
-here. Even that improvement would leave a large gap to the lower construction.
-An exact determination of $n_k$ needs further ideas.
+The original table lost a power at the dimension-six family of components
+with a two-dimensional fibre. The revision identifies an irreducible
+homogeneous sextic. Thus divisors of smaller degrees arise only over a
+proper closed condition on the quadruple, and the dimensions for positive
+fibres drop by one. The new family dimensions are $8,6,5$. The critical
+term now comes from curves of multiplicity $O(1)$.
+
+Here is a precise limit on optimizing the parameters in this particular
+calculation. Write $t=n^\tau$ and take $n^\lambda$ as the common richness
+cutoff. In the large-list estimate, three of the costs retained in
+Sections 3–5 give the following expression to minimize, ignoring
+arbitrarily small losses.
+
+$$
+1+\tfrac32\tau+\max\{3,\ 4-2\tau+\lambda,\ 8-17\lambda\}.
+$$
+
+These terms account respectively for shared endpoints, all light
+components and the first incidence bound for the eight-dimensional
+family at the cutoff. The maximum is at least the weighted mean with
+weights $(14,51,3)/68$. After adding $1+3\tau/2$ this mean is identically
+$169/34$. Equality holds at $\tau=11/17,\lambda=5/17$, where every other
+term also fits by Section 3. This proves an optimum for the displayed
+estimate only. It is not a lower bound for the true energy.
+
+Two alternatives have limitations. A uniform bound $O(n^{2-\delta})$
+on the number of three-rich unit circles would yield energy
+$O(n^{5-\delta})$ by rescaling. This direct route needs $\delta>1/34$
+to improve the exponent, beyond the general estimate found for 104.
+Also, comparing triples with different pivots by a single incidence
+estimate in four and eight dimensions encounters arbitrarily large
+complete bipartite subgraphs. For example take a general-position set
+symmetric under central inversion, using generic pairs of opposite points
+of different lengths. Every pair of opposite pivots $(x,-x)$ and every
+quadruple $(a,b,-a,-b)$ away from the pivots give equal radii. One can
+keep the pivot pairs disjoint from all the quadruples. Thus an incidence
+theorem requiring a fixed forbidden complete bipartite graph cannot
+be invoked directly.
+
+**Next step.** For the eight-dimensional family, bound incidences using
+the extra restriction that $a,c$ and $b,d$ lie in matched cells. The
+current incidence step uses only the number of quadruples after imposing
+this restriction. A sharper estimate for this restricted collection near
+$u=n^{5/17}$ would address the present bottleneck. A large gap to the
+known lower bound remains.

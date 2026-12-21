@@ -7,6 +7,9 @@ The lower bound in the first version of our note is prior work by
 The first search missed it. A follow-up GitHub search for commits containing
 “distinct circumradii” found the proof and its
 [companion Lean source](https://github.com/Ranbaixin/palomar-sidon-shell/blob/8b8bcde7fbfa15f8f0f60d3090400d788dd6d715/Solution.lean).
+The [Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000038&version=1)
+was registered on 20 December, as confirmed by the
+[registry data](https://data.palomar-registry.org/entries/PALOMAR-2026-12-20-000038-v1.json).
 Both the asymptotic statement and the key method coincide. The original
 submission is preserved for traceability. We withdraw any implication of
 novelty for the lower bound.

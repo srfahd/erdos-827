@@ -1,6 +1,6 @@
 # Distinct circumradii in the plane
 
-[**Read the eight-page note**](output/pdf/circumradii.pdf) · [Problem 827](https://www.erdosproblems.com/827) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md)
+[**Read the note**](output/pdf/circumradii.pdf) · [Problem 827](https://www.erdosproblems.com/827) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md)
 
 **Fahd Afwallah · 21 December 2026 · Partial results for external review**
 
@@ -11,7 +11,7 @@ $\varepsilon>0$ and all sufficiently large $k$,
 
 $$
 c\, k^2\frac{\log\log k}{\log k}
-\ \le\ n_k\ \le\ C_\varepsilon k^{200/41+\varepsilon}.
+\ \le\ n_k\ \le\ C_\varepsilon k^{34/7+\varepsilon}.
 $$
 
 The exact threshold remains open. **Priority correction, 21 December 2026.**
@@ -20,11 +20,12 @@ The first release missed that paper. The contribution submitted for
 assessment is the **upper bound** and the underlying concentration theorem.
 
 * [Upper bound](incidences.md). If $T$ triangles among $n$ points use a list
-  of $L$ radii, then $T^2\ll_\varepsilon n^{199/40+\varepsilon}L$.
+  of $L$ radii, then $T^2\ll_\varepsilon n^{169/34+\varepsilon}L$.
   The proof groups bases by cells and bounds the number of times a comparison
   curve can occur. Taking all radii gives a lower bound of
-  $c_\varepsilon n^{41/40-\varepsilon}$ distinct radii for
+  $c_\varepsilon n^{35/34-\varepsilon}$ distinct radii for
   [problem 831](https://www.erdosproblems.com/831).
+* [How the exponent was optimized](RESEARCH.md#balance-and-obstruction). The first submission gave $200/41$ in the exponent. The revision uses an explicit irreducible sextic to reduce it to $34/7$, with an arbitrarily small positive loss in both bounds.
 * [Prior lower bound, reproduced](construction.md). A thin lattice shell has no three collinear
   points. Counting its translates rules out large Sidon subsets. A generic
   projection gives a planar set where every $k$ points contain a parallelogram.
@@ -34,7 +35,7 @@ assessment is the **upper bound** and the underlying concentration theorem.
 ## Reproduce the checks
 
 The proofs do not rely on code. Use Python 3.10 or later. The first three
-scripts use only the standard library. The fourth uses SymPy and should
+scripts use only the standard library. Each remaining script uses SymPy and should
 be run with assertions enabled.
 
 ~~~sh
@@ -42,11 +43,13 @@ python3 experiments/exponents.py
 python3 experiments/cube.py
 python3 experiments/shell.py
 uv run --with sympy==1.14.0 python experiments/factors.py
+uv run --with sympy==1.14.0 python experiments/sextic.py
 ~~~
 
 | Check | Expected outcome |
 |---|---|
 | Exponent audit | All nine incidence exponents are at most 3 before epsilon losses. The three negative controls detect invalid changes. |
+| Irreducible sextic | Both polynomial gcds are one, the smooth point has $x$-derivative 209382888 and all three negative controls are caught. |
 | Projected 4-cube | All 12,870 eight-point subsets have repeated radii. The largest subset with distinct radii has size 7. This reproduces [sallerk's example](https://www.erdosproblems.com/forum/thread/827#post-9156). |
 | Lattice shell | In dimension 6 the script counts 143,237 points in the shell, 13,789 shifts and 4,745,916 possible support points. The translates argument applies with $k=6162$. |
 | Comparison curves | On twelve points of $xy=1$, the hyperbola occurs in 30 of the 1,485 comparisons of disjoint chords. Generic and parallel controls are included. |
@@ -73,7 +76,7 @@ writes [the note](output/pdf/circumradii.pdf).
 
 ## Authorship and review
 
-OpenAI Codex (GPT-6) and 20 subagents performed the research, drafting,
+OpenAI Codex (GPT-6) and a team of subagents performed the research, drafting,
 computations and internal adversarial review at Fahd Afwallah's request.
 No independent human review, priority certification or Lean verification
 of this note is claimed.
