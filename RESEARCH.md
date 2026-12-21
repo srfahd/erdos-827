@@ -2,14 +2,87 @@
 
 ## Current status
 
-[Five conjugate metrics](five.md) and [translated triangles](translate.md)
-give a new restriction on a hypothetical exceptional metric in the
-quadratic regime. The goal remains the unrestricted threshold
-$n_k$ of Erdős 827. For earlier results see [the submission
-record](SUBMISSION.md), including the projective bound vfmhq3, the
-affine bound 78fsg2 and the general estimate cdvk4f. All eight
-submission acknowledgements are present. They are receipts, not
-mathematical verdicts.
+The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
+remains open. [Upper and lower bounds](output/pdf/bounds.pdf) and
+[arithmetic restrictions](output/pdf/fields.pdf) are the latest notes.
+Earlier versions and the first eight acknowledgments are preserved in
+[the submission log](SUBMISSION.md). There is no external verdict yet.
+
+## Two refinements of the general bounds · 21 December 2026
+
+* [The upper bound](scales.md) is now $O(K_*)$, where
+  $K_*=k^{2725/562}(\log(2k))^{(144\kappa-545)/562}$ and $\kappa\ge1$
+  is any fixed logarithmic exponent valid for degree six in
+  [Sharir–Zahl, Lemma 3.1](https://arxiv.org/pdf/1604.07877#page=14).
+  The earlier [simultaneous path argument](output/pdf/paths.pdf) gave
+  exponent $136000/28003$. The corresponding number of distinct
+  radii is now at least a constant times
+  $n^{562/545}(\log(2n))^{-144\kappa/545}$. The exact algorithm
+  takes $\exp(O(K_*))$ bit operations.
+* The previous attempt to repartition every family with a fresh
+  relative error estimate failed. We now use absolute estimates for
+  the number reaching each smaller scale. The fractional assignment
+  comes from [Guth's simultaneous zero theorem](https://arxiv.org/pdf/1410.8871#page=3)
+  applied to the open sets of possible strict sign vectors. Cutting
+  the product by the projected wall then uses
+  [Barone–Basu](https://arxiv.org/pdf/1104.0636#page=3). Counting
+  boundary signs on the critical locus with multiplicities brings
+  the planar degree from five powers to four. The scale costs
+  have ratio $2^{-131/90}$.
+* A first reviewer checked both ingredients separately. A new
+  independent reviewer checked the integrated argument and the
+  transfer of the logarithm. The text now specifies distinct
+  pivots, a fixed final cutoff, a finite choice of witnesses and
+  six-point supports. The [rational checks](experiments/scales.py)
+  include both degree choices. [Five examples](experiments/jets.py)
+  test vanishing orders and slopes. These are checks of calculations.
+* For [the lower bound](radial.md) we verified the exact
+  [Ranbaixin manuscript](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md)
+  again. Its stated order is unchanged. Its proof gives a liminf
+  coefficient at least $10^{-4}/640008$. The new radial calculation
+  yields $(6/e)^{3/2}/(8\sqrt\pi)=0.2312704947\ldots$ using natural
+  logarithms. A full boundary error at the large translated ball
+  would exceed the shift count. Instead restrict to the small ball
+  and use the continuous Gaussian limit. The order of choosing the
+  partition, the lattice and the subset matters. Two independent
+  readers checked these points. [Finite quadrature](experiments/refinements.py)
+  to mesh $1/1024$ gives $0.2312704886$ on $[-16,16]$. The proof
+  uses the exact integral.
+* Searches of GitHub commits, the submission tracker and indexed
+  literature found no solution of the general problem. The
+  [prior work file](PRIOR-ART.md) covers the earlier submissions
+  and the issue of priority. These searches give no priority guarantee.
+
+## Coordinates of a bad configuration · 21 December 2026
+
+[Quadratic extensions](quadratic.md) uses at most $O(k^2)$
+points to generate a field over which each remaining point has
+degree at most two. Greedy adjoining by itself does not allow
+one conjugate to move while the rest stay fixed. For degrees at
+least three, iterated removal loses a factor of at most two per
+point in the joint degree, leaving enough independent motion for
+the count. For degree two a real rectangular hyperbola can carry
+many exceptional triples. We cap the number of generators with a
+given center on each such curve. Points still quadratic are
+confined to $O_\epsilon(k^{4/5+\epsilon})$ such curves.
+
+Two independent reviews checked the sampling and field arguments.
+We retained all generators of the first greedy list even when some
+were removed for counting, made the small-average-degree threshold
+depend on the richness cutoff, and spelled out the finite sign
+tests for the algebraic model. That model has joint degree at most
+$\exp(O(k^{10/3}))$. No bound on heights follows. The symbolic
+[tests](experiments/refinements.py) check the hyperbola and circle
+identities, 24 ordered angle comparisons and the sampling exponents.
+A configuration defined entirely over the base field escapes this
+method, in particular when all input coordinates are rational.
+
+**Next step.** For four disjoint conjugate metric pairs, bound
+the number of possible partners of a triangle and test a different
+Sidon selection using reciprocal coordinates. The open difficulty
+is that four equations determine shapes only up to translations.
+Independently, test whether the same obstacle can be studied in
+the cycle case and for configurations of rational points.
 
 ## Translates and five conjugate metrics · 21 December 2026
 
