@@ -702,79 +702,108 @@ $$
 
 If the pair is far this follows by isolation. If it is near, the union of its two vertices with $N(A)$ has size at most four and (13) applies to these two parts, allowing the empty first part. Hence the conditional expectation is at most $(1+o(1))p_2 y_{ij}$ since $p_{|A|+2}/p_{|A|}\le p_2$, with exclusion effects of relative order $o(1)$ as above. Summing uses the uniform difference slack from §3, proving the assertion.
 
-## 13. A cubic obstruction
+## 13. A cubic obstruction and its higher-order form
 
-In fact the cutoff at four nonisolated vertices in §9 prevents
-positivity on squares of cubics for **any** family of consistent
-local laws satisfying (1) with that cutoff and $t\ge6$. With the
-conditional difference bounds of §9 even a cutoff at five fails.
-We give a quantitative necessity for disjoint nearby triples.
+Positivity on squares of cubics forces significant moment mass
+on six distinct nonisolated vertices. We prove two versions,
+one for disjoint edges and one for disjoint triples. Neither
+uses the conditional difference bounds. The first does not
+even require Sidon support.
 
-Write $\mathcal E$ for the functional defined by the moments of
-such laws through degree six, initially imposing neither cutoff.
-For this section use the smaller graph $i\sim j$ if $i\ne j$
-and $|x_i-x_j|\le10D$. Its edges are near in §9.
+**Disjoint edges.** Take any consistent laws on up to $2s$ indices
+with the fixed-size identities through $2s-2$, for an integer
+$s\ge2$ that may grow with $k$. Write $\mathcal E$ for the
+functional defined by their moments. Suppose it is nonnegative
+on squares of all polynomials of degree at most $s$.
+
+For a fixed $b\ge2$ let $K_b$ be the convolution of the uniform
+probability density of the ball of radius $bD$ with its reflection.
+Write
+
+$$
+ W_b=\sum_{i,j}\frac{K_b(x_i-x_j)}{K_b(0)}I_i I_j.
+$$
+
+The weights are in $[0,1]$ and supported at distance at most
+$2bD$. This polynomial including its diagonal is a sum of squares
+of linear forms by positive semidefiniteness of the kernel. We
+have $\mathcal E W_b\gg_{a,r,b} kb^d$ by [the local note](https://github.com/srfahd/erdos-827/blob/af724f9d6017ba84d3b970b708c16f266dcacacd/local.md)
+(7) with radius $bD$. Indeed $K_b(0)=1/(kb^d)$ and the mass
+inside $D/2$ is at most $(2b)^{-d}$. Its energy against the
+second moment matrix is at least $(\Phi(2br)-o(1))/a$ by the
+same rotation argument, which uses positive semidefinite
+covariance and total first moment $k$.
+
+Put $W=W_2$, $v_j=\mathcal E W^j$ for $0\le j\le s$. Then
+$v_j^2\le v_{j-1}v_{j+1}$ for $1\le j<s$. At $j=2h+1$ apply
+Cauchy–Schwarz to $W^h,W^{h+1}$. At $j=2h$ write $W=\sum_u L_u^2$
+and use the lists $(L_u W^{h-1})_u,(L_u W^h)_u$ under the direct
+sum of the positive semidefinite forms. Each polynomial has degree
+at most $j+1\le s$. Since $v_0=1$, this gives $v_j\ge v_1 v_{j-1}$.
+
+Consider the terms of $W^s$ as lists of ordered edges. A term
+using fewer than $2s$ vertices has a diagonal edge or an edge
+meeting another. Choose such an edge in at most $s$ ways and
+place it last. Fix the others, with union of vertices $U$. The
+diagonal choices cost $k\mathcal E I_U$ before multiplication
+by the other weights. The incident choices cost at most
+$2|U|k\mathcal E I_U$ by choosing a shared vertex and its
+position and summing the remaining index by the size identity
+at $U$. The moments are nonnegative by the local laws.
+Thus the contribution to $v_s$ from matchings on $2s$ distinct
+indices is at least
+
+$$
+ v_s-s(4s-3)k v_{s-1}
+ \ \ge\ (v_1-s(4s-3)k)v_{s-1}
+ \ \ge\ (1-o(1))v_1^s
+$$
+
+whenever $s=o(2^{d/2})$. Every endpoint in a matching of positive
+weight is nonisolated in the graph of §9. Hence any cutoff below
+$2s$ nonisolated chosen vertices prevents this positivity.
+In particular the extension of §12 fails at $s=3$ for large $k$.
+
+**Disjoint triples.** At $s=3$ assume in addition that the local
+laws have Sidon support. Use the smaller graph $i\sim j$ if
+$i\ne j$ and $|x_i-x_j|\le10D$. Its edges are near in §9.
 Put $N_i=\sum_{j\sim i}I_j$ and $S=\sum_i\mathcal E[I_i N_i]$.
-
-We have $S\gg_{a,r} k5^d$ by [the local note](https://github.com/srfahd/erdos-827/blob/af724f9d6017ba84d3b970b708c16f266dcacacd/local.md) (7)
-with ball radius $5D$ in place of $2D$. Indeed the convolution
-of that ball's uniform probability density with its reflection
-has maximum $1/(k5^d)$, support radius $10D$ and mass at most
-$10^{-d}$ inside $D/2$. Its energy against the second moment
-matrix is at least $(\Phi(10r)-o(1))/a$ by the same rotation
-argument. The diagonal contributes only $5^{-d}$. This uses the
-nonnegative first and second moments, total first moment $k$,
-Booleanity and positive semidefinite covariance, all implied here.
-
+Then $S\ge\mathcal E W_5-k\gg_{a,r} k5^d$.
 Let $Z=\sum_i I_i N_i(N_i-1)$, a sum over ordered triples of
 distinct indices with both other vertices adjacent to the first.
 Apply Cauchy–Schwarz to the lists of polynomials $I_i$ and $I_i N_i$
-under the direct sum of the positive semidefinite forms in (1).
-This gives
+as above. This gives
 
 $$
  S^2\le k\sum_i\mathcal E[I_i N_i^2]
  =k(\mathcal E Z+S),\qquad \mathcal E Z\gg_{a,r} k25^d.
 $$
 
-Fix an ordered triple with index set $T$ in $Z$. In
-$\mathcal E[I_T Z]$ partners sharing at least two indices cost
-at most
+For each $i$ let $Z_i$ count terms of $Z$ containing $i$ in
+any position. Write $Z_i=\sum_w U_{i,w}$ by grouping the other
+two indices according to their ordered difference $w$, in their
+order in the triple. Its length is at most $20D$. There are at
+most $H_*=k(20+3B/D)^d/|Q|$ possible differences by the disjoint
+translates of $Q$ by elements of $\mathcal L_0$ in this ball.
+
+In each $U_{i,w}$ a monomial has coefficient at most three,
+one for each position of $i$, since $w\ne0$ fixes the order of
+the remaining pair. The product of two distinct monomials has expectation
+zero by Sidon support. Thus $\mathcal E U_{i,w}^2\le3\mathcal E U_{i,w}$.
+Cauchy–Schwarz for cubics gives
+$\mathcal E Z_i^2\le3H_* \mathcal E Z_i$. The contribution from
+overlapping triples to $\mathcal E Z^2$ is therefore at most
 
 $$
- 6\mathcal E I_T+18\sum_{l\notin T}\mathcal E I_{T\cup\{l\}}
- =(6+18(k-3))\mathcal E I_T
+ \sum_i\mathcal E Z_i^2\le9 H_*\mathcal E Z=o((\mathcal E Z)^2).
 $$
 
-by the size equation at $T$. There are at most six orderings
-within $T$ and eighteen partners per extra label (three choices
-of the common pair, six orderings). Under the cutoff at four
-these are the only possible partners. Summing proves
-$\mathcal E Z^2\le18k\mathcal E Z<(\mathcal E Z)^2$
-for large $k$.
+Since $\mathcal E Z^2\ge(\mathcal E Z)^2$, disjoint triples
+contribute at least $(1-o(1))(\mathcal E Z)^2$.
 
-Assume now the conditional difference bound given a selected
-triple of positive probability. Partners sharing just one index
-use a pair of fresh vertices at distance at most $20D$.
-The number of possible ordered differences is at most
-$k(20+3B/D)^d/|Q|$ by the disjoint translates of $Q$ by elements
-of $\mathcal L_0$ in this ball. For each of nine choices of the
-shared index and its position, order the fresh indices by position and sum over these differences.
-Each costs at most $\mathcal E I_T$ by conditioning on $T$,
-with the zero-probability case automatic. Hence the overlapping
-terms of $\mathcal E Z^2$ cost at most
-
-$$
- \left(18k+9k(20+3B/D)^d/|Q|\right)\mathcal E Z
- =o((\mathcal E Z)^2).
-$$
-
-Positivity on squares of cubics therefore requires disjoint
-triple terms of total mass at least $(1-o(1))(\mathcal E Z)^2$.
-All six of their vertices are nonisolated, which rules out
-a cutoff at five. The cutoff is auxiliary. We leave open
-the existence of other extensions positive through degree six
-and of actual rainbow subsets above the transition.
+The cutoff in §9 is auxiliary. We leave open the existence of
+other extensions positive through degree six and of actual
+rainbow subsets above the transition.
 
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed
 these arguments at Fahd Afwallah's request. They await external

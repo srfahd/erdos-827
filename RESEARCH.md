@@ -72,21 +72,24 @@ the estimates on $n_k$ unchanged.
 * The extension to local distributions uses orthogonal projections
   through order four and a conditional fourth-moment bound for
   clipping. A first argument against a global law counted triples
-  in covering balls. The final proof in §13 works for any family
-  with at most four nonisolated selected vertices locally.
-  Degree-four positivity and a ball kernel force a large first
-  moment of the count of ordered triples with a nearby center.
-  The cutoff then forces its second moment below the square of
-  its first. This cutoff is an extra construction choice.
-* With the conditional difference constraint on selected
-  triples, the same obstruction also works with a cutoff at
-  five. Use neighborhoods of radius $10D$ and group triples
-  meeting at a single vertex by the difference of the two new
-  vertices. The relevant volume factors are $(20+o(1))^d$ in
-  the upper estimate and $25^d$ in the lower. A further
-  independent review checked this version. Without any cutoff,
-  disjoint triples must contribute at least $(1-o(1))$ times
-  the squared mean if positivity extends to degree six.
+  in covering balls. A second version used the imposed bound
+  on conditional differences given a selected triple. The final
+  version in §13 removes that assumption.
+* The normalized overlap kernel of balls of radius $2D$ gives a
+  sum of squares of linear forms. Its moments through order $s$
+  are log-convex under positivity on squares through degree $s$.
+  Counting terms with a repeated vertex forces positive mass
+  on $s$ disjoint nearby edges for $s=o(2^{d/2})$. This rules
+  out any cutoff below $2s$ nonisolated selected vertices.
+  In particular a cutoff at five fails at degree six.
+* For Sidon laws, group ordered triples containing a prescribed
+  vertex by the difference of the other two. Positivity on
+  squares of cubics forces disjoint nearby triples to contribute
+  at least $(1-o(1))$ times the squared mean count. The volume
+  factors are $(20+o(1))^d$ in the overlap estimate and $25^d$
+  in the mean lower bound. Independent adversarial checks
+  covered the log-convexity indices, both overlap counts, and
+  elimination of the conditional difference assumption.
 * An independent adversarial review checked the two signs,
   the row equations, each term of the quadratic form, the
   extension operator and the initial cubic obstruction. We
