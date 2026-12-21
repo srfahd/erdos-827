@@ -305,6 +305,37 @@ number of slots per block is an obstacle to direct evaluation. The
 faithful scope is an exact structural reduction and arithmetic formula.
 There is no verdict of acceptance as a solution of the open problem.
 
+### Additional sign checks after submission
+
+The optional generic trace computation with all three parameters left
+symbolic for $p(x)=x$ was interrupted after about 19 minutes of CPU
+time in symmetric elimination. It did not return a result. We replaced
+that extra check with two independent, exact one-variable calculations.
+The unrestricted geometric search was never launched.
+
+* Put $a=\epsilon^2,b=\delta^2,c=1-\delta$, $T=1/\sigma$ and $y=x^2$.
+  The scaled derivative of the potential in $y$ is
+  $2T f(y)f'(y)-7y^6$ with $f=(c-y)(y-a)(y-b)$.
+  Its signs at $a,(3a+b)/4,b,(3b+c)/4,c,2c,+\infty$ alternate
+  starting negative, using the parameter ordering of Section 5.
+  Six disjoint positive intervals account for all six roots. Thus
+  the derivative in $x$ has thirteen distinct real roots including zero.
+  The two $y$ roots in $(b,c)$ give two accepted points of each nonzero
+  sign. The origin supplies the zero sign.
+* In one variable let $F$ be $1-x^2$ times the product of the
+  nonzero test polynomials. The roots of $FF'$ meet every sign condition
+  in the open interval by Rolle's theorem. The Hermite routine on this
+  finite algebra gives the same three signs. It also distinguishes two
+  roots separated by $2^{-201}$ near $1/2$ and excludes a zero lying
+  only at the boundary. This test is specific to one dimension.
+
+The updated [script](experiments/hermite.py) runs these checks by
+default. The optional slow route remains available as `--full`.
+Neither extra calculation changes the paper or the submitted claims.
+
+
+### Next question
+
 A concrete next question is how many **simultaneously selectable**
 intersections there can be. In any admissible selection containing the
 anchors, two different exterior points cannot use the same circle

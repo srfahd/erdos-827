@@ -60,7 +60,7 @@ uv run --with python-flint==0.9.0 --with sympy==1.14.0 python experiments/replay
 | Ten anchor choices | The constructed 22-point set has exactly four prescribed repeated radii. All 128 queries have the predicted answers. |
 | Radical signs | Nested and dependent square roots, both tangencies, near-zero signs and degenerate inputs. |
 | Table counts | Direct counts agree with inclusion–exclusion on a small table. A separate exhaustive check validates the pruning by block index. |
-| Hermite traces | Multiple roots, nonreal conjugate pairs, formal signs, fixed margins for known one-variable tests and an excluded boundary. |
+| Hermite traces | Multiple roots, nonreal conjugate pairs, three-parameter interval certificate, two roots $2^{-201}$ apart and an excluded boundary. |
 | Predicate replay | On a four-anchor restriction with one intersection, 1,442 predicates agree after eight substitutions, including three disabled branches. This local test bypasses sign sampling. |
 | Composition | The initial values, fixed six-point data, a variable coincidence test and intersections in homogeneous coordinates. |
 

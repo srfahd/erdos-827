@@ -156,9 +156,53 @@ def sign_list(ctx, tests, margins=None):
     return ans
 
 
+def line_sign_list(ctx, tests):
+    """Independent specialization to one variable via Rolle's theorem.
+
+    Every sign condition in (-1,1) is attained at a root of F or F'.
+    Identically zero input polynomials remain in the final sign tests.
+    """
+    x, _, _, _ = ctx.gens()
+    inside = 1-x*x
+    f = inside*prod(p for p in tests if not p.is_zero())
+    polynomial = f*f.derivative(0)
+    degree = int(polynomial.degrees()[0])
+    leading = polynomial.leading_coefficient()
+    rule = x**degree-polynomial/leading
+    query = hermite_query(degree, [terms(rule)])
+    counts = joint_signs(query, [inside, *tests], ctx.constant(1))
+    return {row[1:] for row in counts if row[0] == 1}
+
+
+def check_interval_certificate():
+    """Independent, three-parameter certificate for p=x in the open unit ball.
+
+    Write y=x^2. The potential is [(c-y)(y-a)(y-b)]^2 - y^7/T.
+    The derivative in y, multiplied by T, is a sextic. Six changes of
+    sign in disjoint positive intervals account for all its roots.
+    """
+    T, e, d = PARAM.gens()
+    a, b, c = e*e, d*d, 1-d
+
+    def scaled_derivative(y):
+        f = (c-y)*(y-a)*(y-b)
+        fp = (c-y)*(2*y-a-b)-(y-a)*(y-b)
+        return 2*T*f*fp-7*y**6
+
+    cuts = [a, (3*a+b)/4, b, (3*b+c)/4, c, 2*c]
+    assert sign(a) > 0 and all(sign(y-x) == 1 for x, y in zip(cuts, cuts[1:]))
+    signs = [sign(scaled_derivative(y)) for y in cuts] + [-1]  # leading term -7y^6
+    assert signs == [-1, 1, -1, 1, -1, 1, -1]
+    # Two roots each in (a,b), (b,c), (c,infinity). Only (b,c)
+    # supplies accepted nonzero signs. x=0 supplies the zero sign.
+    print("Three formal parameters: 13 critical points, 2 negative, 1 zero,"
+          " 2 positive accepted.")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O so all checks are performed.")
+    check_interval_certificate()
     T, e, d = PARAM.gens()
     assert sign(T*d**5-e**2*T-1) == 1
     assert sign(T*e*d-T*e-1) == -1
@@ -184,7 +228,13 @@ def main():
     # regions at these rational margins. The third parameter stays formal.
     # This specialization is for this example only.
     margins = None if "--full" in sys.argv else (ctx.constant(1)/8, ctx.constant(1)/4)
-    assert sign_list(ctx, [x], margins) == {(-1,), (0,), (1,)}
+    assert sign_list(ctx, [x], margins) == line_sign_list(ctx, [x]) == {(-1,), (0,), (1,)}
+    # Two distinct roots closer than ordinary floating-point resolution
+    # near 1/2. Neither a fixed rational gap nor a numeric grid is used.
+    close = [2*x-1, 2**200*(2*x-1)-1, ctx.constant(0)]
+    assert line_sign_list(ctx, close) == {
+        (-1, -1, 0), (0, -1, 0), (1, -1, 0), (1, 0, 0), (1, 1, 0)}
+    assert line_sign_list(ctx, [x+1]) == {(1,)}
     # The only zero is outside the open ball. Using a positive
     # ball margin rules out the artificial zero pattern near x=-1.
     assert sign_list(ctx, [x+1], (ctx.constant(1)/32, ctx.constant(1)/4)) == {(1,)}
