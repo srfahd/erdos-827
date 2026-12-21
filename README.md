@@ -10,35 +10,49 @@ means no three collinear and no four concyclic.
 
 ## Current bounds for arbitrary point sets
 
-[Partial update jdydaa and structural addendum j5hw7v](SUBMISSION.md) are in the review queue.
+[**New lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/nested.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Product rigidity**](output/pdf/rigidity.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
-[**Angular lower bound**](output/pdf/angular.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Repeated motions**](output/pdf/motions.pdf) · [**Limits of translations**](output/pdf/barrier.pdf) · [**Metric degrees**](output/pdf/descent.pdf) · [**Arithmetic bounds**](output/pdf/arithmetic.pdf)
-
-For natural logarithms and some absolute $A$ the current estimates are
+For natural logarithms and some absolute $C$ the current estimates are
 
 $$
  \liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
- \ge \frac{(6/e)^{3/2}}{2\sqrt\pi\, m_*^4}
- =0.30436538386589633\ldots ,
+ \ge \frac{(6\pi/e)^{3/2}}{8e^2}
+ =0.308909319651716\ldots ,
 $$
 
 $$
- n_k\ll k^{455/94}(\log(2k))^{91(A-1)/94},\qquad
- h(n)\gg n^{94/91}(\log(2n))^{-A}.
+ n_k\ll k^{1025/212}(\log(2k))^C,\qquad
+ h(n)\gg n^{212/205}(\log(2n))^{-C}.
 $$
 
 Here $h(n)$ is the least number of distinct circumradii on
 $n$ points in general position, [problem 831](https://www.erdosproblems.com/831).
-The upper exponent for $n_k$ is about **4.84043**. The sharp order
+The upper exponent for $n_k$ is about **4.83491**. The sharp order
 and the exact general values remain open.
 
-* [Angular proof](angular.md). A weighted pair of shifts in a
+* [Projection kernels](projection.md). Sections 1–3 prove the lower
+  bound. We use a mean cosine estimate from the projection argument
+  of [Ten Advances, Chapter 2](https://cdn.openai.com/pdf/ten-proofs-oai.pdf#page=53).
+  Sections 4–5 give limitations of continuous energy tests and
+  the transition for a semidefinite relaxation of Sidon selection
+  on typical lattice shells. A feasible fractional solution need
+  not give an actual subset.
+* [Nested partitions](nested.md). At each scale count compatible
+  cells of positions and motions together. This gives
+  $\sum_R m_R^2\ll n^{6-212/205}(\log(2n))^C$ for the numbers
+  $m_R$ of triangles with radius $R$. The proof includes the
+  path and incidence arguments and uses the factor classification
+  of [the original note](incidences.md) §2.
+* [Independent finite check](experiments/moreno.py). The
+  [56-point example of Fernando Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-827-distinct-circumradii/blob/1cb87c4ea5cb0612ab1cfc87f582593e088e9c3c/finite.tex)
+  has a rainbow 15-set and no rainbow 16-set, so $n_{16}\ge57$.
+  See [the verification record](PRIOR-ART.md).
+* [Earlier angular proof](angular.md). A weighted pair of shifts in a
   high-dimensional ball has separation concentrated at a factor
-  $m_*=1.32037180152926\ldots$ of the reference radius. The first
-  four pages of the [PDF](output/pdf/angular.pdf) prove the lower
-  bound for arbitrary fixed parameters. The [appendix](angular-limit.md)
-  minimizes the factor and proves a matching limit for the stated
-  class of angular squares. This sharpness concerns one method.
+  $m_*=1.32037180152926\ldots$ of the reference radius. The
+  [appendix](angular-limit.md) minimizes the factor and proves
+  a matching limit for the stated class of angular squares.
+  Its lower coefficient was $0.30436538\ldots$.
 * [Close triples](close.md). For points on any real algebraic curve
   of bounded degree $D$ the threshold is
   $O_{D,\epsilon}(k^{3+\epsilon})$ for each $\epsilon>0$. On a
@@ -87,6 +101,9 @@ The proofs use analytic bounds. Arb independently encloses the scalar
 constants in the angular theorem.
 
 ~~~sh
+python3 -B experiments/projection.py
+python3 -B experiments/nested.py
+python3 -B experiments/moreno.py
 python3 -B experiments/angular.py
 uv run --with python-flint==0.9.0 python -B experiments/angular_interval.py
 uv run --with sympy==1.14.0 python -B experiments/close.py

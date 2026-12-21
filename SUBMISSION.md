@@ -154,6 +154,18 @@ other papers or settle the problem.
 | [e5sruy](https://erdosproblemaday.com/submission/e5sruy) | PARTIAL |
 | [hu6tkr](https://erdosproblemaday.com/submission/hu6tkr) | PARTIAL |
 | [qncgrv](https://erdosproblemaday.com/submission/qncgrv) | PARTIAL |
+| [78fsg2](https://erdosproblemaday.com/submission/78fsg2) | UNVERIFIED |
+| [vfmhq3](https://erdosproblemaday.com/submission/vfmhq3) | UNVERIFIED |
+| [p439nn](https://erdosproblemaday.com/submission/p439nn) | PARTIAL |
+| [96dww8](https://erdosproblemaday.com/submission/96dww8) | PARTIAL |
+
+The affine and projective reviews checked finite tests and left the
+main arguments unverified. The review of p439nn recomputed the
+radial coefficient $0.23127049\ldots$. The review of 96dww8
+re-derived the Fourier estimate $0.2710954794\ldots$ and found
+no gap in that calculation. Both left the general upper bounds
+unverified. They do not address the later nested partitions,
+projection kernels or semidefinite relaxation.
 
 The hyperbola review reproduced the constructions with high-precision
 numerical checks. Its eight-point verdict concerned the combinatorics.

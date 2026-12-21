@@ -3,17 +3,68 @@
 ## Current status
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
-remains open. The [nested upper bound](nested.md) gives
-$k^{1025/212}$ up to logarithmic factors. The last submitted
-[angular construction](angular.md) gives
-$\liminf n_k\log k/(k^2\log\log k)\ge0.30436538386589633$.
-These are partial results.
+remains open. For natural logarithms, the [projection construction](projection.md)
+and [nested upper bound](nested.md) give
 
-**Next step.** Check the projection kernels of Chapter 2 of
-[Ten Advances](https://cdn.openai.com/pdf/ten-proofs-oai.pdf)
-against the shell energy and the sign-uncertainty estimate of
-Chapter 1. In the converse approximation the negative Fourier
-eigenfunction is $(1-4\pi |x|^2/d)e^{-\pi |x|^2}$.
+$$
+ \liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
+ \ge \frac{(6\pi/e)^{3/2}}{8e^2}=0.308909319651716\ldots ,
+ \qquad n_k\le k^{1025/212}(\log k)^{O(1)}.
+$$
+
+These are partial results. The [site's latest public review](https://erdosproblemaday.com/submission/96dww8)
+re-derived the previous Fourier coefficient $0.2710954794\ldots$
+but left the previous upper bound unverified. It did not cover the
+two new proofs. [Ten public review labels](SUBMISSION.md) are
+recorded with their scope.
+
+**Next step.** The semidefinite test in §5 of the projection note
+succeeds fractionally above a precise transition. Add moments for
+triples, requiring that conditional on choosing $x$ the pairs
+$(y,z)$ with $x+y-z$ also selected be forbidden for four distinct
+vertices. Test whether a uniform second moment matrix can extend
+to these constraints. An actual Sidon set would satisfy all of
+them. Feasibility at second order alone gives no such extension.
+
+## Projection kernels and the semidefinite transition · 21 December 2026
+
+[Proof](projection.md) · [PDF](output/pdf/projection.pdf) · [Checks](experiments/projection.py)
+
+* [Ten Advances, Chapter 2](https://cdn.openai.com/pdf/ten-proofs-oai.pdf#page=53)
+  supplies a positive overlap of projections. Trace Cauchy–Schwarz
+  controls the diagonal, and the residual Gram identity controls the
+  mean cosine. The cosine need not concentrate. A tangent minorant
+  of the shell density as a function of squared distance suffices.
+  Their finite levels give distance factors approaching
+  $\sqrt{2e/\pi}$ in successive limits. The earlier square of an
+  angular polynomial was limited to $1.3203718015\ldots$.
+* [Moreno Ruiz](https://erdosproblemaday.com/submission/yq6v7j)
+  gave a short choice of lattice and translate. We checked it and
+  used it in §3. We also [independently checked](PRIOR-ART.md)
+  his $n_{16}\ge57$ using [exact arithmetic](experiments/moreno.py)
+  and found a matching rainbow 15-set inside that configuration.
+  No external programs were run for these checks.
+* Chapter 1 of Ten Advances gives a matching obstruction for the
+  continuous test under a positive-part and diagonal budget.
+  The first draft used $G-H_1$ as a negative Fourier eigenfunction.
+  A reviewer pointed out that it transforms to $H_1$. We corrected
+  it to $G-2H_1$ and checked the identity on the two-dimensional span.
+* The first discrete converse treated positive semidefinite kernels
+  on a lattice using a taper. Weighting by the actual multiplicities
+  of differences eliminates the taper. Centering the separating
+  matrix then gives a result for the full semidefinite relaxation
+  (6), including prescribed row sums. It needs a small-ball estimate
+  with two integral norm bounds, since the separator need only be
+  positive semidefinite on vectors of sum zero. This proves an
+  exact transition for fixed shell parameters away from equality.
+  Whether actual Sidon sets exist above it remains open.
+* Independent adversarial passes covered the external hypotheses,
+  the coefficient, the small-ball argument, separation in the space
+  of symmetric matrices, both smoothing arguments and uniformity
+  under deletions. The Chapter 1 and 2 theorems are cited inputs.
+  The tests enclose the coefficient by rational intervals and
+  verify the primal and dual calculations on seven integers.
+  Samples at finite hierarchy levels use floating point.
 
 ## Nested position partitions · 21 December 2026
 
@@ -39,6 +90,12 @@ eigenfunction is $(1-4\pi |x|^2/d)e^{-\pi |x|^2}$.
 * Continuing beyond $D^{1/3}$ by the same count would cost at
   least the full mass at the final level. The loss is the factor
   $(P')^2 Q/D$ in (6) even for a bounded final local degree.
+
+* A second reviewer checked the geometric proof, multiplicities,
+  crossing theorems and the irreducibility witness modulo seven.
+  The final version specifies the Euclidean coefficient norm,
+  treats constant projections, restricts claims about pivots to
+  the current list and corrects the page for Theorem 1.3.
 
 ## Previous update and open approaches · 21 December 2026
 
