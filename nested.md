@@ -198,7 +198,7 @@ the normal has unit length. The two relatively prime squared distances
 must then divide their respective derivatives, of degree at most one.
 Both velocities would be zero.
 
-Let $\|G\|$ denote coefficient norm. Choose a fixed small
+Let $\|G\|$ denote the Euclidean coefficient norm. Choose a fixed small
 $\epsilon>0$ such that at most 30 distinct pivots on any one of the
 original irreducible sextics can satisfy $|G(x)|\le\epsilon\|G\|$
 for any such $G$. For each 31-element set of pivots on one such
@@ -268,9 +268,9 @@ or follows directly by the sign argument of §4 below. Count indexed
 walls with multiplicity. There are $O(h^7)$ chambers. Make one list of
 these pivots per chamber. At $h=1$ use the entire list.
 
-If a simultaneous lift remains in one such chamber, every signed
-equality on an irreducible sextic for its original quadruple is on
-the new list except for at most 30 pivots of the old list. Indeed
+If a simultaneous lift remains in one such chamber, every pivot
+on the old list giving a signed equality on the original irreducible
+sextic is on the new list with at most 30 exceptions. Indeed
 the band witness forces membership everywhere in the chamber when
 the wall misses it. Evaluating at any one point of the lift bounds
 these exceptions by the choice of $\epsilon$. In particular this
@@ -307,7 +307,8 @@ the real roots, restricted to positive roots when appropriate, are
 ordered continuous analytic sheets by simplicity and local constancy
 of their number.
 
-This gives a polynomial $A(u,y,\alpha)$ of degree $d=O(k^2)$.
+This gives a polynomial $A(u,y,\alpha)$ with
+$d=\max(1,\deg A)=O(k^2)$.
 We show that an obstruction of degree $O(d^5)$ in the plane suffices
 for the slope. Project out $\alpha$, include the horizontal sides
 of the rectangle, project out $y$, and include the vertical sides.
@@ -646,7 +647,7 @@ Richness below $n^{0.287}$ costs $\lesssim W n^{0.287}\ll qn^2$
 up to the allowed logarithms. Indeed with $\theta=\log_n q$,
 $\log_n(qn^2/W)\ge(85\theta-26)/205\ge59/205$.
 Above this cutoff use dyadic ranges beginning there. The rich-curve
-form of [Theorem 1.3](https://arxiv.org/pdf/1604.07877#page=3)
+form of [Theorem 1.3](https://arxiv.org/pdf/1604.07877#page=14)
 bounds the number of curves in each family by
 
 $$
