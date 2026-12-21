@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact circle and radical sign checks for reconstruction.md §2 (Python 3.9+)."""
+"""Exact circle and radical sign checks for reconstruction.md §3 (Python 3.9+)."""
 
 from dataclasses import dataclass
 from fractions import Fraction
