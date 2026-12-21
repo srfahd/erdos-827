@@ -104,3 +104,4 @@ if __name__ == "__main__":
     build(("projection.md",), "Projection kernels and distinct circumradii", "projection.pdf")
     build(("local.md",), "Local distributions on a lattice shell", "local.pdf")
     build(("moments.md",), "Fourth moments for distinct circumradii", "moments.pdf")
+    build(("pivots.md",), "Rich comparisons and distinct circumradii", "pivots.pdf")
