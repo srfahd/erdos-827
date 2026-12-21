@@ -16,15 +16,58 @@ all 108 tracked files matched the public archive, all 17 PDFs
 rebuilt byte for byte, and the test suite passed from the extracted
 archive.
 
-**Next step.** For points on a fixed curve, try to count repeated
-comparison components by lifting matched pairs to isotropic zeros.
-For unrestricted positions, study the complete bipartite subgraphs
-in the incidence relation produced by matching all three vertices.
-The repeated motion proof still stalls at mass $N/D$ in a single
-endpoint plane. Replacing the two paths by their sum and difference
-does not bypass the obstruction. For example, a wall defined by
-the sum of their vertical coordinates can detect a forced crossing
-in the first path regardless of the second.
+**Next step.** The repeated motion proof still stalls at mass $N/D$
+in a single endpoint plane. Separate parameters controlling the
+position and direction of the two endpoints, and try to bound a
+single obstructed endpoint against a second one that still admits
+balanced paths.
+
+## Three nearby vertices · 21 December 2026
+
+[Proof](close.md) · [PDF](output/pdf/close.pdf) · [Exact tests](experiments/close.py)
+
+For points on any fixed-degree curve the new threshold exponent is
+$3+\epsilon$, improving $10/3$ up to losses. On a rectangular
+hyperbola the exponent improves further to $50/17+\epsilon$.
+For general configurations we obtain smaller bounds on exceptional
+hyperbolas and the degree of algebraic models in [the quadratic
+reduction](quadratic.md). No bound on how many points are already
+in the smaller field follows from this argument.
+
+* A first draft on curves paid up to $O_D(n)$ for every component
+  having a one-dimensional parameter fiber. This gave power
+  $60/19+\epsilon$ in the threshold. In the revised proof, generic
+  comparisons are irreducible by monodromy. Every combination of
+  alternate isotropic zeros is then available. A second incidence
+  bound controls the weights, and the exceptional tuples have
+  smaller total weight.
+* Adversarial review identified two points requiring care. The
+  alternate zeros can be complex. Pulling back the curve on the
+  pair of isotropic coordinates gives incidences on real pairs.
+  Also, the critical-value list now includes the limiting values at
+  the two endpoints of a chord, where the original formula is $0/0$.
+  The independent hyperbola review checked the reciprocal formula
+  and supplied a shorter $O(N^2)$ estimate for four-point ties on
+  independent quadratic generators.
+* The symbolic test verifies the two-circle identity and limiting
+  endpoint formula, and checks disjoint finite branch lists in a
+  parabola example. On the hyperbola it checks 5,329 comparisons,
+  including the exceptional cases and the injection to 2,342 dual
+  cubics. The incidence and sampling powers are checked as fractions.
+  These tests illustrate the arguments. Genericity and asymptotic
+  incidence estimates require the proofs.
+* **Failed extension to the free plane.** Matching all three pairs
+  in plane cells leads to four point coordinates and eight parameter
+  coordinates. Even if one could rule out all large complete
+  bipartite subgraphs, [Fox et al., Theorem 1.1](https://arxiv.org/pdf/1407.5705#page=2)
+  would have leading power $24/31+2(28/31)=80/31$ on $m$ pairs
+  and $m^2$ hypersurfaces. An initial calculation transposed
+  coefficients. At $m=n^{1.22}$ the corrected power exceeds $n^3$.
+  There are also actual complete bipartite subgraphs from isometries.
+* Replacing the two paths by their sum and difference does not
+  circumvent the obstruction in the repeated motion estimate.
+  The sum of the two new vertical coordinates can detect a forced
+  crossing in the first path regardless of the second.
 
 ## Angular construction · 21 December 2026
 

@@ -228,3 +228,26 @@ sphere radii. These searches do not establish priority.
   Its verification has explicit limits. The two most recent
   displayed upper-bound attempts were marked unverified because
   the reviewer did not check the main geometric proofs.
+
+## Angular tests and close triples · 21 December 2026
+
+* [Cohn and Zhao, proof of Theorem 3.4](https://arxiv.org/pdf/1212.5966#page=9)
+  provide the transform from a spherical weight to a Euclidean
+  kernel. Their discussion of the Kabatyanskii–Levenshtein bound
+  gives the related angle and entropy parameters. We take a square
+  of a band of orthogonal polynomials and need concentration of the
+  resulting probability distribution. The application to Sidon
+  subsets uses the shell and projection ideas credited above.
+* [Orit E. Raz](https://arxiv.org/abs/2510.12191) uses nearby
+  triples for incidence problems. The adaptation in [close.md](close.md)
+  concerns equal circumradii on arbitrary algebraic curves of
+  bounded degree, with a critical-value and monodromy argument for
+  the repeated components and a second incidence problem.
+  [Hidalgo, Reyes-Carocca and Vega](https://arxiv.org/pdf/1611.07880#page=6)
+  give the orbit description of components. The incidence and
+  complexity inputs are linked at the relevant steps of the proof.
+* We repeated the checks for GitHub submissions mentioning Erdős
+  827, distinct circumradii, and circumradii together with Sidon
+  constructions. The specific lower coefficient, family limit and
+  close-triple bounds are proposals for review. We have no exhaustive
+  novelty check. The unrestricted threshold is unresolved.

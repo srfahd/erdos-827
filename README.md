@@ -12,14 +12,14 @@ means no three collinear and no four concyclic.
 
 [Partial submission 96dww8](SUBMISSION.md) is in the review queue.
 
-[**Fourier lower bound**](output/pdf/frequency.pdf) · [**Repeated motions**](output/pdf/motions.pdf) · [**Limits of translations**](output/pdf/barrier.pdf) · [**Metric degrees**](output/pdf/descent.pdf) · [**Arithmetic bounds**](output/pdf/arithmetic.pdf)
+[**Angular lower bound**](output/pdf/angular.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Repeated motions**](output/pdf/motions.pdf) · [**Limits of translations**](output/pdf/barrier.pdf) · [**Metric degrees**](output/pdf/descent.pdf) · [**Arithmetic bounds**](output/pdf/arithmetic.pdf)
 
 For natural logarithms and some absolute $A$ the current estimates are
 
 $$
  \liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
- \ge \frac{64}{e^4}\frac{(6/e)^{3/2}}{8\sqrt\pi}
- =0.2710954794\ldots ,
+ \ge \frac{(6/e)^{3/2}}{2\sqrt\pi\, m_*^4}
+ =0.30436538386589633\ldots ,
 $$
 
 $$
@@ -32,10 +32,25 @@ $n$ points in general position, [problem 831](https://www.erdosproblems.com/831)
 The upper exponent for $n_k$ is about **4.84043**. The sharp order
 and the exact general values remain open.
 
+* [Angular proof](angular.md). A weighted pair of shifts in a
+  high-dimensional ball has separation concentrated at a factor
+  $m_*=1.32037180152926\ldots$ of the reference radius. The first
+  four pages of the [PDF](output/pdf/angular.pdf) prove the lower
+  bound for arbitrary fixed parameters. The [appendix](angular-limit.md)
+  minimizes the factor and proves a matching limit for the stated
+  class of angular squares. This sharpness concerns one method.
+* [Close triples](close.md). For points on any real algebraic curve
+  of bounded degree $D$ the threshold is
+  $O_{D,\epsilon}(k^{3+\epsilon})$ for each $\epsilon>0$. On a
+  rectangular hyperbola the exponent improves to $50/17+\epsilon$.
+  The proof controls repeated comparisons using a second incidence
+  estimate. Section 6 applies the hyperbola estimate to reduce the
+  algebraic degree bound for models of arbitrary counterexamples.
 * [Fourier proof](frequency.md). The order and random lattice
   construction come from [Ranbaixin](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md).
-  The square of a Fourier transform improves the previous
-  coefficient by a factor $64/e^4$. The proof takes three pages.
+  The earlier Fourier argument gave
+  $0.2710954794\ldots$ by improving the radial coefficient by a factor
+  $64/e^4$. The proof takes three pages.
   It is independent of the upper estimates and of the arithmetic
   input below.
 * [Nash inequality](nash.md) and [translation tests](barrier.md).
@@ -55,17 +70,21 @@ and the exact general values remain open.
   extends the comparison estimate to every partition scale.
 * [Arithmetic bounds](arithmetic.md). In polynomial-size integer
   boxes up to similarity, $O(k^3/\log(2k))$ points suffice.
-  On any fixed-degree curve the bound is
+  The earlier argument on any fixed-degree curve gave
   $O(k^{10/3}(\log(2k))^{-2/3})$. Separately, under the uniform
   genus-five input U5 stated in the paper, individual degree at
   most $D$ gives $O_D(k^{15/4}(\log(2k))^{-3/4})$ with no
   height restriction. We have not replayed the external Lean proof.
 
 The tests below check identities, exponents, finite examples and
-sample histories. The table of convergence in the Fourier test
-uses floating point. The proofs use analytic bounds.
+sample histories. The angular and Fourier tables use floating point.
+The proofs use analytic bounds. Arb independently encloses the scalar
+constants in the angular theorem.
 
 ~~~sh
+python3 -B experiments/angular.py
+uv run --with python-flint==0.9.0 python -B experiments/angular_interval.py
+uv run --with sympy==1.14.0 python -B experiments/close.py
 python3 -B experiments/motions.py
 uv run --with sympy==1.14.0 python -B experiments/frequency.py
 uv run --with sympy==1.14.0 python -B experiments/three.py
@@ -452,7 +471,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the Fourier proof](output/pdf/frequency.pdf), [the shell obstruction](output/pdf/barrier.pdf), [the repeated motions paper](output/pdf/motions.pdf), [the degree reductions](output/pdf/descent.pdf), [the arithmetic bounds](output/pdf/arithmetic.pdf), [the Sidon selection](output/pdf/sidon.pdf), [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the angular proof](output/pdf/angular.pdf), [the close triples proof](output/pdf/close.pdf), [the Fourier proof](output/pdf/frequency.pdf), [the shell obstruction](output/pdf/barrier.pdf), [the repeated motions paper](output/pdf/motions.pdf), [the degree reductions](output/pdf/descent.pdf), [the arithmetic bounds](output/pdf/arithmetic.pdf), [the Sidon selection](output/pdf/sidon.pdf), [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 
