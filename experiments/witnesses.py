@@ -113,4 +113,3 @@ if __name__ == "__main__":
         error, norm, gap = verify(k, case)
         check(error < F(1, 2*10**9) and norm < 80 and gap > F(1, 10000),
               "Outside the bounds in the paper")
-
