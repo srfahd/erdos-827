@@ -122,10 +122,17 @@ más fuerte que el propio avance en el problema 827.
 - Dos árbitros reconstruyeron la demostración línea a línea, incluidas las partes más
   densas (lema del camino de §4 y §6 completo), y no hallaron ningún hueco que exija
   una idea nueva; solo cuestiones de exposición.
-- Lectura propia de §§1–5: la reducción por compacidad, el tipo común del primer jet,
-  la función separadora $R$, los perfiles monomiales, la linealización (2), los dos
-  tests y los casos de perfiles constantes y centros comunes son correctos tal como
-  los he podido reconstruir. No he verificado por mi cuenta el caso de raíz doble ni §6.
+- Lectura propia completa de `triples.md` (§§1–6) y de `cutting.md` (§§1–2),
+  reconstruyendo cada paso: la reducción por compacidad, el tipo común del primer jet,
+  la función separadora $R$, los dos hechos de §2 y la dicotomía aditivo/multiplicativo,
+  la comparación de perfiles de §3, el lema del camino y la linealización (2), los dos
+  tests, los casos de perfiles constantes, centros comunes (raíces reales, complejas y
+  doble) y todo §6 (relaciones (3)–(6), estimaciones de la secante y los tres corchetes
+  de Riccati). No he encontrado ningún paso incorrecto. La deducción de `cutting.md`
+  a partir del teorema (lema de la pared con la perturbación $f\pm eq$ y recursión con
+  exponente $b^{4-3\alpha}$) también es correcta. Sigue siendo una lectura, no una
+  certificación: las cuestiones de uniformidad (infinitesimales puntuales frente a
+  uniformes) las he aceptado donde los árbitros indican cómo completarlas.
 - El enunciado es coherente con lo conocido: el análogo de primer jet reproduce el
   $N^{3/2}$ de Sharir–Zahl y respeta la cota inferior $\Omega(N^{4/3})$; para
   $H=y''+y$, para paredes lineales y para paredes que dependen solo de $(y',y'')$ el
@@ -136,7 +143,9 @@ más fuerte que el propio avance en el problema 827.
 efectivo (no da ninguna cota para $C(D,k)$), escrito y revisado solo por sistemas de
 IA. Los propios árbitros, que no encontraron fallos, cifran en torno a 0.2–0.3 su
 confianza en que los teoremas que dependen de él estén realmente demostrados. Mi
-estimación tras leerlo es algo más alta, pero lejos de la certeza.
+estimación tras reconstruirlo entero es bastante más alta (el mecanismo es coherente y
+cada paso que he rehecho cierra), pero un argumento de este tipo no debe darse por
+establecido sin que lo revise un especialista o se formalice.
 
 **Fase 3 (panel de escépticos).** _Pendiente de completar en este informe._
 
