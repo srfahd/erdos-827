@@ -6,8 +6,11 @@ The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/
 remains open. [Upper and lower bounds](output/pdf/bounds.pdf),
 [arithmetic restrictions](output/pdf/fields.pdf) and
 [Sidon selection](output/pdf/sidon.pdf) are the latest notes.
-Earlier versions and acknowledgments are preserved in
-[the submission log](SUBMISSION.md). There is no external verdict yet.
+The [consolidated submission p439nn](SUBMISSION.md) entered the
+review queue on 21 December 2026. All 89 files matched the public
+archive at [3327e37](https://github.com/srfahd/erdos-827/tree/3327e378eaacf2cf8d7289fcc4daf258567cedba).
+All twelve PDFs rebuilt byte for byte from the archive and all
+seven new checks passed there. No external verdict yet.
 
 ## Degree four and a six-point selection · 21 December 2026
 
