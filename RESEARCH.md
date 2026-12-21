@@ -171,14 +171,38 @@ one cell of size $n^{1-c}$ loses a fixed power before the
 selection estimate is applied. The present proof cannot absorb
 that loss uniformly.
 
-Next, test whether one can count the pairs of anchor groups in
-(7) using the order of the observed radii in place of distances.
-Fix a pivot and measure how much the empirical cumulative
-distribution of radii changes when one anchor moves within a
-group, averaging over the other anchor. The target is a common
-partition with typical rank variation $m^{-122/205-\eta}$ and
-a power-small fraction of exceptions. The grouping must be common
-to many pivots for S (6) to apply. A separate
+**Additional experiment after 7t9a73.** The
+[rank calculation](notes/ranks.md) and [code](experiments/ranks.py)
+are working material outside the submission. They give a
+sufficient condition in terms of the mean change $V$ of the
+empirical radius rank at a fixed pivot after replacing one
+anchor by another in its group. The required power is
+$V\le m^{-122/205-\eta}$. On three 64-point sets contiguous
+grouping did better than interleaving in all nine comparisons.
+A second run by an independent reviewer reproduced all 18
+entries. The script also checks strict ordering on 1,458 probe
+triples in a rational example.
+
+**Why that strategy stops.** A nested sample of circle cuts
+gives $V\ll m^{-1/2}\log n$ with balanced group sizes. Four
+separated, differently scaled copies of a grid with exponential
+gaps can force $V\gg m^{-1/2}$ for every balanced partition of
+the full set. Two families of probe triangles independently
+read off the row and column of a target. At the same time no
+bounded projective chart satisfies the ball condition on a
+subset of size $n^{1-o(1)}$. An adversarial check found no
+objection to these two estimates. Perturbing generically can
+make every radius different, so this is an obstruction to the
+method and not to the conjectured selection itself.
+
+**Next step.** Allow separate rank functions and partitions
+for different products of three coarse groups. First test
+whether fixing one of the two probing families in the four-grid
+example restores an exponent greater than $122/205$. Then look
+for a partition into $n^h$ coarse pieces, with $h$ smaller than
+the new saving, for which almost all products have that property.
+A different partition for every single pivot would lose the
+shared estimate S (6). A separate
 [sign transfer calculation](notes/traces.md) reduces a fixed
 sample to seven variables but shows why sampled signs alone do
 not limit the number of possible ties.
