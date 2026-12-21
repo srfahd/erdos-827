@@ -39,6 +39,14 @@ and the exact general values remain open.
   the transition for a semidefinite relaxation of Sidon selection
   on typical lattice shells. A feasible fractional solution need
   not give an actual subset.
+* [Fourth moments](moments.md) · [PDF](output/pdf/moments.pdf).
+  On the same random shells the transition is unchanged even
+  with positivity on every square of a quadratic and zero weights
+  on parallelograms. These moments extend to consistent local
+  laws through $k^\alpha$ indices for each $0<\alpha<1/2$.
+  Section 13 rules out positive squares of cubics for every
+  extension with the same restriction on nearby points. It does
+  not rule out other extensions or actual Sidon sets.
 * [Local distributions](local.md) · [PDF](output/pdf/local.pdf).
   Above that transition, consistent Sidon selection laws on up
   to $k^\alpha$ indices exist for every fixed $0<\alpha<1/2$.
@@ -109,6 +117,7 @@ The proofs use analytic bounds. Arb independently encloses the scalar
 constants in the angular theorem.
 
 ~~~sh
+uv run --with python-flint==0.9.0 python -B experiments/moments.py
 python3 -B experiments/local.py
 python3 -B experiments/projection.py
 python3 -B experiments/nested.py

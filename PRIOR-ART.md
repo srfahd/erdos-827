@@ -16,6 +16,15 @@ programs. We did not run code from that repository.
   volume. This short argument works with any nonnegative continuous
   compactly supported kernel of integral one. We use it with credit
   in [the projection note](projection.md) §3.
+* We checked the converse in Moreno Ruiz's §4 against the
+  [pinned source](https://github.com/f3rnandomoreno/erdos-827-distinct-circumradii/blob/1cb87c4ea5cb0612ab1cfc87f582593e088e9c3c/circumradii.tex).
+  Comparing the irreducible determinant in the denominator to
+  the linear factors in the numerator recovers edge directions.
+  Equal scale then gives a translation or central reflection.
+  With no three collinear, a repeated difference follows. Thus
+  the Sidon problem in [the fourth-moment note](moments.md) is
+  exactly the rainbow problem on each generic projection. The
+  degree-four test itself remains a relaxation.
 * For his radial coordinate the uniform ball shift has limiting
   normal law of mean $a/2$ and variance $a$. The dual test against
   the reflected density has integral $e^{-a/4}/(2\sqrt{\pi a})$,

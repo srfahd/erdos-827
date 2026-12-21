@@ -35,16 +35,66 @@ matched all 131 tracked files. All 23 PDFs rebuilt byte for byte
 and the checks for projection, nested partitions and local laws
 passed there. The acknowledgment is not a verdict.
 
-**Next step.** The attempt to extend pair moments has produced
-local distributions through every level $k^\alpha$ with
-$\alpha<1/2$, but the constructed family fails conditional
-covariance positivity. Test a new fourth-moment matrix indexed
-by pairs, allowing disjoint near pairs and setting entries to
-zero on parallelograms. After centering at each vertex, the
-two perfect matchings of cross terms admit a Gram estimate.
-The unresolved terms are the products over a three-edge path
-or four-cycle across the two pairs. A direct row bound loses
-a factor $k^{o(1)}$ that need not tend to zero.
+**Next step.** The fourth-moment construction below reaches the
+same limit as the earlier pair relaxation. Further improvements
+of the lower bound on these shells must use information beyond
+this test. One concrete target is the matrix indexed by triples.
+It has to allow disjoint nearby triples. Write the six-index
+entries for those blocks first and use a Schur complement to
+determine the required lower bound on the mass of these entries.
+A different route is to replace the host configuration, so the
+persistent radius ties are no longer just parallelograms.
+
+## Fourth moments and a cubic obstruction · 21 December 2026
+
+[Proof](moments.md) · [PDF](output/pdf/moments.pdf) · [Exact checks](experiments/moments.py)
+
+For fixed shell parameters $a,r$ away from equality, the transition
+at $a=\Phi(\sqrt{2e/\pi}\,r)$ persists under degree-four positivity
+on the full set of variables. Above it the same moments extend
+to consistent laws on all subsets of size at most $k^\alpha$
+for every fixed $0<\alpha<1/2$, with the conditional size and
+difference bounds. These results concern a relaxation and leave
+the estimates on $n_k$ unchanged.
+
+* The first pair weights controlled only difference classes.
+  A forbidden parallelogram can also pair opposite vertices.
+  The proof now treats both signs by trace norm duality, including
+  a uniform counting argument for sum classes, then restores exact
+  row sums by a rank-two change and diagonal correction.
+* A product over all edges produced a four-cycle with no
+  adequate norm estimate. Summing only over forests eliminates
+  it. A three-edge path factors through a bounded diagonal between
+  tensor operators. The forest alone can give negative entries
+  on a connected quartet. Positive Gram corrections restore
+  nonnegativity and absorb the block coupling linear and quadratic
+  polynomials. Two linear systems enforce the size identities.
+* The extension to local distributions uses orthogonal projections
+  through order four and a conditional fourth-moment bound for
+  clipping. A first argument against a global law counted triples
+  in covering balls. The final proof in §13 works for any family
+  with at most four nonisolated selected vertices locally.
+  Degree-four positivity and a ball kernel force a large first
+  moment of the count of ordered triples with a nearby center.
+  The cutoff then forces its second moment below the square of
+  its first. This cutoff is an extra construction choice.
+* An independent adversarial review checked the two signs,
+  the row equations, each term of the quadratic form, the
+  extension operator and the initial cubic obstruction. We
+  clarified the zero extension of the correction coefficients
+  and how polynomial factors are absorbed by the exponentially
+  small error. A separate review checked the stronger cubic
+  argument. The Fourier input is the cited result of Chapter 1
+  of [Ten Advances](https://cdn.openai.com/pdf/ten-proofs-oai.pdf)
+  as used in [the projection note](projection.md).
+* Rational controls use $k=5$, one forbidden quartet, perturbed
+  pair coefficients and a discrete test mass for the continuous
+  term. For $n=9$ the linear equations hold but four assignment
+  probabilities and a matrix pivot are negative. This is outside
+  the asymptotic guarantee. For $n=10$ all 3,360 four-index
+  assignments are nonnegative and the order-56 matrix has rank
+  45 with positive pivots on the pair block. These checks test
+  algebra, not the limiting theorem.
 
 ## Local selection laws · 21 December 2026
 
