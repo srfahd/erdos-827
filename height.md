@@ -347,7 +347,7 @@ and the true Sidon threshold.
 Here is a second sharp obstruction. Drop convexity and all constraints
 on how the layers are ordered. Take a finite family of disjoint
 measurable radial sets $A_i\subset\mathbb R^d$ of positive volume,
-indexed by distinct $i\in\mathbb Z^p$, with no bound on $p$ or the
+indexed by distinct $i\in\mathbb Z^l$, with no bound on $l$ or the
 number of indices. Assume only that the squared radii within each
 $A_i$ have diameter at most $B^2$. The full host and its size are
 
@@ -365,7 +365,7 @@ exclude triples across different layers. The upper bound below
 needs no such constraints.
 
 **Theorem.** For the same continuous signed kernel test (2) with
-counting measure on $\mathbb Z^p$, any sequence of successes satisfies
+counting measure on $\mathbb Z^l$, any sequence of successes satisfies
 
 $$
  \limsup VL/k^2\le C_* .
@@ -373,7 +373,7 @@ $$
 
 This includes arbitrarily many disconnected radial levels and
 arbitrary deletions by radius. Section 6 gives sharpness with
-$p=1$. The argument in §2 applies with $V$ in place of $N$
+$l=1$. The argument in §2 applies with $V$ in place of $N$
 since each vertical fiber above the union of the layers has
 one vertical label. In particular (5) holds with this replacement,
 and (6) holds for $V\ge ck^2/L$ and $d\ge L$. The proof by
@@ -511,9 +511,9 @@ $$
 To see why the factor 16 disappears, consider any pair of layers
 and any displacement with $t\ge bD$ for which the integral
 formula holds and the overlap times $L/\sqrt{V_iV_j}$
-bounded below by a positive constant. By (10) the integral formula
+is bounded below by a positive constant. By (10) the integral formula
 then requires some two radii with $LM(t,W)$ bounded below and
-$|u-v_{\rm rad}|<t$, writing $v_{\rm rad}$ for the second radius.
+$|u-u'|<t$, writing $u'$ for the second radius.
 By the preceding argument $W\asymp dB$ and $t=O(D)=o(W)$. Thus
 both layers contain radii comparable to $dB$. Use the improved
 (10) on each, replacing 16 by $1+o(1)$ in (11). The subsequence
