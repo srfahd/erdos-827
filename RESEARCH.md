@@ -1,5 +1,14 @@
 # Research log · Erdős 827
 
+## Current status
+
+The [hyperbola paper](output/pdf/hyperbola.pdf) was submitted as a
+partial result on 21 December 2026. The receipt is
+[**y4dv9r**](SUBMISSION.md). The earlier estimate and algorithm are
+in [hw549x](SUBMISSION.md#consolidated-update--hw549x). No exact
+general threshold or sharp asymptotic is claimed. See the [finite
+constructions and next step](#finite-lower-bounds--21-december-2026).
+
 ## Question and status — 21 December 2026
 
 Determine the least integer $n_k$ such that every set of $n_k$ points in the

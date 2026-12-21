@@ -1,5 +1,41 @@
 # Erdős Problem a Day submission log
 
+## Repeated circumradii on a rectangular hyperbola · y4dv9r
+
+On 21 December 2026 the [submission form](https://erdosproblemaday.com/submit)
+acknowledged **y4dv9r** as a partial result on problem 827. It reported
+that the submission was in the queue. The indicated address if
+published is `/submission/y4dv9r`. The paper is separate from the
+earlier upper bounds. It was signed Fahd Afwallah with permission
+to publish. The private email field is omitted here.
+
+[Submitted PDF](https://github.com/srfahd/erdos-827/blob/2edd21e324fb3ad08271537f555e2605fc0104cf/output/pdf/hyperbola.pdf) · [Submitted proof](https://github.com/srfahd/erdos-827/blob/2edd21e324fb3ad08271537f555e2605fc0104cf/hyperbola.md) · [Frozen experiments](https://github.com/srfahd/erdos-827/tree/2edd21e324fb3ad08271537f555e2605fc0104cf/experiments)
+
+### Submitted text
+
+**Erdős 827 — repeated circumradii on a rectangular hyperbola**
+
+This is a separate lower-bound result from the upper estimates and reconstruction algorithm sent previously. We submit it as partial progress.
+
+Let $n_k$ be the least size forcing a subset of $k$ points with all triangle circumradii distinct in planar general position (no three collinear and no four concyclic). Let $H_k$ be the same threshold restricted to $xy=1$. For every $k\ge5$ we obtain
+$$
+n_k\ge H_k\ge 1+2\max\left\{\left\lfloor\frac{12(k-1)}7\right\rfloor,\left\lfloor\frac{11(k-2)}6\right\rfloor\right\}.
+$$
+The bounds for $k=6,7,8,9,10,11$ are respectively $17,21,25,27,31,35$.
+
+There is also a sharp restricted statement. **Eight** is the largest number of points in general position on the positive branch for which one fixed radius occurs at least twice in every six-set. Allowing different six-sets to use different repeated radii remains a separate problem.
+
+The first construction realizes seven prescribed incidence patterns and combines blocks on the same curve. The second keeps ten triangle radii fixed while an auxiliary eleventh triangle varies. Every label moves, so arbitrarily many nearby copies fit in general position with exactly the same marked radius. On the positive branch alone this gives $\lfloor11(k-2)/6\rfloor$ points for $k\ge6$ with two triangles of that radius in every $k$-set. For the upper obstruction in the sharp restricted statement, transform each squared abscissa $x$ to $(1/x-x,x^2+x^{-2}-4R^2/x)$. Triangles of radius $R$ correspond exactly to collinear triples. The last section bounds what independent score equations of several classes can certify on nine labels.
+
+Our starting points are [the earlier twelve-point pattern and sharp curve threshold for five](https://github.com/Atreides-coder/erdos827-hyperbola) and [Ye and Tao, §6](https://doi.org/10.5281/zenodo.25382661) for the hyperbolic cosine formula and implicit function method. The new claims concern the larger systems, the common-radius construction and the obstructions. [Ranbaixin](https://github.com/Ranbaixin/distinct-circumradii-lower-bound) has a stronger asymptotic lower bound in the unrestricted plane.
+
+The six-page paper gives the complete lists and rational centres. From the repository root run python3 -B experiments/witnesses.py, python3 -B experiments/common.py and python3 -B experiments/nine.py with Python 3.10 or later. These require no external packages. The first checks 16,743 label selections. The second checks the derivatives needed for varying the auxiliary equation and the four-sums with unrestricted repetitions. The third checks the combinatorial barrier. The proofs use contraction and the analytic implicit function theorem. Numerical discovery and the earlier GPU scan are documented separately in experiments/SCAN.md.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its subagents derived and wrote the proofs, searched for precedents, ran the CPU and RunPod searches, verified the rational certificates independently and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review or Lean verification of these results is claimed.
+
+
 ## Consolidated update · hw549x
 
 On 21 December 2026 the [form](https://erdosproblemaday.com/submit) acknowledged

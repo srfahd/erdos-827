@@ -10,6 +10,9 @@ means no three collinear and no four concyclic.
 
 ## Lower bounds on one rectangular hyperbola
 
+The [submission y4dv9r](SUBMISSION.md) entered the review queue on
+21 December 2026. A verdict is pending.
+
 [**Read the six-page paper**](output/pdf/hyperbola.pdf) · [Proof and certificates](hyperbola.md) · [Reproduction guide](experiments/SCAN.md)
 
 Write $H_k$ for the least size forcing a rainbow $k$-set on $xy=1$.
