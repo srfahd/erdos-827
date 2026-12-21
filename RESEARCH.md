@@ -12,11 +12,14 @@ $$
  \qquad n_k\le k^{1025/212}(\log k)^{O(1)}.
 $$
 
-These are partial results. The [site's latest public review](https://erdosproblemaday.com/submission/96dww8)
-re-derived the previous Fourier coefficient $0.2710954794\ldots$
-but left the previous upper bound unverified. It did not cover the
-two new proofs. [Ten public review labels](SUBMISSION.md) are
-recorded with their scope.
+These are partial results. The [review of jdydaa](https://erdosproblemaday.com/submission/jdydaa)
+checked the previous angular coefficient $0.30436538386589633\ldots$
+and the exponent arithmetic for curves. The
+[review of j5hw7v](https://erdosproblemaday.com/submission/j5hw7v)
+independently reproduced the 48-point example. Neither verifies
+the entire algebraic arguments or the newer general bounds.
+[Twelve public review labels](SUBMISSION.md) are recorded with
+their scope.
 
 [Submission yud68a](SUBMISSION.md) was acknowledged by the form and
 email on 21 December 2026 as a consolidated partial update to jdydaa

@@ -242,6 +242,17 @@ other papers or settle the problem.
 | [vfmhq3](https://erdosproblemaday.com/submission/vfmhq3) | UNVERIFIED |
 | [p439nn](https://erdosproblemaday.com/submission/p439nn) | PARTIAL |
 | [96dww8](https://erdosproblemaday.com/submission/96dww8) | PARTIAL |
+| [jdydaa](https://erdosproblemaday.com/submission/jdydaa) | PARTIAL |
+| [j5hw7v](https://erdosproblemaday.com/submission/j5hw7v) | PARTIAL |
+
+The jdydaa review checked the angular lower bound through the
+lattice step and recomputed $0.30436538386589633\ldots$. It
+checked the curve exponents but left the central incidence and
+monodromy arguments unverified. For j5hw7v the site reproduced
+the 48-point example independently by exact arithmetic and tested
+the hyperbola identity on further rational inputs. It left the
+general product theorem and the transfer to finite sets unverified.
+The two reviews concern earlier submissions.
 
 The affine and projective reviews checked finite tests and left the
 main arguments unverified. The review of p439nn recomputed the
