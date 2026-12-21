@@ -1,5 +1,54 @@
 # Erdős Problem a Day submission log
 
+## Pairs within triples and an improved threshold · 8nyeek
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**8nyeek** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/8nyeek`. We requested one review with cpnmvn.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 265 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/24fa5f07db7bd5513108485e98fcbe7063153bac).
+
+### Submitted text
+
+**Erdős 827 — a stronger general upper bound using pairs within triples**
+
+Please merge this update with cpnmvn for a single review and publication decision. The two new notes replace the application in curvature.pdf. They use the comparison and cutting theorems from cpnmvn. This is a partial result. The exact threshold and its sharp order remain open.
+
+Let $n_k$ be the least size forcing a subset of $k$ points with all triangle circumradii distinct. For any set of $n$ points in the real plane with no three collinear and no four concyclic let $m_R$ count unordered triples of radius $R$. Our proposed estimates are
+$$
+ \sum_R m_R^2\le n^{371/75+o(1)},\qquad
+ |\{R:m_R>0\}|\ge n^{79/75-o(1)},\qquad
+ n_k\le k^{375/79+o(1)}.
+$$
+This takes our upper exponent from $1045/217$ to $375/79=4.746835\ldots$ without restrictions beyond general position.
+
+**New incidence argument (neighbors.pdf).** For $r$ points and $w$ distinct absolutely irreducible comparison sextics in the range $r^{18/17}\le w\le r^8$ the new incidence bound is $r^{24/59}w^{56/59}$ up to subpower losses. There is also a balanced bound $N^{15/11+o(1)}$ for $N$ points and $N$ distinct absolutely irreducible curves of any fixed degree.
+
+Take disjoint blocks of three marks in planar chambers. Use the two-evaluation coefficient partition from visits.md for all three pairs. Within each coefficient list cut to at most two meetings per pair of pieces. In that list a triple now identifies a block. Also partition the tangent lifts as in contact.md. A pair of marks identifies the terminal tangent label by strict slope order at crossings. Form a graph in each label with edges the used pairs. Count triangles at low-degree vertices by the sum of squared degrees. On the high-degree vertices, a fresh planar partition bounds blocks by $O(q+p q^{2/3})$ for $p$ such vertices and $q$ original curves in the label. The cuts in this step are charged per original curve. Equations (2)–(4) of neighbors.pdf give the main count.
+
+**Application (thresholds.pdf).** Take $D=\lceil n^{71/225}\rceil$, $W=n^4/D^4$, $S=D^{1/3}$. Now $n^{24/59}W^{56/59}S^{-3/59}\asymp n^3$ in the motion assignments of nested.md §§2–5. The previous treatment of proper factors is too expensive here. Use the dimension-dependent incidence estimate in dimensions seven, six and five with the multiplicities from incidences.md §2. Section 4 gives energy and selection.
+
+The two Python scripts use only the standard library. They check exact exponent identities, the numerical ranges, the importance of projection cuts and the pair-counting argument on a finite arrangement. They do not prove the uniform comparison lemma, which remains a key input to review.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents designed and wrote the proofs and Python scripts for Fahd Afwallah. Other agents checked the geometry, degree bounds and exponents. Codex tested both scripts and the regression suite on the public archive and rebuilt 57 PDFs byte for byte. No human or formal verification is claimed.
+
+### Links submitted
+
+* [thresholds.pdf](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/output/pdf/thresholds.pdf)
+* [neighbors.pdf](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/output/pdf/neighbors.pdf)
+* [thresholds.py](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/experiments/thresholds.py)
+* [neighbors.py](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/experiments/neighbors.py)
+* [cutting.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/cutting.md)
+* [triples.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/triples.md)
+* [visits.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/visits.md)
+* [contact.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/contact.md)
+* [nested.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/nested.md)
+* [incidences.md](https://github.com/srfahd/erdos-827/blob/24fa5f07db7bd5513108485e98fcbe7063153bac/incidences.md)
+
 ## Second derivatives and three marked points · cpnmvn
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

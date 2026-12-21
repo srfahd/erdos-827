@@ -4,18 +4,19 @@
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
 remains open. For natural logarithms, the [projection construction](projection.md)
-and [second derivative estimate](curvature.md) give the proposed bounds
+and [bound using tangent labels](thresholds.md) give the proposed bounds
 
 $$
  \liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
  \ge \frac{(6\pi/e)^{3/2}}{8e^2}=0.308909319651716\ldots ,
- \qquad n_k\le k^{1045/217+o(1)}.
+ \qquad n_k\le k^{375/79+o(1)}.
 $$
 
-The new upper bound uses [three-point comparison](triples.md).
-An [alternative proof of the incidence step](cutting.md) uses the
-same lemma and an additional argument on the partition wall.
-The two proofs share this main dependency.
+The new upper bound uses [pairs in triples](neighbors.md),
+[cutting to two meetings](cutting.md) and
+[three-point comparison](triples.md). It replaces the older
+incidence estimates in every coefficient dimension needed for
+the application of [nested partitions](nested.md).
 
 These are partial results. The [review of jdydaa](https://erdosproblemaday.com/submission/jdydaa)
 checked the previous angular coefficient $0.30436538386589633\ldots$
@@ -155,6 +156,14 @@ passed. The full regression suite also passed from the public
 archive at [34fca59](https://github.com/srfahd/erdos-827/tree/34fca590dace0d68c11ce68f104437b6c80d3679).
 Only the clarification about finite real loci in cutting.md and
 its PDF changed between these two revisions.
+
+[Pairs within triples, 8nyeek](SUBMISSION.md) was submitted
+on 21 December 2026 as a partial update to cpnmvn. We requested
+one review and publication decision. The form and email confirmed
+queue placement. There is no verdict on these estimates yet.
+At [24fa5f0](https://github.com/srfahd/erdos-827/tree/24fa5f07db7bd5513108485e98fcbe7063153bac)
+all 265 tracked files matched the public archive. All 57 PDFs
+rebuilt byte for byte and the regression suite passed there.
 
 ## Second derivatives and three marked points · 21 December 2026
 

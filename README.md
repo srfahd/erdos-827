@@ -8,7 +8,13 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-**Latest partial submission [cpnmvn](SUBMISSION.md)** · [Second derivatives](output/pdf/curvature.pdf) · [Comparison](output/pdf/triples.pdf) · [Cutting](output/pdf/cutting.pdf)
+**Latest partial submission [8nyeek](SUBMISSION.md)** · [Threshold](output/pdf/thresholds.pdf) · [Pairs within triples](output/pdf/neighbors.pdf)
+
+The form and confirmation email placed both notes in the review
+queue on 21 December 2026. We requested one review with cpnmvn.
+The new estimates await an external verdict.
+
+**Earlier submission [cpnmvn](SUBMISSION.md)** · [Second derivatives](output/pdf/curvature.pdf) · [Comparison](output/pdf/triples.pdf) · [Cutting](output/pdf/cutting.pdf)
 
 The form and confirmation email placed the three notes in the review
 queue on 21 December 2026. We requested consolidated review with
@@ -63,7 +69,7 @@ submitted as a partial amendment to az6gvw. We requested a
 single review and publication decision.
 The form and email acknowledged receipt.
 
-[**Lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/curvature.pdf) · [**Comparison theorem**](output/pdf/triples.pdf) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
+[**Lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/thresholds.pdf) · [**Comparison theorem**](output/pdf/triples.pdf) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
 For natural logarithms the current estimates proposed here are
 
@@ -74,14 +80,28 @@ $$
 $$
 
 $$
- n_k\le k^{1045/217+o(1)},\qquad h(n)\ge n^{217/209-o(1)}.
+ n_k\le k^{375/79+o(1)},\qquad h(n)\ge n^{79/75-o(1)}.
 $$
 
 Here $h(n)$ is the least number of distinct circumradii on
 $n$ points in general position, [problem 831](https://www.erdosproblems.com/831).
-The upper exponent for $n_k$ drops from $1025/212$ to about **4.81567**. The sharp order
+The upper exponent for $n_k$ drops from $1045/217$ to about **4.74684**. The sharp order
 and the exact general values remain open.
 
+* [Tangent labels and the new upper bound](thresholds.md) · [PDF](output/pdf/thresholds.pdf).
+  Counting lower-degree components separately now gives
+  $\sum_R m_R^2\le n^{6-79/75+o(1)}$. This uses the motion
+  assignments of [nested partitions](nested.md) without a
+  change in their construction.
+  See [the rational checks](experiments/thresholds.py).
+* [Pairs inside triples](neighbors.md) · [PDF](output/pdf/neighbors.pdf).
+  Inside a list of curves, a used pair determines the tangent
+  label and a triple determines the block. The resulting bound is
+  $r^{24/59}w^{56/59}$ up to subpower losses for $r$ points
+  and $r^{18/17}\le w\le r^8$ comparison sextics. For equal
+  numbers $N$ of points and curves of any fixed degree the
+  incidence bound is $N^{15/11+o(1)}$, assuming distinct absolutely
+  irreducible curves. See [the finite tests](experiments/neighbors.py).
 * [Comparison of second jets](triples.md) proves a uniform cut
   bound at fixed degree of the partition. Two pieces sharing three
   points have jets in the same chamber or both on the wall.
@@ -301,6 +321,8 @@ uv run --with sympy==1.14.0 python -B experiments/pivots.py
 uv run --with python-flint==0.9.0 python -B experiments/moments.py
 python3 -B experiments/local.py
 python3 -B experiments/projection.py
+python3 -B experiments/neighbors.py
+python3 -B experiments/thresholds.py
 python3 -B experiments/triples.py
 python3 -B experiments/curvature.py
 python3 -B experiments/cutting.py
