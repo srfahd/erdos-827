@@ -125,3 +125,4 @@ if __name__ == "__main__":
     build(("phase.md",), "Rounded heights at a fixed phase", "phase.pdf")
     build(("sync.md",), "Common distance scales for Erdős 827", "sync.pdf")
     build(("single.md",), "One dispersed group and triangle scales", "single.pdf")
+    build(("asynchronous.md",), "Distinct circumradii on arbitrary separated trees", "asynchronous.pdf")
