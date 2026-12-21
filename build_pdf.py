@@ -126,3 +126,4 @@ if __name__ == "__main__":
     build(("sync.md",), "Common distance scales for Erdős 827", "sync.pdf")
     build(("single.md",), "One dispersed group and triangle scales", "single.pdf")
     build(("asynchronous.md",), "Distinct circumradii on arbitrary separated trees", "asynchronous.pdf")
+    build(("jets.md",), "Recovering late digits from a circumradius", "jets.pdf")
