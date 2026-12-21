@@ -276,6 +276,19 @@ uv run --with sympy==1.14.0 python -B experiments/pencils.py
 uv run --with sympy==1.14.0 python -B experiments/arithmetic.py
 ~~~
 
+### Unequal trees and a limitation of disk tests
+
+[The tree theorem with variable scales](output/pdf/asynchronous.pdf)
+allows different populations and depths and a separate scale at
+each split. It requires uniform comparisons to that scale and
+strong contraction from parent to child. The proof uses
+[one dispersed group](output/pdf/single.pdf), which also gives
+a necessary condition on local distances without any tree
+assumption. [A digit grid](notes/diskcodes.md) defeats a direct
+extension of the disk criterion to every large sample even though
+integer evaluation works there. See [the log](RESEARCH.md) for
+the remaining obstruction and reproduction instructions.
+
 ### Separated trees and common scales
 
 [The tree theorem](output/pdf/hierarchy.pdf) removes the restriction on

@@ -112,6 +112,91 @@ all 221 tracked files matched the public archive. All 44 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+## Arbitrary separated trees and a limitation of disk tests · 21 December 2026
+
+**Selection.** [The unequal-tree proof](asynchronous.md) now
+allows different depths, different numbers of descendants and
+scales depending on the individual node. There is no alignment
+or angular condition. For fixed $C\ge1$ assume distances of
+leaves splitting at $t$ lie in $[\rho_t/C,C\rho_t]$, with
+$\rho_s\le r_*(C)\rho_t$ for each internal child $s$.
+The selection exponent exceeds $212/1025$ by a fixed amount
+depending only on $C$. Packing bounds branching in terms of
+$C$. This improves on [the common-level result](hierarchy.md)
+in az6gvw. It does not improve the unrestricted exponent.
+
+**Mechanism.** [One dispersed group](single.md) strengthens
+[the three-group argument](boxes.md). Fix a common pair of
+auxiliary labels. Contradict a power cap in just one group by
+comparing two sampled planes sharing only their vertex in that
+group. Two independent lists are unnecessary. One list based
+on a reference independent of that comparison controls both
+errors. Two narrow strips can be tangent to the sphere. The
+first estimate lost too much at this step. The repaired proof
+uses the cutoff $\delta$ and $2K+3$ approximation steps, which
+confine the point to two balls of radius $O_K(\delta^{K+1})$.
+Averaging then reduces the disk tests on the remaining sample
+to one order. Theorem 2 gives the resulting rapid changes of
+mass radii on a large restriction of any near-extremal sequence.
+
+For a tree, combine Theorem 2 and [the common bands](sync.md).
+The first version of the argument dropped the factor
+$n^{-10(K-1)}$ on returning to original units. The new
+$G(a)=2\cdot10^9/a$ in (1) accounts for it. To handle unequal
+populations, a stopping partition is regularized **before**
+choosing the graph classes. The four-variable induction can
+choose a different next split after each child tuple. Charging
+each path edge the logarithm of the ratio of occupied word
+counts replaces the common-depth loss in the frame selection.
+
+**Obstruction.** [A growing digit grid](notes/diskcodes.md)
+rules out a direct extension by heavy disk balls alone.
+For every triangle sample the number of its triangles touching
+a heavy vertex is $O(n^{3-\kappa})$ with
+$\kappa=(\tau\varepsilon/7680)^3/8$, at fixed
+$0<\tau\le1/2$, $0<\varepsilon\le1$. This even persists on
+arbitrary restrictions of $n^{1-o(1)}$ labels. Replacing the
+parameters by smaller ones in the last step would lose the
+claimed exponent. The current proof keeps them fixed and uses
+the slack in the bad-row probabilities. Integer evaluation
+nevertheless gives a rainbow subset of size $\gg n^{1/3}$.
+The example separates the sufficient condition from actual
+selection.
+
+**Checks.** All three notes passed adversarial AI reviews
+conditional on their cited inputs. The revised proofs address
+the tangency, restriction and normalization objections above.
+The checks below use the Python standard library.
+
+```sh
+for name in single asynchronous diskcodes; do python3 -B experiments/$name.py; done
+```
+
+These include all 4096 sample tables on a 3 by 4 array,
+120 rational tangency tests, 1740 scale comparisons,
+195 choices of the normalization exponent, 4623 recursive
+blocks checked against exhaustive counts of equal sums in five
+pairs of unequal trees, and 720640 sampled pencil comparisons.
+They check finite parts only. A second GitHub search returned
+the same [five-label branch](https://github.com/lefttosolve2/open-math-agents/commit/64f88e7cc7b684dee13fca8ee4fde98fec8d7574).
+No external proof from that branch is an input.
+
+**Next step.** For arbitrary sets a large digit alphabet can
+make the local four-variable exponent approach $3/4$.
+Specifically $a+b=c+d$ on $[B]$ satisfies both hypotheses of
+the finite lemma in [the projection proof](transverse.md) §1
+by the range argument. Uniform weights give
+$(2B^3+B)/(3B^{4s})$, exceeding one for every fixed $s<3/4$
+when $B$ is large. The disk example shows why just finding
+a new large sample cannot finish the argument. Use the
+additional constraint that near-extremal samples have at most
+$n^{212/205+o(1)}$ exact radius values. Test whether a large
+family of repeated radii on a digit grid can survive when
+only a short initial segment of the digit expansion is fixed.
+The integer evaluation argument currently needs precision
+through degree $10d$. Even a power gain in the unrestricted
+exponent would leave the gap to the lower construction.
+
 ## Arbitrary directions and common scales · 21 December 2026
 
 **What changed.** The hypothesis left open in the previous update
