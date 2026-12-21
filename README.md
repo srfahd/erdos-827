@@ -15,6 +15,11 @@ are in the review queue. We requested that 8x27nj be reviewed
 in place of 4869ne and that the rich comparison bound in mjwfs3
 be grouped with the upper bound in yud68a.
 
+[Definable curves and the finite product theorem, x4gexe](SUBMISSION.md)
+are also in the queue. The [submitted PDF](https://github.com/srfahd/erdos-827/blob/e7661cace18922a986a455bfbf416232286bf271/output/pdf/definable.pdf)
+is a partial result. The notes about the remaining obstruction
+are separate from that submission.
+
 [**New lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/nested.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Product rigidity**](output/pdf/rigidity.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
 For natural logarithms and some absolute $C$ the current estimates are

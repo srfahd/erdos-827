@@ -57,6 +57,13 @@ case the new inverse theorem gives necessary conditions for
 near equality in the nested bound. It does not improve the
 unrestricted exponent.
 
+[Definable curves, x4gexe](SUBMISSION.md) was acknowledged by
+the form and by email on 21 December 2026. We requested grouping
+with jdydaa and j5hw7v. At [e7661ca](https://github.com/srfahd/erdos-827/tree/e7661cace18922a986a455bfbf416232286bf271)
+all 151 files matched the public archive. All 26 PDFs rebuilt
+byte for byte and the regression suite passed from the extracted
+archive. The receipt indicates queue placement. No verdict yet.
+
 ## Definable curves and the remaining obstruction · 21 December 2026
 
 [Note](definable.md) · [PDF](output/pdf/definable.pdf) · [Exact examples](experiments/definable.py)

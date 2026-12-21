@@ -1,5 +1,46 @@
 # Erdős Problem a Day submission log
 
+## Definable curves · x4gexe
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**x4gexe** on 21 December 2026 in the queue. The confirmation email
+gave the same reference. The indicated path if published is
+`/submission/x4gexe`. We requested grouping with jdydaa and j5hw7v.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 151 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/e7661cace18922a986a455bfbf416232286bf271).
+
+### Submitted text
+
+**Erdős 827 — distinct circumradii on definable curves and a finite product theorem**
+
+Please group this partial result with the algebraic-curve and rigidity parts of jdydaa and j5hw7v. Only definable.pdf and its exact checks are submitted here. The other papers linked are dependencies. The exploratory notes in the repository are outside this claim.
+
+Let $P$ consist of $n\ge3$ planar points with no three collinear and no four concyclic. Problem 827 asks for the least size $n_k$ that forces a $k$-subset with all unordered triples of distinct circumradii. Let $\alpha(P)$ denote the largest size of such a subset. The exact general threshold and its asymptotic order remain open.
+
+**Theorem 1.** On any one member of a fixed definable family of plane sets of dimension at most one in an o-minimal expansion of the ordered real field,
+$$\alpha(P)\gg n^{13/40}(\log(2n))^{1/5},\qquad \#\{\text{circumradii on }P\}\gg n^{13/8}.$$
+Consequently $O(k^{40/13}/(\log(2k))^{8/13})$ points suffice in this class. Constants depend on the family. This includes any fixed compact regular analytic arc. The previous algebraic result in close.pdf gives stronger estimates on bounded-degree algebraic pieces. The new argument treats the remaining arcs.
+
+**Theorem 2, arbitrary point sets.** Let $U\subset P^2,V\subset P^4$ be nonempty. Suppose $R(Xab)=R(Ycd)$ with both triangles genuine for every $(X,Y)\in U$ and every $(a,b,c,d)\in V$. If $|V|$ exceeds an absolute constant, then outside pairs with both entries on the zero set of one nonzero real polynomial of absolutely bounded degree, $U$ is covered by at most two isometry graphs $Y=g(X)$. Each map takes every unordered first base to the corresponding second base. If two maps work their relative motion is a half-turn. Both can be necessary even for disjoint triangles. A single tuple of different base lengths forces both projections of $U$ entirely onto the algebraic exception.
+
+Sections 1–2 classify irreducible components of the comparison equations. A doubly dominant component yields a fractional linear map after possible reflection. Signed power at its pole excludes nonaffine maps for more than eight ordered tuples. Sections 3–6 cut the nonalgebraic pieces at changes of monotonicity of absolute curvature, then exclude a fixed complete bipartite graph on the actual finite lists after removing identical unordered bases. We use Chernikov–Galvin–Starchenko 5.14(1) with a proximity argument following Raz. The full and pinned energies on these arcs have exponents 35/8 and 7/2. Section 7 gives the selection argument using Duke–Lefmann–Rödl.
+
+**Checks.** Run "python3 -B experiments/definable.py" with standard Python. It checks the exponents and verifies general position, disjointness and equal radii exactly for 320 comparisons on 46 integer points and 48 comparisons on 20 rational points. These examples illustrate the geometry. Sharpness for arbitrary cutoffs uses the generic argument in §2. Independent AI reviewers challenged the proofs and checked revisions. The public snapshot matched all 151 tracked files. All 26 PDFs rebuilt byte for byte and the regression suite passed there. These checks do not certify the proofs. No human referee has verified this note.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [definable.pdf](https://github.com/srfahd/erdos-827/blob/e7661cace18922a986a455bfbf416232286bf271/output/pdf/definable.pdf)
+* [definable.md](https://github.com/srfahd/erdos-827/blob/e7661cace18922a986a455bfbf416232286bf271/definable.md)
+* [definable.py](https://github.com/srfahd/erdos-827/blob/e7661cace18922a986a455bfbf416232286bf271/experiments/definable.py)
+* [close.pdf](https://github.com/srfahd/erdos-827/blob/e7661cace18922a986a455bfbf416232286bf271/output/pdf/close.pdf)
+* [rigidity.pdf](https://github.com/srfahd/erdos-827/blob/e7661cace18922a986a455bfbf416232286bf271/output/pdf/rigidity.pdf)
+* [RESEARCH.md](https://github.com/srfahd/erdos-827/blob/e7661cace18922a986a455bfbf416232286bf271/RESEARCH.md)
+
 ## Rich comparisons · mjwfs3
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
