@@ -207,3 +207,33 @@ current incidence step uses only the number of quadruples after imposing
 this restriction. A sharper estimate for this restricted collection near
 $u=n^{5/17}$ would address the present bottleneck. A large gap to the
 known lower bound remains.
+
+## Return to the exact question
+
+The [1992 restatement, p. 46](https://archive.org/details/eureka-51/page/46/mode/2up)
+asks for existence and the best determination possible. The [modern
+statement](https://www.erdosproblems.com/827) asks for the least integer
+as a function of $k$. The submission page for hu6tkr still returned 404
+at this check. That gives no verdict. The [12 December proposal by asieke](https://github.com/lefttosolve2/open-math-agents/pull/261260)
+already gives a finite arithmetic approach, using $2n+1$ real variables
+before elimination. We have checked its design in the source but have
+no independent Lean build or verdict. Simply stating that the function
+is computable would add little.
+
+A new approach is to reconstruct a counterexample from relatively few
+of its own points. For a point $x$, mark a base $ab$ if $R(xab)=R(cde)$
+where $x$ is absent from the second triangle. The other vertices may
+overlap. Two distinct marked bases make $x$ one of finitely many circle
+intersections determined without $x$. An alteration argument controls
+how many points have fewer than two marks. Sampling can then reduce the
+number of real parameters needed for the entire threshold to
+$O(k\log k)$. The next step is to prove both directions of the resulting
+finite formula, including tangencies and the absence of spurious patterns
+in sign determination.
+
+A separate obstacle to enumerating the full collection of good subsets
+is its size. Two transverse circles prescribed by ten independent anchor
+points encode ten choices in one new point. The [exact test](experiments/contacts.py)
+uses two new points at once, with twenty anchors. Among 128 six-point
+queries exactly the four prescribed choices have repeated radii.
+The test motivates a lower bound for enumeration, not for $n_k$.
