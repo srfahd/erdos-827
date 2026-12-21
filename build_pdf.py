@@ -121,3 +121,4 @@ if __name__ == "__main__":
     build(("height.md",), "Can rounding a convex height recover the whole ball?", "height.pdf")
     build(("transverse.md",), "Three nonlinear projections and distinct circumradii", "transverse.pdf")
     build(("boxes.md",), "A restriction on the scales of near-extremal circumradius sets", "boxes.pdf")
+    build(("hierarchy.md",), "Distinct circumradii on separated trees", "hierarchy.pdf")
