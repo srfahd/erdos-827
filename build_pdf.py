@@ -130,3 +130,4 @@ if __name__ == "__main__":
     build(("pairjets.md",), "Counting pairs of truncated radius comparisons", "pairjets.pdf")
     build(("chords.md",), "Chord directions and repeated circumradii", "chords.pdf")
     build(("cubes67.md",), "The binary seven-cube and finite bounds for distinct circumradii", "cubes67.pdf")
+    build(("visits.md",), "Visits to clusters in the circumradius problem", "visits.pdf")
