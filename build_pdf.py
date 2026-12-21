@@ -123,3 +123,4 @@ if __name__ == "__main__":
     build(("boxes.md",), "A restriction on the scales of near-extremal circumradius sets", "boxes.pdf")
     build(("hierarchy.md",), "Distinct circumradii on separated trees", "hierarchy.pdf")
     build(("phase.md",), "Rounded heights at a fixed phase", "phase.pdf")
+    build(("sync.md",), "Common distance scales for Erdős 827", "sync.pdf")
