@@ -86,7 +86,7 @@ $$
 
 ## 2. A lower bound for every set in the shell
 
-Let $\mu$ be any probability measure supported on $H$. We claim,
+Let $\mu$ be any probability measure with $\mu(H)=1$. We claim,
 uniformly in $\mu$,
 
 $$

@@ -54,6 +54,11 @@ def build(sources, title, filename):
         sections[0] = "#set text(size: 11.25pt)\n" + sections[0]
     if filename in ("bounds.pdf", "fields.pdf"):
         sections[-1] = "#set text(size: 11pt)\n" + sections[-1]
+    if filename == "barrier.pdf":
+        sections[0] = "#set text(size: 11.35pt)\n" + sections[0]
+    if filename == "descent.pdf":
+        sections[0] = "#set text(size: 11pt)\n" + sections[0]
+        sections[2] = "#set text(size: 11pt)\n" + sections[2]
     if filename == "images.pdf":
         sections[1] = "#set text(size: 11pt)\n" + sections[1]
     if filename == "hyperbola.pdf":
@@ -87,3 +92,7 @@ if __name__ == "__main__":
     build(("scales.md", "radial.md"), "Upper and lower bounds for distinct circumradii", "bounds.pdf")
     build(("five.md", "translate.md", "quadratic.md"), "Arithmetic restrictions and translations", "fields.pdf")
     build(("six.md", "cycle.md", "four.md"), "Sidon selection and four conjugate metrics", "sidon.pdf")
+    build(("two.md", "three.md", "pencils.md"), "Two and three conjugate metrics", "descent.pdf")
+    build(("arithmetic.md",), "Arithmetic bounds for distinct circumradii", "arithmetic.pdf")
+    build(("frequency.md", "nash.md"), "A Fourier bound for Sidon subsets", "frequency.pdf")
+    build(("barrier.md",), "Limits of the shell argument", "barrier.pdf")
