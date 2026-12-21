@@ -3,14 +3,78 @@
 ## Current status
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
-remains open. [Upper and lower bounds](output/pdf/bounds.pdf),
-[arithmetic restrictions](output/pdf/fields.pdf) and
-[Sidon selection](output/pdf/sidon.pdf) are the latest notes.
-The [consolidated submission p439nn](SUBMISSION.md) entered the
-review queue on 21 December 2026. All 89 files matched the public
-archive at [3327e37](https://github.com/srfahd/erdos-827/tree/3327e378eaacf2cf8d7289fcc4daf258567cedba).
-All twelve PDFs rebuilt byte for byte from the archive and all
-seven new checks passed there. No external verdict yet.
+remains open. A [Fourier bound](frequency.md) replaces the coefficient
+$0.23127049\ldots$ in the earlier lower estimate by $0.27109547\ldots$.
+The [upper estimate](scales.md) gives exponent $2725/562$. These
+are partial results. The two sides are far apart.
+
+**Next step.** Check whether the loss in the simultaneous path
+argument can be reduced by partitioning the two ordered pairs of
+endpoints separately, using a common time interval for both
+motions. A useful test is whether the label of the product chamber
+can be held fixed on each subproblem while the lists of admissible
+pivots shrink at successive stages. A gain in a single factor is
+insufficient if the cost of the new sublists cancels it.
+
+## Fourier method, conjugate metrics and arithmetic · 21 December 2026
+
+* [Fourier proof](frequency.md). Take the square of a Fourier
+  transform of a radial cutoff in a ball. Rotation averaging lowers
+  energy. The exact second moment and a tangent to the limiting
+  density force a lower bound for every probability distribution
+  on the shell. Parseval bounds the expected lattice sum, and
+  conditioning gives the same lattice for all candidate sets.
+  Two independent internal reviews recomputed the constant and
+  checked the shell density, short vectors, conditioning and
+  projection. We made the tolerance and range of the tangent
+  estimate explicit.
+* **Failed route.** Reweighting the shifts in the previous radial
+  proof cannot achieve the new coefficient on typical shells.
+  The [obstruction](barrier.md) applies to all probability weights,
+  even chosen after the lattice. It concerns a fractional inequality
+  and does not upper-bound the actual threshold. A second review
+  of sharpness exposed a possible reliance on a particular
+  rounding of the dimension. Taking the shift ball of volume
+  exactly $kd^{10}$ fixes this. The bound for general kernels
+  uses uniform mass and is only sharp for the wider class with
+  $|K(x)|\le K(0)$.
+* [Three metrics](three.md) leaves joint degree at most two
+  for $n\ge C_\epsilon k^{95/34+\epsilon}$. The case of three
+  disjoint pairs uses displacement curves and the first two
+  nonzero terms at infinity. The three-cycle case uses a double
+  pole. A review checked the two cases, including recovery of the
+  class and the possibility of extra components.
+* [Two metrics](two.md) forces degree one at
+  $n\ge C k^{10/3}(\log(2k))^{-2/3}$.
+  Dropping points on the partition wall need not leave a large
+  set. We retain smooth arcs and control splits using fibers of
+  bounded size. An earlier proof of the exceptional comparison
+  bound used the extension note with $W=n^{2.65}$. The reviewer
+  found a shorter argument using only Sharir–Zahl Lemma 3.1 and
+  the elementary component multiplicity estimate.
+* [Arithmetic proof](arithmetic.md). Under the explicitly stated
+  genus-five uniformity input U5, the threshold is
+  $O_D(k^{15/4}(\log(2k))^{-3/4})$ for bounded individual degree.
+  We checked the public Lean statement and the verification report
+  separately. We have not run that formal proof. The integer-box
+  result $O(k^3/\log(2k))$ and the logarithmic gain on curves
+  are independent of U5. The reviewer checked the algebraic
+  conjugates, right-angle differential argument, prime ideal and
+  unit counts, and sampling. The high-dimensional layer gives
+  $n^{3-o(1)}$ four-point conflicts, preventing a fixed power
+  saving before removing parallelograms.
+* **Tests.** [Fourier](experiments/frequency.py) checks symbolic
+  identities and 527 exact beta ratios. Its convergence table is
+  numerical only. [Three](experiments/three.py),
+  [two](experiments/two.py) and [arithmetic](experiments/arithmetic.py)
+  use exact arithmetic. The first toy hyperbola in the last test
+  gave only factorizable equations. We added points on
+  $(x+y)^2-2y^2=1$ to exercise the other case.
+* **Scope.** Degree one over the coordinate field still allows
+  any rational configuration in the ordinary Euclidean plane.
+  The field argument alone cannot force bounded degree over
+  $\mathbb Q$. General position and the constructive and upper
+  estimates above do not determine the sharp growth of $n_k$.
 
 ## Degree four and a six-point selection · 21 December 2026
 

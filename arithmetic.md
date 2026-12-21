@@ -118,13 +118,13 @@ $$
  \sum_{F,G}\min(b_F,b_G)^4\le(\sum_F b_F^2)^2\le n^4.
 $$
 
-Hölder gives $T_A^{\rm det}(L)\ll_D n L^{3/4}+L$. Ordering the
+Hölder gives $T_A^{\mathrm{det}}(L)\ll_D n L^{3/4}+L$. Ordering the
 multiplicities decreasingly, the $i$-th entry is at most
 $O_D(n i^{-1/4}+1)$ and at most $n^2/i$. Summing squares below
 and above $i=n^{4/3}$ gives
 
 $$
- \sum_u(m^{\rm det}_{A,u})^2\ll_D n^{8/3}.                \qquad (2)
+ \sum_u(m^{\mathrm{det}}_{A,u})^2\ll_D n^{8/3}.                \qquad (2)
 $$
 
 Summing over $A$ by the triangle inequality in $\ell^2$ gives energy

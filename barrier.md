@@ -1,4 +1,4 @@
-# A sharp obstruction for the shell translation argument
+# The limit of translations on a shell
 
 **Fahd Afwallah · 21 December 2026 · Research note for review**
 
@@ -10,11 +10,11 @@ Write $L=\log k/\log\log k$ and $C=(6/e)^{3/2}/(8\sqrt\pi)$. Let $d\to\infty$ an
 $$
 B=v^{-1/d},\qquad R=TB,\qquad N=T^d,\qquad
 \lambda=(1-d^{-1/2})B,
-$
+$$
 
-$
+$$
 H=\{R^2-\lambda^2<|x|^2\le R^2\},\quad
-P=|H|_{\rm vol}/N.
+P=|H|_{\mathrm{vol}}/N.
 $$
 
 Assume $T\ge1$ and $c k^2/L\le NP\le 2k^2$ for some fixed $c>0$. This covers the relevant sizes. A set of at least $k^2$ points always passes the fractional tests below by the trivial convolution bound. Take the random lattice $L_0$ and coset $L_b$ of [the radial note](https://github.com/srfahd/erdos-827/blob/17ccd8511bb87fa8826aa10d3f0767f94c985460/radial.md) with $q=p^{1/d}\asymp(d+T)^3$. In the fixed-$r$ regime the original choice of $p$ works unchanged. Let $X$ be $H\cap L_b$, optionally with any deletions up to a prescribed $o(NP)$ budget, and $n=|X|$.
@@ -78,9 +78,9 @@ The resulting bound contains $(ab)^{-(d-1)/2}$. Averaging over the two independe
 ## A uniform estimate on lattice differences
 
 Use a prime $p$ with $q=p^{1/d}\asymp(d+T)^3$, available by Bertrand's postulate. With $a_0\in\mathbb F_p^d$ and $b\in\mathbb F_p$ independent uniform, put
-$
+$$
  L_j=\{z/q:z\in\mathbb Z^d,\ a_0\cdot z=j\bmod p\}.
-$
+$$
 The event $a_0=0$ has probability $p^{-d}$ and is excluded from all high probability conclusions.
 
 For now assume $d<\log k/\sqrt{\log\log k}$, so $d=o(\log k)$. The final part of the proof treats larger dimensions.
@@ -149,7 +149,7 @@ $$
 The first estimate uses $d\ge L$, hence $\log k/d^2=o(1)$ and $\log L/d=o(1)$. By (3) and (4), for the remaining mass
 
 $$
- N\sum_{\rm remaining}\nu(w)\frac{r_X(w)}{n^2}
+ N\sum_{\mathrm{remaining}}\nu(w)\frac{r_X(w)}{n^2}
  \le (1+o(1))A_d\frac{e^{-(1-o(1))m^2z^2/8}}{\sqrt{2\pi}\,m z}+O(E).
 $$
 
@@ -262,11 +262,11 @@ the fraction by volume of $y\in B(0,D_*)$ with $x+y\in H$ is
 $P(\Phi(r)+o(1))$. Indeed the radius $\rho=|y|$ is between
 $(1-d^{-1/2})D_*$ and $D_*$ except with probability
 $e^{-\Omega(\sqrt d)}=o(P)$. On this range the radial variable
-$
+$$
  \frac{d}{2R^2}(|x+y|^2-R^2)
  =\frac{d}{2R^2}(|x|^2+\rho^2-R^2)+
  \frac{\sqrt d\,|x|\rho}{R^2}(\sqrt d\cos\theta)
-$
+$$
 has density converging uniformly near zero to that of
 $\mathcal N(r^2/2,r^2)$, by the cosine density in (3).
 The limit density at zero is $\Phi(r)$ and the target interval
@@ -279,9 +279,9 @@ Hence with high probability $o(nP)$ input points are exceptional.
 Deleting $o(n)$ points loses $o(nPM_*)$ ordered pairs with difference
 in $Y$, since good vertices have degree $O(PM_*)$ and exceptions
 have degree at most $|Y|$. Therefore
-$
+$$
  \sum_{w\in Y}r_X(w)\sim nM_*P\Phi(r).
-$
+$$
 For uniform $f=k1_X/n$, dividing (2) by $|Y|$ now forces
 $\Phi(r)/a\le1+o(1)$. Maximizing $r^4\Phi(r)/4$ gives $4C$.
 The two converse arguments are separate and only address fixed
@@ -289,13 +289,13 @@ parameters strictly away from the boundary.
 
 ## Continuous corollary
 
-The same $C$ bounds the analogous volume test in every dimension $d\ge3$, including bounded dimensions and dimensions outside $o(\log k)$. Take any shell $H$ of outer radius $R$ and positive squared thickness at most $B^2$. Write $P=|H|_{\rm vol}/N$ as before. Suppose a nonnegative probability density $g\in L^2(\mathbb R^d)$ has $h=\|g\|_2^2$ and
+The same $C$ bounds the analogous volume test in every dimension $d\ge3$, including bounded dimensions and dimensions outside $o(\log k)$. Take any shell $H$ of outer radius $R$ and positive squared thickness at most $B^2$. Write $P=|H|_{\mathrm{vol}}/N$ as before. Suppose a nonnegative probability density $g\in L^2(\mathbb R^d)$ has $h=\|g\|_2^2$ and
 
 $$
  k^2\|\sigma*g\|_2^2>1+(k-1)h .
 $$
 
-Then $\limsup |H|_{\rm vol} L/k^2\le C$ along any sequence satisfying this strict inequality. Indeed one may assume $c k^2/L\le NP\le k^2$ and $h=O(L/k)$, by the trivial estimate $\|\sigma*g\|_2^2\le1/(NP)$. The upper bound $T\le(O(k^2))^{1/(d-2)}$ used above need no longer hold for arbitrarily thin shells. Instead, when $d\ge L$, define $u=\sqrt d\, k^{1/d}/T$ and $z=\sqrt d\, k^{-1/d}$. The volume lower bound implies $u\le(1+o(1))z$. Riesz rearrangement applies directly to $g$, with no smoothing. Discarding $o(1)$ of the tested energy as above and using $P\le d/(2T^2)=u^2z^2/(2d)$ gives, with $m=\sqrt2$,
+Then $\limsup |H|_{\mathrm{vol}} L/k^2\le C$ along any sequence satisfying this strict inequality. Indeed one may assume $c k^2/L\le NP\le k^2$ and $h=O(L/k)$, by the trivial estimate $\|\sigma*g\|_2^2\le1/(NP)$. The upper bound $T\le(O(k^2))^{1/(d-2)}$ used above need no longer hold for arbitrarily thin shells. Instead, when $d\ge L$, define $u=\sqrt d\, k^{1/d}/T$ and $z=\sqrt d\, k^{-1/d}$. The volume lower bound implies $u\le(1+o(1))z$. Riesz rearrangement applies directly to $g$, with no smoothing. Discarding $o(1)$ of the tested energy as above and using $P\le d/(2T^2)=u^2z^2/(2d)$ gives, with $m=\sqrt2$,
 
 $$
  (1-o(1))NP L/k^2
