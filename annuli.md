@@ -265,7 +265,7 @@ We will get $O(L)$ supported pairs per fit class, pivot, signed
 radius and choice of lists. Thus (2) with $T=L$, $H=m$ gives
 
 $$
- E_{\rm fine}\lesssim n^e m L^{-83/205}.
+ E_{\mathrm{fine}}\lesssim n^e m L^{-83/205}.
  \qquad (6)
 $$
 
@@ -396,7 +396,7 @@ $O(m^2)$ records before coloring, with $\lesssim m$ hits for
 fixed pivot and signed radius over all classes. Thus (2) gives
 
 $$
- E_{\rm coarse}\lesssim n^e m^{-83/205}.
+ E_{\mathrm{coarse}}\lesssim n^e m^{-83/205}.
 $$
 
 Passing to absolute radii in both counts costs a factor of at
