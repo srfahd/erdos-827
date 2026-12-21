@@ -2,13 +2,51 @@
 
 ## Current status
 
-[Projective images and metric degrees](output/pdf/images.pdf)
-was sent as [vfmhq3](SUBMISSION.md) as a supplement to
-[the affine theorem](output/pdf/metrics.pdf), receipt 78fsg2. The latest
-[general bound](output/pdf/paths.pdf) was sent as cdvk4f and has exponent $136000/28003$
-up to logarithms. The general threshold of Erdős 827 is still open.
-The [submission log](SUBMISSION.md) distinguishes results submitted
-for review from the findings still under investigation.
+[Five conjugate metrics](five.md) and [translated triangles](translate.md)
+give a new restriction on a hypothetical exceptional metric in the
+quadratic regime. The goal remains the unrestricted threshold
+$n_k$ of Erdős 827. For earlier results see [the submission
+record](SUBMISSION.md), including the projective bound vfmhq3, the
+affine bound 78fsg2 and the general estimate cdvk4f. All eight
+submission acknowledgements are present. They are receipts, not
+mathematical verdicts.
+
+## Translates and five conjugate metrics · 21 December 2026
+
+A Sidon selection can avoid $O(n^{5/2})$ constraints each excluding
+all translates of a second triangle whenever the first triangle
+is present. A gap check alone did not give this, and summing
+probabilities over all translations loses too much. We use both
+coordinate homomorphisms on the same additive group of planar
+points. Short integer relations among four offsets lead to linear
+and quadratic congruences. The only cubic identity in the final
+case comes from a relabelling of a translated triangle.
+
+* [Exhaustive checks](experiments/translate.py) at primes 3, 5 and 7
+  tested 122, 798 and 2842 rank-two relation spaces respectively,
+  after exclusions. The maximum fiber sizes were 36, 100 and 196.
+  These computations test the two-row congruence argument only.
+* A one-dimensional family of rank-two comparison matrices suffices.
+  Its column spaces sweep out a surface of direction cubics. At most
+  $O(n^{5/2})$ triangles are on that surface and almost all of them
+  have boundedly many partner shapes, where shape means translation
+  class. This changes the earlier degree-six obstacle. A positive
+  dimensional matrix locus is harmless up to dimension one.
+* An independent selection referee checked the probability estimate
+  including overlapping triples. A second referee checked the
+  direction surface, the rank-three and rank-two conic cases,
+  and the conjugate graph. Clarifications cover the one-sided
+  probability implication and the six-cycle case. The new necessary
+  degree bound over the field of all point coordinates is **four**
+  for $n\ge C k^2$. Over a field of twelve points the earlier
+  bound nine remains.
+* At four disjoint conjugate pairs a two-dimensional matrix locus
+  is expected, and the same column-space count can involve all
+  $O(n^3)$ triples. Next, quantify how often many translates of
+  a specified partner can occur, or obtain a stronger selection
+  estimate for pairs of fixed triangles. None of the degree tests
+  excludes configurations in which the metric is already defined
+  over the coordinate field.
 
 ## Projective and arithmetic restrictions · 21 December 2026
 
