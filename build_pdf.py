@@ -132,3 +132,4 @@ if __name__ == "__main__":
     build(("cubes67.md",), "The binary seven-cube and finite bounds for distinct circumradii", "cubes67.pdf")
     build(("visits.md",), "Visits to clusters in the circumradius problem", "visits.pdf")
     build(("contact.md",), "Tangent directions of rich comparison curves", "contact.pdf")
+    build(("triples.md",), "Separating algebraic graphs at three common points", "triples.pdf")
