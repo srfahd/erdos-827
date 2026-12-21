@@ -211,6 +211,26 @@ when used without a further restriction. For instance the rank
 lower bound need not survive restricting the sample to the target
 grid and recomputing the ranks there.
 
+### Why splitting the probe families helps
+
+On the product $A$ times the target grid times $X$, fix $a\in A$
+and recompute the empirical distribution using just this product.
+Group the targets by row and partition $X$ into $l$ groups of
+size $l$ in any way. The separation proved above puts every
+rank on row $i$ into $((i-1)/l,i/l]$. Replacing either anchor
+within its group changes this rank by at most $1/l$. More directly,
+a fixed radius at $a$ supports at most $l$ group pairs, since
+only one row is possible. Applying S (6) to each group pair
+and using Cauchy over the pivot and supported pairs gives energy
+at most $n^e l^{-83/205}$ up to logarithmic factors for this
+product alone. Indeed the prefactor is $O(nl)$, there are $l^2$
+anchor products and the pinned energy on each is at most
+$n(n/l)^{e-2}l^{-90/205}$ up to constants and logarithms.
+The same argument for $Y$ uses columns. This improvement is
+specific to the two products. Triangles supported inside one
+of the four grids still account for a constant fraction of
+all triples.
+
 For a finite check, the script tests all 1,458 probe triples
 from the two choices of probe axis and four unperturbed grids
 with $l=3$. It uses $t_i=2^{-ni}$ and $\varepsilon=2^{-3nl}$

@@ -195,12 +195,14 @@ objection to these two estimates. Perturbing generically can
 make every radius different, so this is an obstruction to the
 method and not to the conjectured selection itself.
 
-**Next step.** Allow separate rank functions and partitions
-for different products of three coarse groups. First test
-whether fixing one of the two probing families in the four-grid
-example restores an exponent greater than $122/205$. Then look
-for a partition into $n^h$ coarse pieces, with $h$ smaller than
-the new saving, for which almost all products have that property.
+**Local check and next step.** For one probing family alone,
+row grouping gives rank variation at most $1/l$ with $l$ groups
+and an energy saving $l^{-83/205}$ on that product. For the other
+family use columns. This uses the same strict separation as the
+1,458 exact tests. It leaves out all triangles internal to any
+grid. Look for an adaptive partition into $n^h$ coarse pieces,
+with $h$ smaller than the new saving, for which almost all
+products admit a common choice of anchor groups per product.
 A different partition for every single pivot would lose the
 shared estimate S (6). A separate
 [sign transfer calculation](notes/traces.md) reduces a fixed
