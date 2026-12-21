@@ -3,7 +3,7 @@
 **Fahd Afwallah · 21 December 2026 · Research note for review**
 
 In each of two planes take at most $n$ points with distinct horizontal
-coordinates in a bounded open rectangle. In each plane fix a nonzero
+coordinates in a bounded open axis-parallel rectangle. In each plane fix a nonzero
 polynomial of degree at most $D$, the fine partition, with at most
 $C n/D^2$ points in each chamber. A chamber is a connected component
 of the complement of the zero set. Include the rectangle restriction
@@ -58,7 +58,8 @@ sectors cover a dense subset of the cylinder, by induction since
 at each step only finitely many heights per retained base point
 are removed. Each sector at the last step projects all the way
 onto the initial chamber. The original polynomial never vanishes
-on these sectors.
+on these sectors. With positive heights the same statements
+apply in the positive half-cylinder.
 
 **Weighted partition.** In fixed dimension $m$, take a finite list
 of nonzero polynomials of degree at most $d\ge 1$ with nonnegative
@@ -156,7 +157,7 @@ For $L(u)\le y\le U(u)$ put $t=(y-L(u))/(U(u)-L(u))$ and $w=(1-t)w_L+t w_U$. Def
 
 $$V(u,y,r)=(1-w)q_i(u,y)+wq_{i+1}(u,y).$$
 
-Extend in $y$ outside the strip by clamping to $[L(u),U(u)]$. This gives a continuous bounded field, uniformly Lipschitz in $y$. At both boundaries, the signs of $V(u,L(u),r)-L'(u)$ and $V(u,U(u),r)-U'(u)$ are each constant in $u$ for fixed $r$. The two signs need not agree.
+Extend in $y$ outside the strip by clamping to $[L(u),U(u)]$. This gives a continuous bounded field, uniformly Lipschitz in $(u,y)$ on the clamped domain. At both boundaries, the signs of $V(u,L(u),r)-L'(u)$ and $V(u,U(u),r)-U'(u)$ are each constant in $u$ for fixed $r$. The two signs need not agree.
 
 Solve $g'=V(u,g,r)$ from $(u_0,y_0)$. Existence, uniqueness and continuous dependence on $r$ hold on $J$. For $r=0,m+1$ the final heights are $y_0\mp M(u_1-u_0)$, bracketing $y_1$. Thus some $r$ reaches the required endpoint. Any solution with both endpoints strictly inside the smaller strip remains strictly inside. For instance, while $g<L$ the derivative of $g-L$ has the fixed sign prescribed at the lower boundary. A strictly positive sign prevents a first exit, a strictly negative sign prevents reentry, and for sign zero uniqueness prevents touching the boundary from the interior. The strict-sign cases also exclude touching without crossing by differentiability. The upper boundary is identical.
 
@@ -253,7 +254,7 @@ $$
 
 Trim each chamber $C$ of $P_B$ to the open part where
 $P_B(q)^2>e^2$ and $\|q\|<M_0$. Choose $e>0$ small and $M_0$
-large so as to preserve all chosen lifts. Each trimmed closure
+large so as to preserve all chosen lifts. If $P_B$ is constant, take $e<|P_B|$. Each trimmed closure
 is compact in its original chamber, because it stays off the wall.
 On such a nonempty closure, $|W(p_0,\cdot)|$ has positive minimum
 whenever $p_0$ is not in conflict with $C$. Choose $\lambda>0$

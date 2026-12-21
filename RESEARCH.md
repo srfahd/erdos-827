@@ -2,12 +2,60 @@
 
 ## Current status
 
-The [hyperbola paper](output/pdf/hyperbola.pdf) was submitted as a
-partial result on 21 December 2026. The receipt is
-[**y4dv9r**](SUBMISSION.md). The earlier estimate and algorithm are
-in [hw549x](SUBMISSION.md#consolidated-update--hw549x). No exact
-general threshold or sharp asymptotic is claimed. See the [finite
-constructions and next step](#finite-lower-bounds--21-december-2026).
+A [new upper bound](output/pdf/paths.pdf) is in adversarial review.
+The general threshold and the sharp order are still open. The
+[hyperbola paper](output/pdf/hyperbola.pdf) was submitted as a
+partial result on 21 December 2026 under [y4dv9r](SUBMISSION.md).
+The earlier upper estimate and algorithm are in
+[hw549x](SUBMISSION.md#consolidated-update--hw549x).
+
+## Simultaneous paths · 21 December 2026
+
+The [path lemma](paths.md) and [application](tangent.md) give the
+candidate exponent $136000/28003$ for $n_k$, up to a fixed power
+of $\log(2k)$. The previous exponent was $34/7$, larger by
+$102/196021$. The corresponding $h(n)$ exponent is $28003/27200$.
+The integer algorithm uses the new bound with no change in its input.
+
+* **What failed.** Restricting the two bases to tiny disks still
+  permits order $m^8$ traces. Requiring all pivots to have one
+  exact mean-value witness also fails, even on a short segment.
+  See [the obstruction](proximity.md). Choosing lifts independently
+  per pivot would lose the common list of pivots per chamber.
+* **Change of approach.** A compact family of norm-one polynomials
+  of degree at most five gives uniform bands on the finite pivot set.
+  Put a whole motion in one seven-dimensional chamber. Each pivot
+  can now use a different instant along this same motion. Two graph
+  constructions, shooting for the speed ratio, and a finite minimax
+  argument control incompatible pairs of pairs. Projecting the
+  strict bands after trimming the chosen chambers avoids a global
+  quantifier-elimination estimate.
+* **Dependencies.** The weighted partition follows from
+  [Guth, Theorem 1.2](https://arxiv.org/pdf/1410.8871#page=3)
+  and [Barone–Basu, Theorem 1.1](https://arxiv.org/pdf/1104.0636#page=3).
+  The remaining estimates use [Sharir–Zahl, Lemma 3.1 and Theorem 1.3](https://arxiv.org/pdf/1604.07877#page=14),
+  the [extension note](filter.md) and its cited dependencies.
+* **Review.** An independent path referee checked the degree chain,
+  singular and constant factors, clamping, quantifiers and minimax.
+  The text now specifies the rectangle axes, positive half-cylinder,
+  joint Lipschitz bound and constant-polynomial trim. The application
+  uses tolerance bands because approximating the endpoints only gives
+  a small derivative. The routine in [tangent.py](experiments/tangent.py)
+  checks the widened incidence range, the padding, the balancing
+  exponents and the threshold with rational arithmetic. It does
+  not establish any geometric input.
+* **Prior art check.** Revisited the [open tracker](https://erdosproblemaday.com/problem/827).
+  Recent GitHub hits in open-math-agents
+  [e46ada6](https://github.com/lefttosolve2/open-math-agents/commit/e46ada6f1a94e87bc4eb4f98f9dbedb48fb0d2a0),
+  [9191011](https://github.com/lefttosolve2/open-math-agents/commit/9191011c398d7819945ecf1ce02d74328b619046)
+  and [38d1b33](https://github.com/lefttosolve2/open-math-agents/commit/38d1b335fda8b96e37c7ac2ecb7b0e30669c6db1)
+  concern reductions for $k=5$. They supply no general solution.
+  This check cannot prove priority.
+* **Next step.** Finish the application review and test whether a
+  multiscale count can replace the single use of the path lemma.
+  Simply reapplying the argument on arbitrary subfamilies is invalid
+  because the exceptional-pair estimate is absolute, relative to the
+  original endpoint partition.
 
 ## Question and status — 21 December 2026
 

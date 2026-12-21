@@ -50,6 +50,8 @@ def page_furniture(width, height, index, pages, title):
 
 def build(sources, title, filename):
     sections = [typeset(s) for s in sources]
+    if filename == "paths.pdf":
+        sections[0] = "#set text(size: 11.25pt)\n" + sections[0]
     if filename == "hyperbola.pdf":
         for num in (3, 4, 5, 6):
             marker = f"== {num}. "
@@ -75,3 +77,4 @@ if __name__ == "__main__":
     build(("exchange.md",), "Reconstruction by a single exchange", "exchange.pdf")
     build(("filter.md",), "Counting possible extensions", "filter.pdf")
     build(("hyperbola.md",), "Repeated circumradii on a hyperbola", "hyperbola.pdf")
+    build(("tangent.md", "paths.md"), "A power saving for distinct circumradii", "paths.pdf")
