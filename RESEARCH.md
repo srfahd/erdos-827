@@ -668,3 +668,28 @@ model of §5 and eliminate its radius by subtracting the first
 triple's score. Exclude only solutions violating strict ordering or
 the product restrictions. The full problem would still require
 a bound for configurations off the curve.
+
+## Nine-label refinements · 21 December 2026
+
+The [cost and multiplicity supplement](nine.md) rules out
+a cover of all 84 six-sets on nine positive-branch labels with
+cost at most ten. Cost here is the sum of class sizes minus one
+per class. A single class has at most nine triples and nine is
+attainable. Two reviewers checked the sign pruning, the convex
+inequalities and the analytic lift. A separate enumeration confirmed
+the surviving counts. The verifiers now assert the intermediate
+counts, sign 2357 in the split case and positivity of multipliers.
+Both [cover10.py](experiments/cover10.py) and
+[multiplicity.py](experiments/multiplicity.py) passed locally.
+
+The [power-label supplement](units.md) examines a different approach.
+An equality with distinct absolute exponents forces a unit by
+weak majorization. For a common base at least two a tie can cover
+at most 27 of 28 six-sets in the counting argument over eight
+separated labels. This also applies through a positive real conjugate
+or its reciprocal. An independent reviewer checked the repeated
+magnitudes, the negative-norm case and the count. The unrestricted
+nine-point case stays open. Next, enumerate minimum covers of cost
+eleven under the two sign tests. A dependence among equalities
+can absorb an excess equation, so cost alone does not determine
+realizability.

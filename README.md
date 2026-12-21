@@ -8,6 +8,36 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+## A smaller exponent for the upper bound
+
+[**Combined paper with path lemma**](output/pdf/paths.pdf) · [Application](tangent.md) · [Path lemma](paths.md) · [Arithmetic checks](experiments/tangent.py)
+
+Put $\gamma=28003/27200$ and $A=9\kappa/34$, with $\kappa\ge1$
+any fixed logarithmic exponent valid for degree six in
+[Sharir–Zahl, Lemma 3.1](https://arxiv.org/pdf/1604.07877#page=14).
+For
+
+$$
+K=k^{136000/28003}(\log(2k))^{(A-1)/\gamma}
+$$
+
+we obtain $n_k=O(K)$ and an exact algorithm using $\exp(O(K))$
+bit operations. The minimum number of circumradii on $n$ points
+is $\gg n^\gamma(\log(2n))^{-A}$.
+These are partial results. The sharp order of $n_k$ is unknown.
+
+The paper improves the exponent $34/7$ by $102/196021$.
+To compare two nearby bases, move both endpoints along a path in
+one chamber of a polynomial partition in positions and velocities.
+Each pivot uses its own instant along this path. This avoids the
+[obstruction to one common tangent](proximity.md).
+The earlier [incidence](incidences.md), [exchange](exchange.md)
+and [extension](filter.md) notes supply the inputs.
+
+~~~sh
+python3 -B experiments/tangent.py
+~~~
+
 ## Lower bounds on one rectangular hyperbola
 
 The [submission y4dv9r](SUBMISSION.md) entered the review queue on
@@ -46,14 +76,28 @@ These checks require only Python 3.10 or later. They verify the
 rational data and finite combinatorics in the paper. The [CUDA and
 CPU searches](experiments/SCAN.md) are separate discovery experiments.
 
-## Upper bounds and reconstruction
+### Nine points on one branch
+
+The [finite proof](nine.md) shows that the maximum multiplicity of
+one radius on nine positive-branch points is **nine**, and gives a
+configuration attaining it. A counterexample on nine such points
+to the existence of a rainbow six-set would have at most 73 distinct
+radii. The [common-base supplement](units.md) excludes several
+families of geometric progressions of squared abscissae.
+
+~~~sh
+python3 -B experiments/cover10.py
+python3 -B experiments/multiplicity.py
+~~~
+
+## Earlier upper bounds and reconstruction
 
 The [consolidated submission hw549x](SUBMISSION.md) is in the review
 queue. The site has not yet issued a verdict.
 
 [**Counting possible extensions**](output/pdf/filter.pdf) · [**Single exchange**](output/pdf/exchange.pdf) · [Proof of the bounds](filter.md) · [Proof of the reconstruction](exchange.md)
 
-The new notes reduce the input to a single round of intersections from
+These notes reduce the input to a single round of intersections from
 at most $2(k-1)$ anchors. They also give an upper bound and an exact
 evaluation algorithm on a common scale. Set
 
@@ -67,7 +111,7 @@ for degree six. We obtain $n_k=O(K)$ and a cost of $\exp(O(K))$ bit
 operations to compute $n_k$. The numerical value of $\kappa$ is not
 specified in the lemma. The algorithm uses no such constant as input.
 The upper bound has improved from an arbitrary power loss to a
-polylogarithmic loss. The main exponent remains $34/7$.
+polylogarithmic loss. This version has main exponent $34/7$.
 
 The proof bounds simultaneous collisions between an anchor set and
 potential additions, even when the new points fail general position
@@ -242,7 +286,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 
