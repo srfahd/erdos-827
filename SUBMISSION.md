@@ -1,5 +1,51 @@
 # Erdős Problem a Day submission log
 
+## Second derivatives and three marked points · cpnmvn
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**cpnmvn** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/cpnmvn`. We requested grouping with yud68a and 5jprxb.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 259 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/158dd642d7a2f811a341bf3dc14831af26427578).
+
+### Submitted text
+
+**Erdős 827 — a new unrestricted upper bound via second derivatives**
+
+Please treat this as a single partial update to the general upper bound in yud68a and the coefficient argument in 5jprxb. A consolidated review would be appreciated. The current write-up supersedes our earlier unrestricted upper exponent. It does not determine the sharp order or the exact threshold.
+
+For every set of $n$ planar points with no three collinear and no four concyclic let $m_R$ count unordered triples of circumradius $R$. We propose
+$$
+ \sum_R m_R^2\le n^{6-217/209+o(1)},\qquad h(n)\ge n^{217/209-o(1)},\qquad n_k\le k^{1045/217+o(1)}.
+$$
+Here $h(n)$ is the least possible number of distinct radii on the entire set (#831). The last inequality concerns the least size forcing $k$ points whose triples all have distinct circumradii (#827). The upper exponent decreases from our previous $1025/212=4.834905\ldots$ to $1045/217=4.815668\ldots$.
+
+**Main point to scrutinize.** Theorem 1 of triples.pdf asserts a uniform cut bound for bounded-degree algebraic graphs and a polynomial wall of fixed degree in $(x,f,f',f'')$. Two uncut pieces with three common points must lift to the same chamber or both to the wall. Compactness gives a common first jet type on a hypothetical obstruction. After rescaling, algebraicity rules out oscillatory constant-coefficient and Euler limits, including a logarithmic first variation at a repeated root. A separate secant comparison treats distinct scales. The constant may depend arbitrarily on the fixed degree.
+
+**Incidences.** Theorem 2 of curvature.pdf gives $I\le n^{o(1)}r^{24/55}w^{52/55}$ for the indicated ranges of $r$ pivots and $w$ distinct absolutely irreducible comparison sextics. Three tangent evaluations have rank three after bounded cuts. A partition of second jets keeps repeated triples of marks together. With $D=\lceil n^{67/209}\rceil$, $W=n^4/D^4$ and $S=D^{1/3}$, our prior nested assignments give $n^{24/55}W^{52/55}S^{-3/55}\asymp n^3$. Section 4 details the energy and deletion steps. Dependencies are visits.md §1, nested.md §§2–5 and the factor classification in incidences.md §2.
+
+**Alternative proof.** The short cutting.pdf uses the same comparison theorem and both signs of a positive quadratic perturbation on the wall. It gives the bounded-degree $k=2$ case of Zahl's Conjecture 5 (arXiv:1807.06580), cutting $N$ distinct irreducible curves into $O_{D,\epsilon}(N^{4/3+\epsilon})$ open arcs meeting at most twice per pair. Its §3 recovers the incidence bound. Both proofs depend on triples.pdf.
+
+Run the three linked Python scripts with Python 3 and the standard library. They give exact finite tests for the six-crossing example, secant bounds, determinants, exponent ranges and root perturbations. They do not certify the comparison theorem or the asymptotic argument.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the arguments and code at Fahd Afwallah's request. Separate agents challenged the proofs. Codex checked the cited results, reran the three exact tests from the public archive and rebuilt the PDFs. No human or formal verification is claimed.
+
+### Links submitted
+
+* [curvature.pdf](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/output/pdf/curvature.pdf)
+* [triples.pdf](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/output/pdf/triples.pdf)
+* [cutting.pdf](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/output/pdf/cutting.pdf)
+* [curvature.py](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/experiments/curvature.py)
+* [triples.py](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/experiments/triples.py)
+* [cutting.py](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/experiments/cutting.py)
+* [visits.md](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/visits.md)
+* [nested.md](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/nested.md)
+* [incidences.md](https://github.com/srfahd/erdos-827/blob/158dd642d7a2f811a341bf3dc14831af26427578/incidences.md)
+
 ## Endpoint pairs and tangent directions · 5jprxb
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

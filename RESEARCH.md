@@ -145,6 +145,17 @@ yet. At [ce6e2e2](https://github.com/srfahd/erdos-827/tree/ce6e2e22242b0e94d29a2
 all 249 tracked files matched the public archive. All 52 PDFs
 rebuilt byte for byte and the regression suite passed there.
 
+[Second derivatives, cpnmvn](SUBMISSION.md) was submitted as one
+partial update to yud68a and 5jprxb on 21 December 2026. The form
+and email both confirmed queue placement. No verdict yet.
+All 259 tracked files matched the public archive at
+[158dd64](https://github.com/srfahd/erdos-827/tree/158dd642d7a2f811a341bf3dc14831af26427578).
+All 55 PDFs rebuilt byte for byte there and the three new tests
+passed. The full regression suite also passed from the public
+archive at [34fca59](https://github.com/srfahd/erdos-827/tree/34fca590dace0d68c11ce68f104437b6c80d3679).
+Only the clarification about finite real loci in cutting.md and
+its PDF changed between these two revisions.
+
 ## Second derivatives and three marked points · 21 December 2026
 
 **Question.** Determine the minimum $n_k$ such that *every* set of
