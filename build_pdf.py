@@ -112,3 +112,4 @@ if __name__ == "__main__":
     build(("tubes.md",), "Distinct circumradii from projection estimates", "tubes.pdf")
     build(("annuli.md",), "Distinct circumradii across many distance scales", "annuli.pdf")
     build(("joint.md",), "Joint partitions and conditional ranks of circumradii", "joint.pdf")
+    build(("gaps.md",), "Distinct circumradii in separated clusters", "gaps.pdf")
