@@ -166,9 +166,10 @@ As before, all arbitrarily small losses fit the convention above.
 
 Partition the points in the plane at degree $O(T)$, $1\le T\le w$,
 using [point partitioning](https://arxiv.org/pdf/1410.8871#page=1).
-At most $O(T)$ original curves lie in the wall and their incidences
-cost $O_D(r+T^2)$ by the same pair count. On the others remove
-wall intersections and exceptional fibers at cost $O_D(wT)$.
+At most $O(T)$ distinct defining forms divide the wall polynomial.
+Their incidences cost $O_D(r+T^2)$ by the same pair count. On all
+other curves, including those with finite real locus, remove wall
+intersections by Bézout and exceptional fibers at total cost $O_D(wT)$.
 Each remaining graph is in one chamber. Group successive marks
 into disjoint blocks of three there, taking the closed subarc of
 each block. There are $O_D(wT)$ leftover marks and
