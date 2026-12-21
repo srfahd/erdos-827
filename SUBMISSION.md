@@ -1,5 +1,49 @@
 # Erdős Problem a Day submission log
 
+## A power saving for distinct circumradii · cdvk4f
+
+On 21 December 2026 the [form](https://erdosproblemaday.com/submit)
+acknowledged **cdvk4f** for problem 827 in the queue, submitted as
+a partial revision of hw549x. The site indicated the future path
+`/submission/cdvk4f` if published. No verdict is implied.
+It was signed Fahd Afwallah, with permission to publish.
+The private contact field is omitted. All 64 tracked files at
+[the submitted revision](https://github.com/srfahd/erdos-827/tree/cb419e7b723428eaeeff2bb248fb705e72f6d8cc)
+matched the public archive byte for byte before submission.
+
+### Submitted text
+
+**Erdős 827 — a power saving for distinct circumradii**
+
+This is a partial update to hw549x. Please treat it as a revision of the upper bound. The sharp order and general extremal configurations remain open.
+
+Let $n_k$ be the least size forcing a rainbow $k$-subset of any planar point set with no three collinear and no four concyclic. Rainbow means that all its unordered triples have distinct circumradii. Put $\gamma=28003/27200$, $A=9\kappa/34$ with $\kappa\ge1$ a fixed admissible exponent in Sharir–Zahl, Lemma 3.1 for degree six. We obtain
+$$
+n_k=O(K),\qquad K=k^{136000/28003}(\log(2k))^{(A-1)/\gamma}.
+$$
+The power drops from $34/7$ by $102/196021$. The minimum number of circumradii on $n$ points is $\gg n^\gamma(\log(2n))^{-A}$, also relevant to #831. The exact algorithm of hw549x now costs $\exp(O(K))$ bit operations.
+
+The new step is a simultaneous path lemma. Within two fine planar cells we move the ordered base in one chamber of a seven-variable partition in positions and velocities. Each pivot can use a different instant on the same path. Uniform bands and Bézout handle approximate mean-value witnesses. A finite minimax argument, with polynomial projection of trimmed open chambers, controls the exceptional choices of two endpoint pairs. This saves a factor $S^{-1/18}$ in the near-base sextic comparison estimate for $S=n^{1/400}$.
+
+The first link combines the application (pp. 1–4) and the geometric lemma (pp. 5–9). The application states the inputs from the earlier extension and incidence papers. Run `python3 -B experiments/tangent.py` from the linked revision to check the exponent calculations exactly. This does not certify the geometry.
+
+Two independent supplements to y4dv9r are included for completeness. On nine points on the positive branch of $xy=1$, the maximum multiplicity of one radius is exactly nine. A configuration with no rainbow six-set would have at most 73 distinct radii. See nine.md, with `python3 -B experiments/cover10.py` and `python3 -B experiments/multiplicity.py` for the finite certificates. The file units.md rules out several families with integer powers of a common base as squared abscissae. These statements do not decide the unrestricted nine-point question.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched for precedents, ran the rational checks and finite enumerations, and reviewed the drafts adversarially. Fahd Afwallah commissioned the work. No human peer review or Lean verification is claimed.
+
+### Links submitted
+
+* [paths.pdf](https://github.com/srfahd/erdos-827/blob/cb419e7b723428eaeeff2bb248fb705e72f6d8cc/output/pdf/paths.pdf)
+* [tangent.md](https://github.com/srfahd/erdos-827/blob/cb419e7b723428eaeeff2bb248fb705e72f6d8cc/tangent.md)
+* [paths.md](https://github.com/srfahd/erdos-827/blob/cb419e7b723428eaeeff2bb248fb705e72f6d8cc/paths.md)
+* [filter.md](https://github.com/srfahd/erdos-827/blob/cb419e7b723428eaeeff2bb248fb705e72f6d8cc/filter.md)
+* [incidences.md](https://github.com/srfahd/erdos-827/blob/cb419e7b723428eaeeff2bb248fb705e72f6d8cc/incidences.md)
+* [nine.md](https://github.com/srfahd/erdos-827/blob/cb419e7b723428eaeeff2bb248fb705e72f6d8cc/nine.md)
+* [units.md](https://github.com/srfahd/erdos-827/blob/cb419e7b723428eaeeff2bb248fb705e72f6d8cc/units.md)
+* [experiments](https://github.com/srfahd/erdos-827/tree/cb419e7b723428eaeeff2bb248fb705e72f6d8cc/experiments)
+
 ## Repeated circumradii on a rectangular hyperbola · y4dv9r
 
 On 21 December 2026 the [submission form](https://erdosproblemaday.com/submit)

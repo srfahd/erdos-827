@@ -10,6 +10,8 @@ means no three collinear and no four concyclic.
 
 ## A smaller exponent for the upper bound
 
+[Submission cdvk4f](SUBMISSION.md) is in the queue for review.
+
 [**Combined paper with path lemma**](output/pdf/paths.pdf) · [Application](tangent.md) · [Path lemma](paths.md) · [Arithmetic checks](experiments/tangent.py)
 
 Put $\gamma=28003/27200$ and $A=9\kappa/34$, with $\kappa\ge1$

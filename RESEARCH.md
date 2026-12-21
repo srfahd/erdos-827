@@ -3,6 +3,8 @@
 ## Current status
 
 A [new upper bound](output/pdf/paths.pdf) passed internal adversarial review.
+The [partial submission cdvk4f](SUBMISSION.md) is in the queue.
+The revision includes the two nine-point supplements.
 The general threshold and the sharp order are still open. The
 [hyperbola paper](output/pdf/hyperbola.pdf) was submitted as a
 partial result on 21 December 2026 under [y4dv9r](SUBMISSION.md).
@@ -684,9 +686,8 @@ Both [cover10.py](experiments/cover10.py) and
 
 The [power-label supplement](units.md) examines a different approach.
 An equality with distinct absolute exponents forces a unit by
-weak majorization. For a common base at least two a tie can cover
-at most 27 of 28 six-sets in the counting argument over eight
-separated labels. This also applies through a positive real conjugate
+weak majorization. For a common base at least two all ties combined cover
+at most 27 of the 28 six-sets on eight separated labels. This also applies through a positive real conjugate
 or its reciprocal. An independent reviewer checked the repeated
 magnitudes, the negative-norm case and the count. The unrestricted
 nine-point case stays open. Next, enumerate minimum covers of cost
