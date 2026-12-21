@@ -1,6 +1,6 @@
 # Reducing the possible degrees of exceptional metrics
 
-**Draft supplement to [Distinct circumradii in an affine class](metrics.md)**
+**Supplement to [the affine theorem](https://github.com/srfahd/erdos-827/blob/ed73cb5427608e957e97381e09d4bd3130ba6e6e/metrics.md) · Fahd Afwallah**
 
 Assume the same hypotheses as the affine theorem. We may enlarge
 the absolute constant in $n\ge C_0 k^2$. Let $K$ be the real

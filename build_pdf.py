@@ -52,6 +52,8 @@ def build(sources, title, filename):
     sections = [typeset(s) for s in sources]
     if filename in ("paths.pdf", "metrics.pdf"):
         sections[0] = "#set text(size: 11.25pt)\n" + sections[0]
+    if filename == "images.pdf":
+        sections[1] = "#set text(size: 11pt)\n" + sections[1]
     if filename == "hyperbola.pdf":
         for num in (3, 4, 5, 6):
             marker = f"== {num}. "
@@ -79,3 +81,4 @@ if __name__ == "__main__":
     build(("hyperbola.md",), "Repeated circumradii on a hyperbola", "hyperbola.pdf")
     build(("tangent.md", "paths.md"), "A power saving for distinct circumradii", "paths.pdf")
     build(("metrics.md",), "Distinct circumradii in an affine class", "metrics.pdf")
+    build(("projective.md", "degrees.md"), "Projective images and metric degrees", "images.pdf")

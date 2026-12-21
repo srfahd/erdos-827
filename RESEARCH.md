@@ -2,14 +2,56 @@
 
 ## Current status
 
-A [quadratic bound in each affine class](output/pdf/metrics.pdf)
-was submitted as [78fsg2](SUBMISSION.md) after internal adversarial
-review. It applies outside a finite
-list of metrics in each class. The unrestricted problem is still open.
-The general [upper bound](output/pdf/paths.pdf) was sent as
-[cdvk4f](SUBMISSION.md), including two supplements to the earlier
-[hyperbola paper](output/pdf/hyperbola.pdf). The original
-[algorithm and extension estimate](filter.md) were sent as hw549x.
+[Projective images and metric degrees](output/pdf/images.pdf)
+extends [the affine theorem](output/pdf/metrics.pdf). The latest
+[general bound](output/pdf/paths.pdf) has exponent $136000/28003$
+up to logarithms. The general threshold of Erdős 827 is still open.
+The [submission log](SUBMISSION.md) distinguishes results submitted
+for review from the findings still under investigation.
+
+## Projective and arithmetic restrictions · 21 December 2026
+
+[Projective proof](projective.md) · [Degree proof](degrees.md) · [Exact tests](experiments/images.py)
+
+For $n\ge C k^2$ the number of admissible projective images with
+no rainbow $k$-set is at most $O(k^{20})$ up to similarity.
+Each exceptional ordered pair of inverse circular points has joint
+degree at most $39366$ over the coordinates of at most 24 points.
+In the affine case the joint degree of the two metric ratios is at
+most six over the field of **all** the input coordinates.
+Over the smaller field of at most twelve points we retain degree nine.
+
+* **What needed work.** A finite count in a single affine class
+  does not add up over infinitely many choices of the inverse
+  line at infinity. On a curve where that line moves, poles usually
+  distinguish the scores. But a pole can disappear when an input
+  point coincides with a moving circular point. The proof isolates
+  the resulting exceptional curve and uses residual intersections.
+  In degree three it uses the [real cubic group law](https://arxiv.org/pdf/1208.4714#page=16)
+  and [Sidon selection](https://arxiv.org/abs/2605.03181).
+* **Arithmetic step.** The biform representation identifies comparisons
+  with symmetric matrices of rank at most two. The argument for
+  degrees seven through nine bounds their possible column spaces.
+  The hardest case has seven conjugate metrics. A determinant of
+  degree nine cannot have a root of degree fourteen. This excludes
+  a common kernel and leaves the conic calculation in §3.
+* **Checks.** Two projective referees checked the varying-line
+  argument, including curves without a real arc, the specialization
+  of the intersection divisor and the four proper cuts. The final
+  count for a small number of radii requires at least one radius.
+  The separate degree referee checked the determinant and rank
+  arguments, including the distinction between the two fields.
+  The code tests projective pullback on 60 triangles, a cubic
+  residual identity on 20 triples, and matrix identities over
+  the rationals. These examples test the formulas, not the theorems.
+* **Concrete obstruction.** At degree six with no quadratic
+  equation the cubic space can have dimension four. Its rank-two
+  locus lies in projective three-space, so the plane argument in
+  the degree note no longer applies. In particular six disjoint
+  conjugate pairs have no odd cycle. Next, classify the positive
+  dimensional rank-two loci for this matching and the special
+  case of six metric points on a conic. Even resolving degree
+  six alone would leave the rational and lower-degree cases.
 
 ## Varying the metric · 21 December 2026
 
