@@ -124,3 +124,4 @@ if __name__ == "__main__":
     build(("hierarchy.md",), "Distinct circumradii on separated trees", "hierarchy.pdf")
     build(("phase.md",), "Rounded heights at a fixed phase", "phase.pdf")
     build(("sync.md",), "Common distance scales for Erdős 827", "sync.pdf")
+    build(("single.md",), "One dispersed group and triangle scales", "single.pdf")
