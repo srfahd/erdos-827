@@ -112,6 +112,17 @@ all 221 tracked files matched the public archive. All 44 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+[Unequal trees and digit grids, huh4bn](SUBMISSION.md) were
+submitted as one partial result on 21 December 2026. We requested
+grouping with az6gvw. The form and email confirmed
+queue placement. At [aba43f2](https://github.com/srfahd/erdos-827/tree/aba43f23ac7be897f54fb1a99beda5520863af46)
+all 235 tracked files matched the public archive. All 48 PDFs
+rebuilt byte for byte and the supplementary checks passed there.
+At [b649ef8](https://github.com/srfahd/erdos-827/tree/b649ef8c57c3c33c4b947004c5c69f1cd542688f)
+the full regression suite passed. All previously tested scripts
+were unchanged between these two revisions.
+There is no verdict on this submission yet.
+
 ## Pair comparisons below the single-triangle precision · 21 December 2026
 
 [Counting pairs](pairjets.md) gets past the single-triangle

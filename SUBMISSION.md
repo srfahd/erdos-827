@@ -1,5 +1,50 @@
 # Erdős Problem a Day submission log
 
+## Unequal trees and digit grids · huh4bn
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**huh4bn** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/huh4bn`. We requested grouping with az6gvw.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 235 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/aba43f23ac7be897f54fb1a99beda5520863af46).
+
+### Submitted text
+
+**Erdős 827 — amendment to az6gvw, arbitrary separated trees and a limitation of disk tests**
+
+Please combine this with az6gvw for a single review and publication decision. The first paper supersedes its tree statement. The last three items on digit grids address a genuine obstruction to extending the disk method. These are partial results. The general growth rate remains open.
+
+For planar $P$ of size $n$, with no three collinear and no four concyclic, write $\alpha(P)$ for the largest size of a subset with all triangle circumradii distinct. The problem asks for the least size $n_k$ that forces $\alpha(P)\ge k$. Neither unrestricted exponent is improved here.
+
+**Trees with no synchronization or balance assumption.** Fix $C\ge1$. Suppose the labels are leaves of any finite rooted tree and the distances of leaves with lowest common ancestor $v$ lie in $[\rho_v/C,C\rho_v]$. There are $r_*,\xi>0$ depending only on $C$ such that if $\rho_s\le r_*\rho_v$ for each internal child $s$ of $v$, then $\alpha(P)\ge n^{212/1025+\xi}$ for large $n$. Depths, populations and directions vary freely. The bounded distance comparison and strong contraction are still hypotheses. A packing argument bounds branching. Asynchronous.pdf gives the changes to the earlier proof, including stopping partitions, a four-variable count with different available scales at each step, and weighted pruning in a projective chart.
+
+**An unrestricted necessary condition.** Single.pdf proves that one dispersed group suffices in the three-group argument of boxes.pdf. Two approximations relative to an independent reference locate a common vertex, allowing for tangency. Fixing two auxiliary vertices then provides a common order for the disk tests. In particular any sequence with $\alpha(P)\le n^{212/1025+o(1)}$ has on a subsequence a restriction of size $n^{1-o(1)}$ and diameter $D$ such that for each fixed $0<v,c<1$ some fixed $0<u<v$ satisfies $d_u(x)/D\ge(d_v(x)/D)^c$ eventually at every retained point. The radius $d_v$ uses the nearest $\lceil n^{1-v}\rceil$ original labels.
+
+**A family that evades the disk test.** Put $t=2^{-d^8}$ and take the Cartesian square of the numbers $\sum_{i=1}^d a_i t^i$ with integer $|a_i|<2^{i^2}$. Allow arbitrary general-position perturbations up to $t^{1.398d}$. For any nonempty triangle sample, use the probability of separation by a random open circumdisk from that sample as a pseudometric. At fixed $0<\tau\le1/2$ and $0<\epsilon\le1$, at most $O(n^{3-\kappa})$ sample triangles meet a vertex whose ball of radius $n^{-\tau}$ contains at least $n^{1-(2-\epsilon)\tau}$ labels, with $\kappa=(\tau\epsilon/7680)^3/8$. See diskcodes.md §§1–4 with the revised precision justified in jets.pdf §4 and pairjets.pdf §4. The stronger selection in diskcodes.md §5 uses much smaller moves.
+
+**Using the exact ties.** On this family pairjets.pdf proves $\alpha(P)\ge n^{212/1025+\xi}$ for an absolute $\xi>0$. Jets.pdf first treats $t^{1.41d}$ via a truncated multiplication map. Counting pairs directly brings the exponent to $1.398$. A large weighted Jacobian rank controls the number of solutions. A rank deficiency gives an additional equation whose derivative supplies independent columns. On regular triangles the energy is at most $n^{6-1.0348+o(1)}$. Exceptional triangles use the earlier subcollection bound. The integer coefficient argument does not apply to arbitrary real point sets.
+
+The five Python 3 checks use the standard library. They concern finite identities, rank examples and numerical margins. The asymptotic arguments and dependencies linked in the papers require separate review.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [asynchronous.pdf](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/output/pdf/asynchronous.pdf)
+* [single.pdf](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/output/pdf/single.pdf)
+* [pairjets.pdf](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/output/pdf/pairjets.pdf)
+* [jets.pdf](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/output/pdf/jets.pdf)
+* [diskcodes.md](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/notes/diskcodes.md)
+* [asynchronous.py](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/experiments/asynchronous.py)
+* [single.py](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/experiments/single.py)
+* [pairjets.py](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/experiments/pairjets.py)
+* [radiusjets.py](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/experiments/radiusjets.py)
+* [diskcodes.py](https://github.com/srfahd/erdos-827/blob/aba43f23ac7be897f54fb1a99beda5520863af46/experiments/diskcodes.py)
+
 ## Separated trees, common scales and fixed phases · az6gvw
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
