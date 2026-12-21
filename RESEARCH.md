@@ -227,6 +227,13 @@ is computable would add little.
 
 ## Reconstruction and the general determination problem
 
+The [reconstruction paper was submitted as e5sruy](SUBMISSION.md) on
+21 December 2026. The site acknowledged receipt and placed it in the
+queue. The [frozen revision](https://github.com/srfahd/erdos-827/tree/10575dfd138e3586b8f943666eea4c91e7691c92)
+was downloaded from public GitHub. All 28 files matched the checkout
+byte for byte. All 14 default checks passed. The submission was made as
+a partial result, with a specific request for assessment of its scope.
+
 The [new note](output/pdf/reconstruction.pdf) gives a finite arithmetic
 formula for every $n_k$, with an explicit input-size reduction for the
 geometric step. The proof does not give a new numerical value for
