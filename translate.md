@@ -15,7 +15,7 @@ forbidden triples and containing no $T$ together with any translate
 of its assigned $U$. The two triples in such a conflict may overlap.
 
 This extends the finite-parabola selection in
-[the affine paper](metrics.md) to constraints on entire families of
+[the affine paper](https://github.com/srfahd/erdos-827/blob/bae2623db442b175d974d69725c73f20f323914b/metrics.md) to constraints on entire families of
 translates. The proof uses the same group of planar points for both
 random maps. All implicit constants below are absolute except for
 the final choice of the sampling rate.

@@ -112,9 +112,9 @@ Here the allowed graphs are all continuously differentiable graphs on the prescr
 
 To prove this choose $s$ with $2^s\asymp K^3$ and parameterize the product $P=P_1\cdots P_s$ by a product of coefficient spheres as in §1 of the path lemma. The $i$-th sphere has dimension $2^{i-1}$, the degree of $P_i$ is $O(2^{i/3})$, and no factor can be zero identically. Give this compact parameter space an antipode-invariant metric.
 
-For each matched pair $a$ and each $\sigma\in\{\pm1\}^s$, let $U_{a,\sigma}$ be the event that at least one such graph exists with its entire lift in the strict region $\sigma_i P_i>0$ for every $i$. This is open by compactness of the lifted graph and continuity in the coefficients, keeping a witnessing graph fixed. Let $d_{a,\sigma}$ be distance to its complement, capped at one, using one for an empty complement.
+For each matched pair $a$ and each $\sigma\in\{\pm1\}^s$, let $U_{a,\sigma}$ be the event that at least one such graph exists with endpoint errors strictly below $\tau$ and its entire lift in the strict region $\sigma_i P_i>0$ for every $i$. This is open by compactness of the lifted graph and continuity in the coefficients, keeping a witnessing graph fixed. Let $d_{a,\sigma}$ be distance to its complement, capped at one, using one for an empty complement.
 
-At each parameter all but $O(N K^4/D)$ matched pairs have some $d_{a,\sigma}>0$. Indeed the degree-$O(K^4)$ planar obstruction from §1 above meets at most $O(K^4 D)$ fine chambers by Barone–Basu, and any fine chamber holds at most $O(n^2/D^4)$ matched pairs. Here we may raise the cutting degree upper bound to a sufficiently large constant times $D$. For each coefficient parameter the lower bound on the number of successful pairs persists on a neighborhood with each positive witness distance bounded away from zero since there are finitely many witnesses. A finite subcover therefore gives a single $\eta>0$ such that at every parameter all but $O(N K^4/D)$ pairs have at least one $d_{a,\sigma}\ge\eta$.
+At each parameter all but $O(N K^4/D)$ matched pairs have some $d_{a,\sigma}>0$. Indeed the degree-$O(K^4)$ planar obstruction from §1 above meets at most $O(K^4 D)$ fine chambers by Barone–Basu, and any fine chamber holds at most $O(n^2/D^4)$ matched pairs. Here we may raise the cutting degree upper bound to a sufficiently large constant times $D$. For each coefficient parameter the lower bound on the number of successful pairs persists on a neighborhood with each positive witness distance bounded away from zero since we need only finitely many chosen witnesses. A finite subcover therefore gives a single $\eta>0$ such that at every parameter all but $O(N K^4/D)$ pairs have at least one $d_{a,\sigma}\ge\eta$.
 
 Set
 $$
@@ -153,7 +153,7 @@ Take tolerances tending to zero and a subsequence on which the successful pair p
 
 Use the notation of the application, §§1–3. The $n$ anchors are in
 general position, and there are $q$ pivots, $n\le q\le n^{1.01}$,
-either the anchors themselves or a disjoint list individually
+either the anchors themselves or a disjoint set individually
 extending them in general position. The $O(t)$ planar chambers
 in a partition of degree $D=\lceil\sqrt t\rceil$ of generic anchor
 copies are used to group triangles at each pivot by the two endpoint
@@ -178,8 +178,8 @@ the secondary terms uniformly. The smaller components estimate
 
 In the tangent partition of the application, §2, replace the
 single parameter $S$ by the dyadic sequence $S_j=S 2^{-j}$
-starting with $S=t^{1/16}$. Stop at the first bounded scale,
-using the unfiltered estimate there. Recall why the chamber size
+starting with $S=t^{1/16}$. Stop at the first scale below a fixed large constant exceeding
+the degrees of the band walls, using the unfiltered estimate there. Recall why the chamber size
 matters. A simultaneous motion in one seven-dimensional chamber
 yields, for each pivot with an equality of signed inverse diameters,
 a mean-value witness inside its derivative band. The witness can
@@ -281,7 +281,7 @@ $$
 For $q=n$ the distinct-radius bound follows by Cauchy–Schwarz.
 Use the unchanged [density transfer and recursive filter, §§2–3](https://github.com/srfahd/erdos-827/blob/b82b4256898e1ae019ca84458fcab1038424a27e/filter.md).
 A set lacking a rainbow $k$-subset with $k\le n^{0.209}$ must
-have $\gg (n/k)^5 n\log n$ disjoint conflicts, giving
+have $\gg (n/k)^5 n\log n$ six-point supports of equal-radius disjoint triangles, giving
 $n^\gamma\ll k^5\Lambda^{A-1}$, hence $n\ll K_*$.
 Here $0.209>\gamma/5$ handles larger $k$ and permits sampling
 at the large sizes of the algorithm. The exponent in the

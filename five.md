@@ -2,8 +2,8 @@
 
 **Research note for review · Fahd Afwallah**
 
-Keep the setting of [the affine theorem](metrics.md) and
-[the degree supplement](degrees.md). On a planar set $P$ of $n$
+Keep the setting of [the affine theorem](https://github.com/srfahd/erdos-827/blob/bae2623db442b175d974d69725c73f20f323914b/metrics.md) and
+[the degree supplement](https://github.com/srfahd/erdos-827/blob/bae2623db442b175d974d69725c73f20f323914b/degrees.md). On a planar set $P$ of $n$
 points with no three collinear, a metric is admissible when it is
 positive definite and no four points are concyclic in this metric.
 Write $K$ for the field generated over $\mathbb Q$ by **all** the
@@ -23,7 +23,7 @@ $$
 
 Here rainbow means all unordered triangle circumradii are distinct.
 The prior degree bound was six over this field. We use a
-[selection lemma](translate.md) allowing whole translation classes of
+[selection lemma](https://github.com/srfahd/erdos-827/blob/bae2623db442b175d974d69725c73f20f323914b/translate.md) allowing whole translation classes of
 forbidden partners. The arithmetic hypothesis remains significant.
 For instance it permits no conclusion here about the standard
 Euclidean metric on rational coordinates.
@@ -151,7 +151,7 @@ $pp^{\mathsf T}-\lambda G$ to have determinant zero with
 $\lambda\ne0$. In a basis of that support the determinant is
 quadratic with nonzero leading term and zero constant term.
 Thus there is at most one nonzero choice, giving at most two
-translation classes for the partner. The [selection theorem](translate.md)
+translation classes for the partner. The [selection theorem](https://github.com/srfahd/erdos-827/blob/bae2623db442b175d974d69725c73f20f323914b/translate.md)
 now applies. A nonzero comparison here cannot have a partner in
 the same translation class.
 
@@ -315,7 +315,7 @@ conditions.
 
 ## 4. Returning to the real metric
 
-By the [degree supplement](degrees.md) it is enough to exclude
+By the [degree supplement](https://github.com/srfahd/erdos-827/blob/bae2623db442b175d974d69725c73f20f323914b/degrees.md) it is enough to exclude
 $m=5,6$. Form the graph on the $d=[K(\tau):K]$ conjugates of
 $\tau$ with edges the $m$ conjugate pairs. This is a regular
 simple graph by transitivity, and $d\ge4$. For a nonzero comparison

@@ -55,7 +55,7 @@ B=\lceil k^{11/10}\rceil .
 $$
 Stop when no such choice is available. The selected quadratic extensions are independent. Indeed the joint field over $E$ has degree $2^{|T|}$ and is a compositum of quadratic extensions, so every point admits its conjugate while fixing all other selected points. In particular $x'\notin T$ for each $x\in T$, and distinct points of $T$ assigned to $c$ cannot be opposite about $c$.
 
-We prove $N=|T|=O(k^2)$. We can assume $N\ge k^2$ and $N$ sufficiently large. Thus $B\ll N^{.55}$. For a rectangular hyperbola $H$ let $r_H=|T\cap H|$ and $t_H$ be the assigned count of the preceding paragraph. Call $H$ heavy if $r_H\ge N^{.49}$.
+We prove $N=|T|=O(k^2)$. We can assume $N\ge k^2$ and $N$ sufficiently large. Thus $B\ll N^{0.55}$. For a rectangular hyperbola $H$ let $r_H=|T\cap H|$ and $t_H$ be the assigned count of the preceding paragraph. Call $H$ heavy if $r_H\ge N^{0.49}$.
 
 **Number of heavy curves.** The family of rectangular hyperbolas has dimension four, being defined by the five coefficients of
 $$
@@ -65,7 +65,7 @@ up to a common factor. The [Sharir–Zahl](https://arxiv.org/pdf/1604.07877#page
 $$
 O_\epsilon(N^{4+\epsilon}r^{-8}+N^2r^{-3}+N/r).
 $$
-It applies here since the heavy curves are irreducible and any five distinct points on one determine the conic uniquely by Bézout, giving a polynomial-sized family. Summing from $N^{.49}$ upwards yields $M=O(N^{.54})$ heavy curves, with slack since the three exponents are $.08+\epsilon,.53,.51$. For any $M$ distinct such conics the total incidence $I$ satisfies $I^2\le N(I+4M^2)$ by Cauchy and Bézout. In particular
+It applies here since the heavy curves are irreducible and any five distinct points on one determine the conic uniquely by Bézout, giving a polynomial-sized family. Summing from $N^{0.49}$ upwards yields $M=O(N^{0.54})$ heavy curves, with slack since the three exponents are $0.08+\epsilon,0.53,0.51$. For any $M$ distinct such conics the total incidence $I$ satisfies $I^2\le N(I+4M^2)$ by Cauchy and Bézout. In particular
 $$
 \sum_{H\text{ heavy}}r_H=O(N^{1.04}). \qquad (1)
 $$
@@ -80,11 +80,11 @@ O\left(\sum_{H\text{ heavy}}t_H r_H\right)=O(N^{1.59}).
 $$
 We will forbid them. In a six-point support all three vertices are exclusive, so if there is any heavy level set we may compare it to each of the other two choices. We conclude that every triangle having a heavy level set either is forbidden above or lies on a heavy $H$ with all its exclusive vertices assigned to the center of $H$.
 
-**Light triangles.** Forbid every triangle with a choice of two exclusive vertices whose chosen level sets are both light, meaning neither is a heavy hyperbola. This collection forms a 3-uniform hypergraph with maximum pair degree $O(N^{.49})$. Indeed at least one of the two fixed vertices is among the two designated exclusive vertices, and it has at most two possible level sets through the other, each with $O(N^{.49})$ points. For a six-point support the argument also works if all three are light.
+**Light triangles.** Forbid every triangle with a choice of two exclusive vertices whose chosen level sets are both light, meaning neither is a heavy hyperbola. This collection forms a 3-uniform hypergraph with maximum pair degree $O(N^{0.49})$. Indeed at least one of the two fixed vertices is among the two designated exclusive vertices, and it has at most two possible level sets through the other, each with $O(N^{0.49})$ points. For a six-point support the argument also works if all three are light.
 
 There are $O(N^2\log(2N))$ light triangles. With distinct level sets, or a level set of bounded size, there are $O(1)$ choices of $b$ per ordered $x,a$. Otherwise both exclusive vertices are assigned to the center of the same $H$. It suffices to show
 $$
-\sum_{H:\ 2\le t_H\le N^{.49},\,r_H<N^{.49}}r_H t_H^2=O(N^2\log(2N)). \qquad (2)
+\sum_{H:\ 2\le t_H\le N^{0.49},\,r_H<N^{0.49}}r_H t_H^2=O(N^2\log(2N)). \qquad (2)
 $$
 This uses only the ordinary Szemerédi–Trotter line incidence bound. For a fixed center $c$ write $n_c$ for the number of points assigned there. Translate by $-c$ and apply $(u,v)\mapsto (u^2-v^2,2uv)$. Distinct rectangular hyperbolas centered there become distinct straight lines in this plane. The map has multiplicity at most two on all points, and is injective on the assigned points, since none of those are opposite.
 
@@ -119,19 +119,19 @@ Thus the two heavy curves are distinct. Their common points $a,b$ admit boundedl
 
 ## 6. Sampling and conclusion
 
-Take independent samples with probability $p=N^{-.499}$. The sample size is $\asymp Np=N^{.501}$ with high probability. The unwanted triangles involving a heavy and a different level set, all four-point supports and the surviving five- and six-point supports of §4 have total expected sampled count
+Take independent samples with probability $p=N^{-0.499}$. The sample size is $\asymp Np=N^{0.501}$ with high probability. The unwanted triangles involving a heavy and a different level set, all four-point supports and the surviving five- and six-point supports of §4 have total expected sampled count
 $$
 O(N^{1.59}p^3+N^{2.49}p^4+N^{2.69}p^5+N^{3.455}p^6)=o(Np).
 $$
 Different light triples intersecting in a pair have expected sampled count $O(N^{2.49}\log(2N)p^4)=o(Np)$ by the pair degree bound. Finally the expected number of sampled light triples is $O(N^2\log(2N)p^3)$. By concentration and Markov there is one sample satisfying the above size and upper estimates. Delete one point from each unwanted object and from each overlapping pair of light triples. The remaining set has $\asymp Np$ vertices, and every conflict on it contains an edge of a linear 3-uniform hypergraph with average degree
 $$
-d\ll Np^2\log(2N)=N^{.002}\log(2N).
+d\ll Np^2\log(2N)=N^{0.002}\log(2N).
 $$
-The [Duke–Lefmann–Rödl bound](https://www.tu-chemnitz.de/informatik/ThIS/downloads/publications/lefmann_no_three_submitted.pdf#page=5) for linear uniform hypergraphs, as used in [the extension note](https://github.com/srfahd/erdos-827/blob/b82b4256898e1ae019ca84458fcab1038424a27e/filter.md), §2, now gives an independent set of size $\gg\sqrt N$. Indeed for $d\ge N^{.001}$ it gives $\gg Np\sqrt{\log d/d}$, and for smaller $d$ elementary deletion gives $\gg Np/\sqrt{1+d}$. This set is rainbow. Thus $N=O(k^2)$.
+The [Duke–Lefmann–Rödl bound](https://www.tu-chemnitz.de/informatik/ThIS/downloads/publications/lefmann_no_three_submitted.pdf#page=5) for linear uniform hypergraphs, as used in [the extension note](https://github.com/srfahd/erdos-827/blob/b82b4256898e1ae019ca84458fcab1038424a27e/filter.md), §2, now gives an independent set of size $\gg\sqrt N$. Indeed for $d\ge N^{0.001}$ it gives $\gg Np\sqrt{\log d/d}$, and for smaller $d$ elementary deletion gives $\gg Np/\sqrt{1+d}$. This set is rainbow. Thus $N=O(k^2)$.
 
 Adjoin all selected $T$ to the first field $E$ to obtain $F=K(A)$ with $|A|=O(k^2)$. Every point still quadratic over $F$ would have passed the degree test at the end of §3, so belongs to a saturated hyperbola with $B$ selected points assigned to its center. Such curves are defined over $F$ by their center and two selected nonopposite points. Equivalently, the image line in §4 is determined over $F$. For large $k$, $B^2\gg k^{2.2}\gg N$, so the same Cauchy and Bézout argument bounds the number of saturated curves by $O(N/B)=O(k^{9/10})$. The other conjugate is precisely the opposite point on that curve. The finitely many small values of $k$ can be covered by adjoining all points using the elementary finite bound for $n_k$.
 
-To replace $9/10$ by any exponent in $(4/5,9/10)$, write $B=\lceil k^{2b}\rceil$ with $.55<b<.6$. Use richness threshold $N^{.5-\eta}$ and sample $p=N^{-.5+\eta/10}$, for sufficiently small fixed $\eta>0$. The [Sharir–Zahl](https://arxiv.org/pdf/1604.07877#page=5) rich-curve inequality gives $M=O(N^{.5+3\eta})$ and $\sum r_H=O(N^{1+3\eta})$. The exponents in the bounds on unwanted heavy triangles, surviving five-point supports and surviving six-point supports become at most
+To replace $9/10$ by any exponent in $(4/5,9/10)$, write $B=\lceil k^{2b}\rceil$ with $0.55<b<0.6$. Use richness threshold $N^{0.5-\eta}$ and sample $p=N^{-0.5+\eta/10}$, for sufficiently small fixed $\eta>0$. The [Sharir–Zahl](https://arxiv.org/pdf/1604.07877#page=5) rich-curve inequality gives $M=O(N^{0.5+3\eta})$ and $\sum r_H=O(N^{1+3\eta})$. The exponents in the bounds on unwanted heavy triangles, surviving five-point supports and surviving six-point supports become at most
 $$
 1+3\eta+b,\quad
 \max(1+3\eta+3b,2+6\eta+b),\quad
@@ -143,7 +143,7 @@ At $\eta=0$ these are strictly below $2,3,7/2$ respectively, so their sampled co
 
 If $K$ is the field of the exchange anchors then $[F:K]\le144^{O(k^2)}$. The extension $K(P)/F$ is multiquadratic. It can be generated by $O(k^{10/3})$ independent square roots. Here is a short argument for that last claim. Choose any inclusion-minimal subset $S\subset P$ generating $K(P)$ over $F$, and put $N=|S|$. Every $x\in S$ admits a nonidentity conjugate fixing all other members. In each repeated triangle a chosen exclusive vertex yields one level set from §1. With richness cutoff $10\sqrt N$, light triangles number $O(N^{5/2})$. The heavy curves have total richness $O(N)$ directly by the Cauchy and Bézout argument, as $10\sqrt N$ exceeds the coefficient of $M\sqrt N$ in that estimate. Four-point conflicts cost $O(N^3)$ unconditionally. Those on five or six vertices involving a light triangle cost $O(N^{7/2})$ and $O(N^{9/2})$, respectively, by the two-circle rule. For heavy-heavy pairs, disjoint conflicts cost $O((\sum r_H^{9/4})^2)=O(N^{9/2})$ by [the curve note](https://github.com/srfahd/erdos-827/blob/b82b4256898e1ae019ca84458fcab1038424a27e/curves.md). With one shared vertex the same-curve case costs $O(\sum r_H^{11/3})=O(N^{11/3})$ by [the curve note](https://github.com/srfahd/erdos-827/blob/b82b4256898e1ae019ca84458fcab1038424a27e/curves.md), and distinct curves cost $O(N^3)$ as in §4. Sampling at rate $cN^{-7/10}$ and deleting one point per conflict gives $\alpha(S)\gg N^{3/10}$. Hence $|S|=O(k^{10/3})$ as claimed.
 
-The same assertions hold for algebraic models of every realizable equality pattern of a bad set. The reconstruction tables admit algebraic anchor realizations by transfer for real closed fields, so their slots are algebraic. The direct argument in §8 gives a joint anchor field of degree $\exp(O(k))$ over $\mathbb Q$. In that model $[F:\mathbb Q]\le\exp(O(k^2))$ and the entire coordinate field has degree at most $\exp(O(k^{10/3}))$. This is a joint degree bound. It neither lowers the known worst-case evaluation time nor bounds the size of the subset already defined over $F$.
+Every realizable equality pattern of a bad set admits an algebraic model with the same assertions and the joint degree bounds below. The reconstruction tables admit algebraic anchor realizations by transfer for real closed fields, so their slots are algebraic. The direct argument in §8 gives a joint anchor field of degree $\exp(O(k))$ over $\mathbb Q$. In that model $[F:\mathbb Q]\le\exp(O(k^2))$ and the entire coordinate field has degree at most $\exp(O(k^{10/3}))$. This is a joint degree bound. It neither lowers the known worst-case evaluation time nor bounds the size of the subset already defined over $F$.
 
 ## 8. Algebraic realization of the anchors
 
@@ -154,7 +154,7 @@ and inequalities between the selected slots. A realization of the
 same signs can be chosen with joint degree $\exp(O(k))$ over
 $\mathbb Q$. Here are details independent of the number of tests.
 
-In $m$ variables with rational polynomials of degree at most $d$,
+In $m$ variables with a finite list of rational polynomials of degree at most $d$,
 fix any realizable vector of signs and any witness $x$. Put
 $G$ equal to the sum of squares of tests required to vanish and
 $D=d+1$, increasing $d$ to at least one. Choose a rational center
