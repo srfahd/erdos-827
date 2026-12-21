@@ -10,7 +10,7 @@ means no three collinear and no four concyclic.
 
 ## Current bounds for arbitrary point sets
 
-[**General bounds**](output/pdf/bounds.pdf) · [**Arithmetic restrictions**](output/pdf/fields.pdf) · [Previous path lemma](output/pdf/paths.pdf)
+[**General bounds**](output/pdf/bounds.pdf) · [**Six-point selection**](output/pdf/sidon.pdf) · [**Arithmetic restrictions**](output/pdf/fields.pdf) · [Previous path lemma](output/pdf/paths.pdf)
 
 For natural logarithms the new estimates are
 
@@ -37,6 +37,13 @@ The upper exponent is about $4.84875$. The sharp order is unknown.
   For $n\ge C k^2$ the two ratios of an exceptional metric have joint
   degree **at most four** over the field of all input coordinates.
   This strengthens the earlier six in the projective supplements.
+* [Sidon selection](six.md), [four disjoint pairs](four.md)
+  and [the four-cycle](cycle.md). If
+  $n\ge C_\epsilon k^{95/34+\epsilon}$ the exceptional degree
+  is **at most three**. The selection theorem applies to any
+  $n$-element subset of a torsion-free abelian group. It yields
+  expected size $\gg\sqrt n$ with probability $O(n^{-v/2})$
+  of keeping any prescribed $v$ points, for every $1\le v\le6$.
 * [Quadratic extensions](quadratic.md). If a set has no rainbow
   $k$-subset then some $O(k^2)$ of its points generate a field
   over which every point has degree at most two. The remaining
@@ -49,6 +56,9 @@ The radial quadrature is numerical. The exponent, polynomial and
 small-prime tests are exact.
 
 ~~~sh
+python3 -B experiments/six.py
+python3 -B experiments/reciprocal.py
+uv run --with sympy==1.14.0 python -B experiments/displacements.py
 python3 -B experiments/scales.py
 python3 -B experiments/translate.py
 uv run --with sympy==1.14.0 python -B experiments/jets.py
@@ -369,7 +379,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the Sidon selection](output/pdf/sidon.pdf), [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 

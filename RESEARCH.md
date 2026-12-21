@@ -3,10 +3,77 @@
 ## Current status
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
-remains open. [Upper and lower bounds](output/pdf/bounds.pdf) and
-[arithmetic restrictions](output/pdf/fields.pdf) are the latest notes.
-Earlier versions and the first eight acknowledgments are preserved in
+remains open. [Upper and lower bounds](output/pdf/bounds.pdf),
+[arithmetic restrictions](output/pdf/fields.pdf) and
+[Sidon selection](output/pdf/sidon.pdf) are the latest notes.
+Earlier versions and acknowledgments are preserved in
 [the submission log](SUBMISSION.md). There is no external verdict yet.
+
+## Degree four and a six-point selection · 21 December 2026
+
+The [six-point theorem](six.md) gives a distribution of Sidon
+subsets of every $n$-element subset of a torsion-free abelian
+group. Expected size is $\gg\sqrt n$. Each prescribed set of
+$v\le6$ points is contained with probability $O(n^{-v/2})$.
+
+* The random finite parabola has a precedent in
+  [Pach–Zakharov, pp. 4–6](https://arxiv.org/pdf/2409.03128#page=4).
+  Their three- and four-point probabilities were checked directly.
+  [Bailleul–Riblet](https://arxiv.org/pdf/2605.03181#page=3)
+  give a better constant for the size alone. For five and six
+  inputs we use a norm circle with directions at infinity that
+  cannot both be defined over the quadratic extension. After a
+  random invertible affine map of the four-dimensional index
+  space we only need **homogeneous** equations on labels.
+* **Failed attempts.** Keeping repeated labels and then thinning
+  would require a fixed parallelogram to survive with probability
+  $O(p^{-5})$ for the original two-coordinate boxes. Choosing
+  two independent points in the same box and the third freely in
+  a marked box gives probability of order $p^{-4}$ by restricting
+  to central subboxes. The fourth point is then marked too.
+  We discarded that argument. A later analysis of short integer
+  relations required separate counts at primes dividing minors of
+  a relation matrix. Averaging over the whole affine group makes
+  the prime-by-prime analysis unnecessary.
+* **Tests.** The [circle computation](experiments/six.py) checks
+  all differences and affine planes at primes 3, 5, 7 and 11. It
+  finds 0, 13, 160 and 3344 planes respectively with four labels
+  and none containing five. It exhausts the affine dimensions
+  of all six-label subsets for 5 and 7. These finite checks are
+  separate from the proof.
+* **Four disjoint pairs.** The [matching proof](four.md) gives
+  the exponent $5/2$. Fixing a triangle leaves at most sixteen
+  possible cubics. For a common edge, divide by its linear factor
+  and use the pencil of conics through the four metric points.
+  [Reciprocal checks](experiments/reciprocal.py) give maximum
+  error fiber 10 on the listed examples.
+* **Four-cycle.** Interpolation gives a rational function of the
+  slope describing all possible squared horizontal displacements
+  in each radius class. The [cycle proof](cycle.md) shows that
+  these functions have multiplicity at most two and derives a
+  six-point count $O_\eta(n^{80/19+\eta})$, after excluding
+  $O(n^2)$ triples. See [Sharir–Zahl, Theorem 1.3](https://arxiv.org/pdf/1604.07877#page=14).
+  [Exact displacement checks](experiments/displacements.py) on
+  165 triples found 45 real residual roots. We verified all 360
+  side identities for the other 120 and two double-pole examples.
+* **Review.** Independent referees checked the pencil, the
+  incidence theorem and the corrected sampling. A separate
+  reader reviewed the self-contained homogeneous count including
+  parallel columns, the rank-three contradiction, the orbit count,
+  the torus transfer and both balances. No internal objection
+  remains. For $n\ge C_\epsilon k^{95/34+\epsilon}$ the ratios
+  of an exceptional metric thus have joint degree at most three
+  over the field of all input coordinates. At $n\ge C k^2$ the
+  conclusion remains degree at most four.
+* **Next step.** For three disjoint conjugate metric pairs, the
+  three quadrics on four cubic coefficients can leave a curve
+  of partners. At infinity it meets only the cubics obtained by
+  selecting one root from each pair. Test whether their
+  displacement curves, after factoring out translation, have
+  bounded multiplicity as in the four-cycle. Even a positive
+  answer would leave metrics already defined over the coordinate
+  field. In particular there is no restriction on the usual
+  Euclidean metric on rational sets from these degree bounds.
 
 ## Two refinements of the general bounds · 21 December 2026
 
