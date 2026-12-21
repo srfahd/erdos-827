@@ -40,6 +40,10 @@ The form and email acknowledged receipt.
 submitted together as a partial update on both bounds.
 The form and email acknowledged receipt.
 
+[Separated trees, common scales and fixed phases, az6gvw](SUBMISSION.md) were
+submitted together as a partial update on both bounds.
+The form and email acknowledged receipt.
+
 [**New lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/nested.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Product rigidity**](output/pdf/rigidity.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
 For natural logarithms and some absolute $C$ the current estimates are

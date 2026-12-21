@@ -1,5 +1,50 @@
 # Erdős Problem a Day submission log
 
+## Separated trees, common scales and fixed phases · az6gvw
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**az6gvw** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/az6gvw`. We requested grouping with n656v4 and uc2t8y.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 221 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/8ca2893e73627dbc7ea103b8ec6461db9870cc75).
+
+### Submitted text
+
+**Erdős 827 — separated trees, common scales and fixed phases**
+
+Please group these partial results with n656v4 and uc2t8y. The main new theorem in hierarchy.pdf supersedes the tree theorem in n656v4. The proof uses the earlier projection lemma from that submission. The general growth rate remains open.
+
+For planar $P$ of size $n$ with no three collinear and no four concyclic let $\alpha(P)$ be the largest size of a subset with all triangle circumradii distinct. The problem asks for the least size $n_k$ forcing $\alpha(P)\ge k$. This supplement leaves the earlier general upper bound $k^{1025/212}$ up to logarithmic factors and the lower construction unchanged.
+
+**No angular restriction on splits.** Fix an integer $B\ge2$ and $C\ge1$. Index $P$ by all words of length $d$ on $B$ symbols. Suppose that the distance between two labels with common prefix of length exactly $j$ lies in $[\rho_j/C,C\rho_j]$. There exist $r_*,\xi>0$ depending only on $B,C$ such that if every $\rho_{j+1}\le r_*\rho_j$, then $\alpha(P)\ge n^{212/1025+\xi}$ for large $n=B^d$. There is no lower bound on contractions. Every split may be arbitrarily flat and the directions may vary independently, including on binary trees. Fixed branching and a common distance scale per level are still needed.
+
+**Two structural results without tree hypotheses.** Suppose $\alpha(P)\le n^{212/1025+o(1)}$. Boxes.pdf extracts a triangle sample of size $n^{3-o(1)}$ on any restriction of size $n^{1-o(1)}$. Every subcollection of the same order retains radius energy $n^{1018/205+o(1)}$. Suppose three disjoint groups centered at labels at minimum pairwise distance $D_0$ support that many sampled triangles with one vertex per group. If their diameters are at most $\delta D_0$ with $\delta=o(1)$, then for any fixed integer $K\ge1$ and fixed $v>0$ some ball of radius $\delta^K D_0$ contains more than $n^{1-v}$ labels of one of the two closest groups. The argument uses lists of planes accurate relative to the distance from an arbitrary reference plane. A complete product of 27 triangles supplies two separated adjacent planes and an independent reference. The resulting restriction on scales handles one regime of the tree theorem. The other regime combines changes of height, ranks of vertical thresholds and projections using one tree coordinate.
+
+In diameter-one units, put $d_t(p)$ equal to the least radius of a closed disk about $p$ containing $\lceil n^{1-t}\rceil$ labels. For fixed $0<u$ and $w=10^{14}u<10^{-4}$, sync.pdf proves that a single $0<R\le n^{-10}$ satisfies $n^{-10}d_w(p)\le R$ and $n^{-10}d_u(p)\ge R^{10^7}$ on $n^{1-o(1)}$ labels. The finite simultaneous version in §5 uses successive hosts.
+
+**Rounded heights.** Phase.pdf improves the upper coefficient for the continuous kernel test on a single rounded graph from $2C_*$ to $7C_*/5$ without an upper Hessian hypothesis, where $C_*=(6\pi/e)^{3/2}/(8e^2)$. It gives the sharp $C_*$ for central shifts and a smooth strongly convex example with pointwise overlap ratio above $1.05139$ for one noncentral shift and direction. These are statements about that test only. The underlying lattice-shell and projection ideas are due to Ranbaixin and SamKorsky respectively, as credited in the earlier work.
+
+**Reproduction.** The four Python 3 scripts test finite counts, differential identities, error estimates and rational interval inequalities. They do not prove the asymptotic statements. All 44 PDFs rebuilt byte for byte and the regression suite passed from the submitted public archive. The papers link the earlier inputs. Independent scrutiny of those dependencies and the new arguments is requested.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [hierarchy.pdf](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/output/pdf/hierarchy.pdf)
+* [boxes.pdf](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/output/pdf/boxes.pdf)
+* [sync.pdf](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/output/pdf/sync.pdf)
+* [phase.pdf](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/output/pdf/phase.pdf)
+* [hierarchy.py](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/experiments/hierarchy.py)
+* [boxes.py](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/experiments/boxes.py)
+* [sync.py](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/experiments/sync.py)
+* [phase.py](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/experiments/phase.py)
+* [axis.md](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/notes/axis.md)
+* [disks.pdf](https://github.com/srfahd/erdos-827/blob/8ca2893e73627dbc7ea103b8ec6461db9870cc75/output/pdf/disks.pdf)
+
 ## Three nonlinear projections and rounded heights · n656v4
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

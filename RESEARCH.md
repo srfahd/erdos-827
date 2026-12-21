@@ -104,6 +104,14 @@ all 207 tracked files matched the public archive. All 40 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+[Separated trees, common scales and fixed phases, az6gvw](SUBMISSION.md) were
+submitted as one partial result on 21 December 2026. We requested
+grouping with n656v4 and uc2t8y. The form and email confirmed
+queue placement. At [8ca2893](https://github.com/srfahd/erdos-827/tree/8ca2893e73627dbc7ea103b8ec6461db9870cc75)
+all 221 tracked files matched the public archive. All 44 PDFs
+rebuilt byte for byte and the regression suite passed there.
+There is no verdict on this submission yet.
+
 ## Arbitrary directions and common scales · 21 December 2026
 
 **What changed.** The hypothesis left open in the previous update
