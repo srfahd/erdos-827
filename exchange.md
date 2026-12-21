@@ -17,7 +17,7 @@ entries. The starting points can be a maximum rainbow set plus at most one
 replacement for each of its members.
 
 This removes the logarithmic factor in the number of anchors in the
-[one-round circle construction](reconstruction.md). It uses more general
+[one-round circle construction](https://github.com/srfahd/erdos-827/blob/feat/circumradii/reconstruction.md). It uses more general
 intersections. Only the starting points have to be chosen from $P$.
 
 ## 1. Obstructions to adding one point
@@ -59,7 +59,7 @@ include all components of its indicated curve through $x$.
 
 **Components of $F$.** Any component of degree at least two contains at
 least one endpoint of each base. Here are the details from the restriction
-argument of [the incidence note, §§1–2](incidences.md). Homogenize to
+argument of [the incidence note, §§1–2](https://github.com/srfahd/erdos-827/blob/feat/circumradii/incidences.md). Homogenize to
 degree six and let $p$ be the projective intersection of $ab,cd$.
 On $ab$ the form restricts to a nonzero multiple of
 $s^2t^2(s\ell_{cd}(a)+t\ell_{cd}(b))^2$ in homogeneous parameters
@@ -85,7 +85,7 @@ position.
 
 ## 2. A swap and a second equation
 
-Fix $S$ of size $\alpha(P)$. Every exterior point causes a collision.
+Fix a rainbow $S$ of size $\alpha(P)$. Every exterior point causes a collision.
 If two distinct irreducible components through it occur, the point
 is already generated. Call the remaining points weak and write
 $\Gamma_x$ for the unique component for a weak point $x$. It is real
@@ -124,7 +124,7 @@ as a component.
   both triangles and $z$ in only one, evaluate the equation at $a$
   in place of $y$. This produces a collision on $S\cup\{z\}$ in which
   $z$ occurs only once, giving a circular component for $z$.
-* If $z$ occurs in both triangles their common chord is $zy$.
+* In the remaining case $y,z$ both occur in both triangles. Their common chord is $zy$.
   The usable line would contain $z$, hence $z,a,y$, which is impossible.
   The hyperbola would contain two opposite anchors from
   $S\setminus\{a\}$, contrary to our removal rule.
@@ -164,7 +164,7 @@ real quantifier elimination. There are only constantly many templates
 up to renaming and identifying anchor indices. This gives fixed degree
 and coefficient bounds independent of $k$.
 
-As in [the reconstruction paper, §§3–5](reconstruction.md), scale the
+As in [the reconstruction paper, §§3–5](https://github.com/srfahd/erdos-827/blob/feat/circumradii/reconstruction.md), scale the
 anchors into the open unit ball and generate the signs of polynomially many
 integer polynomials, now in $O(k)$ variables. Positive scalings preserve
 the lexicographic orders. The trace calculation there takes
