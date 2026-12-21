@@ -114,3 +114,4 @@ if __name__ == "__main__":
     build(("joint.md",), "Joint partitions and conditional ranks of circumradii", "joint.pdf")
     build(("gaps.md",), "Distinct circumradii in separated clusters", "gaps.pdf")
     build(("special.md",), "Three integer evaluations for distinct circumradii", "special.pdf")
+    build(("binary.md",), "Three projections on a binary hierarchy", "binary.pdf")
