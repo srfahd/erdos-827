@@ -57,18 +57,47 @@ case the new inverse theorem gives necessary conditions for
 near equality in the nested bound. It does not improve the
 unrestricted exponent.
 
-**Next step.** Try to contradict (6) of the new note by a second
-construction chosen separately on each first pivot list $L_i$.
-It suffices to cover many of the required sextics by second
-lists which contain their rich pivots except for $O(\log\log n)$
-exceptions, have at most $S^6 n^{o(1)}$ memberships per pivot
-for fixed $i$, and have intersection with $L_i$ smaller than
-$n S^{-13/7} n^{-11\eta}$. A direct cut in eight parameters
-at scale $S^{6/7}$ spends exactly that membership budget and
-misses the target by the factor $n^{11\eta}$ for a typical
-first list of size $n/S$. Test separately the products in which
-one endpoint motion failed. Try to exploit the planar support
-restriction below to save a power on that cost.
+## A further reduction for the next step · 21 December 2026
+
+[Working calculation](notes/resistance.md) · [Rational check](experiments/resistance.py)
+
+The two-cut calculation now has a stronger consequence for
+arbitrary paths. This extends the analysis of the obstacle in
+the submitted proof. It was added after the mjwfs3 snapshot.
+
+* For each large first label, cut its own list once more at
+  $h=\lceil n^{76\eta}\rceil$. If even one admissible motion
+  can stay inside the closures of at most $h^{1/34}$ chambers,
+  assign that comparison to each of the chambers in this cover.
+  Their combined cost is below the required energy by a power
+  of $n$ with exponent $\eta/27$ before logarithmic losses.
+  A separate estimate pays for all comparisons with no large
+  label. This forces many sextics on which every such motion
+  must cross many chambers. The family can depend on the cuts.
+* Two independent reviews checked the estimates and the
+  closure argument. Using a strict derivative band handles
+  witnesses on a wall. Opposite orientations use a spanning
+  tree on the closed subsets of the time interval, losing at
+  most two pivots per tree edge. The final statement specifies
+  the required horizontal separation and the initial overlap
+  deletion. Run `python3 -B experiments/resistance.py` to check
+  the exponent identities.
+* A naive eight-variable cutting at scale $S^{6/7}$ spends
+  the full membership budget in (6) and misses the target by
+  $n^{11\eta}$ for a typical first list of size $n/S$.
+  Reusing a second independent motion partition at each label
+  also falls short. The label already correlates the endpoint
+  motions and the product crossing estimate no longer applies.
+
+**Next step.** Seek second cuts in seven variables on which
+the straight interpolations for many assigned quadruples visit
+few chambers. Check whether a partition using the six invariants
+of a straight trajectory and the remaining travel coordinate
+can limit the number of roots along the trajectory without
+losing the needed bound on pivots per chamber. Merely bounding
+the number of roots by $O(h)$ is too weak. Try this first in the
+remaining [one-sided case](notes/diffuse.md), where the other
+endpoint still admits a balanced family of motions.
 
 ## Rich comparisons · 21 December 2026
 
