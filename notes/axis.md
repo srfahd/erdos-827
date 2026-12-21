@@ -124,6 +124,77 @@ $\sigma=1/2$. For fixed $\zeta>0$ the interval length
 $w=\zeta/4$ would give only $O(1+1/\zeta)$ occupied bins per
 image regardless of $d$, contradicting the conclusion.
 
+## A projective ratio compatible with a specified height
+
+There is a useful variant on the same shell with the same
+planar tree hypothesis and distinct words. Write
+$L(p)=(y,|y|^2)$ where $y=(p-a)/D$, and let $F$ be any
+invertible three by three matrix. Think of $L=Fv$ with $v$
+the old coordinates centered at the pivot, and keep $v_3$
+as the specified height. There is a finite list of orthonormal
+frames $(b_1,b_2,b_3)$ depending only on $B,C,\epsilon$ with
+the following property. For each fixed $F$ and nonnegative
+weighting we may select a frame from the list and a subset of
+weight at least $B^{-\epsilon\ell}/2$ times the original weight.
+For each retained leaf we have
+
+$$
+ |b_1\cdot L(p)|\gg 1,\qquad
+ U(p)=\frac{b_2\cdot L(p)}{b_1\cdot L(p)} .
+$$
+
+For two retained leaves splitting at depth $j$ we have
+$|U(p)-U(p')|\asymp\rho_j/D$. For this frame the
+linear map
+
+$$
+ v\longmapsto (b_1\cdot Fv,b_2\cdot Fv,v_3)
+$$
+
+has norm at most $1+\|F\|$ and inverse norm
+$O(1+\|F^{-1}\|(1+\|F\|))$. All implicit constants can depend
+on $B,C,\epsilon$. The original contraction bound has to be
+sufficiently small in terms of these constants.
+
+Indeed $L(p)=|y|^2(I(p),1)$, so on this shell the cross product
+of two lifts has norm comparable to $|p-p'|/D$. The lower bound
+follows from its first two coordinates. The upper bound follows
+by subtracting the first lift from the second. For each node
+and pair of occupied children choose one representative from each,
+and consider the unit cross product of their lifts. A frame fails
+at that node if the dot product of $b_3$ with any of these unit
+vectors is smaller in absolute value than $\lambda$. Also require
+the absolute dot product of $b_1$ with the unit lift of the leaf
+under test to be at least $\lambda$, and that of $b_3$ with the
+unit normal to $F(\{v_3=0\})$ to be at least $\lambda$.
+
+For a uniform random rotation each such absolute dot product is
+uniform on $[0,1]$ by the area of spherical zones. First test
+with $2\lambda$. For any given leaf, the chance of failing either
+individual requirement or failing at more than $\epsilon\ell$
+ancestors is at most
+$4\lambda+2\lambda\binom B2/\epsilon$ by the union bound and
+Markov. Take this below $1/2$. For zero total weight use unit weights in the argument.
+By averaging one frame qualifies
+on half the weight or more. Replace it by a member of a fixed
+finite $\lambda$-net of rotations in operator norm. All required
+bounds survive with threshold $\lambda$. Thin at failing nodes
+as above. At a surviving split the determinant in the numerator
+of the ratio difference has absolute value
+$|b_3\cdot(L(p)\times L(p'))|\gg\lambda\rho_j/D$
+since replacing representatives by leaves costs
+$O_C(r_*\rho_j/D)$. The denominator bounds prove the scalar
+comparison. On the horizontal two-space the first two rows of
+the linear map have least singular value at least
+$\lambda/\|F^{-1}\|$ by the normal condition. Recovering $v_3$
+first and subtracting its contribution proves the inverse bound.
+
+The finite list allows use after the fact on a candidate
+intersection of three sets of rich bins, provided that the
+functions under consideration are controlled in every qualifying
+frame. It does not by itself control denominators at other labels
+or the changes of gradient in those frames.
+
 ## Proposed application, still open
 
 For the second chart of the binary proof, assign the two earlier
@@ -143,11 +214,15 @@ What remains to prove is a power bound for the fraction of
 surviving triangles whose planes separate a prescribed pair
 in a common terminal cell. One must sum over the ordered roles,
 pay for small classes, and control the error of the change to
-shell coordinates. In particular an arbitrary scalar measurement
-of the inversion can be nearly parallel to a preassigned lifted
-height. Using it as the first coordinate in a well-conditioned
-two-dimensional chart still requires justification. No selection
+shell coordinates. The projective ratio above handles the height on
+the selected shell subset. For other labels one may need to
+work with homogeneous coordinates instead of dividing by a
+denominator that could vanish. No selection
 claim from this proposal is used in the submitted result.
+
+[Exact illustrations](../experiments/axis.py) cover one rational
+frame on 81 shell labels and a repeated-word example. They do
+not prove the uniform estimates.
 
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed
 these arguments at Fahd Afwallah's request. They await external review.

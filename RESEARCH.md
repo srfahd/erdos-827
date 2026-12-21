@@ -189,10 +189,18 @@ gap argument. A referee pointed out that contraction must apply
 even at unary levels. The note includes the counterexample to
 omitting these checks. In an inverted shell a finite set of
 directions gives horizontal separation after a small power loss.
-The next task is to combine the shell coordinate with the
-prescribed height in one well-conditioned chart, and prove a
-uniform disk bound by the choice of tested graph described in
-the note. The case of a template collapsing onto a line at
+The additional projective-ratio lemma in the same note
+now gives a compatible frame for any fixed height transformation
+on a subset of the shell. Its review clarified the dependence on
+the transformation and the normal constraint. Run
+`python3 -B experiments/axis.py` for 3,240 shell comparisons and
+1,089 labels over repeated words. Choosing horizontal spacing
+20 left a direction with only singleton fibers in the first
+test. Spacing 24 creates nontrivial fibers in both directions.
+No general bound relies on this choice. The next task is to
+control off-subset denominators in homogeneous coordinates and
+establish the common disk estimate by the choice of tested graph.
+The case of a template collapsing onto a line at
 every split remains open for general contraction profiles.
 
 ## Circumdisks, two hierarchies and dense lattices · 21 December 2026
