@@ -27,3 +27,21 @@ for t in (F('0.000001'), F('0.00000001')):
         assert 4*(1-H)/9+17*(padded+7*H)/18+7*H/18 == (
             base-17*(2*a+b)/18+5*(H-s)/12)
 print("Local density bound has slack t/108 before logarithmic losses.")
+
+# Coefficients of t in the fixed-anchor variant.
+a, b, confidence, threshold = F('.3'), 1, F('2.2'), F('.18')
+assert 2*a + confidence < F('2.9')
+assert F(18, 17)*(F(43, 54)+F('.1'))+2*a/17 == F(251, 255) < b
+assert threshold + F('.11') < a
+assert 2*threshold + 2*F('.11') + b == F('1.58') < F('1.8') - F('.2')
+assert confidence-F('1.8') == F('.4') > threshold > F('.11')
+print("Fixed-anchor variant has exceptional-leaf exponent -0.4t.")
+
+a, b, confidence, eta = F('.15'), F('.98'), F('2.6'), F('.02')
+assert 2*a + confidence < 3-eta
+assert F(18, 17)*(F(43, 54)+eta)+2*a/17 < b
+assert F('.1') + F('.03') < a
+assert 2*F('.03')+b == F('1.04') < F('1.05')
+assert F('1.04') + 2*F('.1') < F('1.25') < confidence - F('1.05')
+assert confidence - F('1.05') - F('1.04') - 2*F('.025') == F('.46')
+print("Fixed-pair variant has average loss exponent -0.46t.")

@@ -479,3 +479,112 @@ colours on every link and minimum degree $s$. This calculation
 only concerns the abstract graphs and the single-radius pattern.
 It provides neither assignments valid across experiments nor
 a planar configuration.
+
+## A fixed set of anchors before the experiment is chosen
+
+One can keep the large residual set fixed while varying the experiment,
+at the expense of exceptional leaves. Keep $t=10\eta$, and now take
+
+$$
+ a=0.3t,\quad b=t,\quad \lambda=2.2t,\quad
+ \tau=n^{-\lambda},\quad k=n^a .
+$$
+
+For every finite distribution of experiments the density argument
+still gives some $C$ of size at least $n^{1-\eta-o(1)}$. Indeed
+$2a+\lambda<3t-\eta$, the threshold for $b$ is $251t/255<t$,
+and the loss from the averaged triangle deletions remains negligible.
+This argument uses the two-block splitting directly, independently
+of the earlier criterion for a sparse part. Choose one direction
+witnessing each undirected coloured edge. Keep both records in the
+case of two colours. Call the resulting object a pattern.
+
+Consider the finite set of all patterns meeting the size and
+density requirements, with no reference to a distribution. In
+particular require $|C|\ge n^{1-0.105t}$. The loss against a single
+experiment is the sum over its pattern's oriented edge records of
+one minus the probability of the indicated colour. Against every
+finite distribution some pattern has average loss at most
+$\lesssim N_1 n^{-2.2t}$ by construction. The same compact minimax
+argument as above supplies one law on patterns with that bound
+against every experiment.
+
+Let $C_*$ consist of the vertices of inclusion probability at least
+$n^{-0.11t}$. Thus $|C_*|\ge n^{1-0.11t}$ for large $n$, by the
+expected size bound. Fix any subset $Z$ of $C_*$ in one leaf with
+$|Z|\ge m n^{-0.18t}$. The expectation of $Y=|C\cap Z|$ is at
+least $|Z| n^{-0.11t}\ge m n^{-0.29t}$. The part where
+$Y< m n^{-0.3t}$ contributes negligibly to this expectation.
+By Cauchy–Schwarz and the density property, for each colour the
+expected number of records on $Z$ is at least
+
+$$
+ c |Z|^2 n^{-1.22t}\ge c m^2 n^{-1.58t}
+$$
+
+for an absolute $c>0$.
+
+For any one experiment discard leaves where its expected loss
+exceeds $m^2 n^{-1.8t}$. There are at most
+$\lesssim D^2 n^{-0.4t}$ such leaves, using $N_1=m^2 D^2$.
+On each remaining leaf at most $m^2 n^{-1.6t}$ records in
+expectation have probability below $1-n^{-0.2t}$ for their
+indicated colour in this experiment. Each unordered pair has at
+most one record of each colour in a pattern. Thus on every such
+$Z$ simultaneously, a fraction at least $n^{-1.23t}$ of unordered
+pairs has some direction with red probability at least
+$1-n^{-0.2t}$, and the same holds for blue. The set $C_*$ is
+fixed before the experiment, only the exceptional leaves may
+depend on it. The conclusion is nonvacuous since the exceptional
+leaves hold $\lesssim n^{1-0.4t}$ points in total and leaves
+below the size threshold hold $\lesssim n^{1-0.18t}$ points.
+This is still a necessary condition, not a contradiction.
+
+## Retaining deterministic sets of pairs too
+
+With $t=50\eta\le10^{-6}$ one can also fix two sets of oriented
+pairs that have small total losses in **every** experiment and
+are each dense in every large subset of every retained leaf.
+Use $a=0.15t$, $b=0.98t$, $\lambda=2.6t$. Then
+$2a+\lambda<3t-\eta$, and
+
+$$
+ \frac{18}{17}\left(\frac{43}{54}t+\eta\right)+\frac{2}{17}a < b.
+$$
+
+As above take a minimax law on patterns with
+$|C|\ge n^{1-0.025t}$, total expected loss $\lesssim N_1n^{-2.6t}$,
+and retain vertices of inclusion probability at least $n^{-0.03t}$.
+There are at least $\tfrac12 n^{1-0.025t}$ such vertices.
+On every within-leaf subset $Z$ of these vertices with
+$|Z|\ge m n^{-0.10t}$, the expected intersection has size at
+least $m n^{-0.13t}$. The second moment argument now gives expected
+record count at least $c |Z|^2 n^{-1.04t}$ for each colour.
+
+For each colour retain the oriented pairs of inclusion probability
+at least $n^{-1.05t}$ whose endpoints were retained. On each $Z$
+the omitted records inside $Z$ contribute at most
+$|Z|^2 n^{-1.05t}$ in expectation. Thus the retained pairs of
+each colour number at least $c'|Z|^2 n^{-1.04t}$ there. For
+every experiment the sum of their unweighted losses is
+$\lesssim N_1 n^{-1.55t}$ since the inclusion probabilities
+lower-bound the weights in the expected loss.
+
+To enforce disjointness even after forgetting orientations, use
+one symmetric experiment as a reference. A pair of both colours
+incurs loss at least one, since the two orders give the same
+probabilities. Remove both colours on these pairs. Discard leaves
+losing more than $m^2 n^{-1.25t}$ records, costing
+$\lesssim D^2n^{-0.30t}$ leaves and $\lesssim n^{1-0.30t}$
+vertices. Every retained $Z$ still has the asserted count up
+to a constant, since $|Z|^2n^{-1.04t}\ge m^2n^{-1.24t}$.
+
+The leaves below the size threshold have negligible total
+population. Cauchy–Schwarz over the remaining leaves gives at
+least $N_1 n^{-1.09t-o(1)}$ pairs in each colour. Thus the
+average loss in either set of pairs in any experiment is at most
+$n^{-0.46t+o(1)}$. If both orientations of one colour were kept,
+retain one arbitrarily, losing at most a factor two. Obtaining
+a single experiment that violates even one such average would
+suffice for a power improvement. The calculation does not give
+that experiment.
