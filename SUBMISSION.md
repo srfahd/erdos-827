@@ -3,8 +3,8 @@
 ## Consolidated general bounds and Sidon selection · p439nn
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
-**p439nn** on 21 December 2026 in the queue. This is a partial
-update. The indicated path if published is `/submission/p439nn`.
+**p439nn** on 21 December 2026 in the queue. The confirmation
+email gave the same reference. This is a partial update. The indicated path if published is `/submission/p439nn`.
 Signed Fahd Afwallah with permission to publish. The private email
 field is omitted. All 89 files matched the public archive at
 [the submitted revision](https://github.com/srfahd/erdos-827/tree/3327e378eaacf2cf8d7289fcc4daf258567cedba).

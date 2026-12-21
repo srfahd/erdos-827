@@ -164,3 +164,30 @@ uv run --with sympy==1.14.0 python -B experiments/lift.py --transitive --k 5 -35
   or earlier proof of these particular results. A search cannot
   certify priority. The [ordinary-line theorem](https://mathworld.wolfram.com/SylvestersLineProblem.html)
   is applied to the transformed point sets in §5.
+
+## Explicit lower coefficient and Sidon selection · 21 December 2026
+
+[The lower-bound manuscript](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md)
+uses $c_0=10^{-4}$ and proves $n_k>c_0 k^2/(320004d)$, where
+$d\sim 2\log k/\log\log k$. Our [radial refinement](radial.md)
+changes the coefficient, keeping both the order of growth and the
+lattice approach. The value in the manuscript is a lower estimate.
+Neither coefficient is asserted optimal.
+
+* [Pach and Zakharov, *Combinatorica* 45, 26 (2025)](https://real.mtak.hu/221002/1/s00493-025-00151-5.pdf#page=4)
+  give the closest random-selection argument we found. Their
+  [preprint, pp. 4–6](https://arxiv.org/pdf/2409.03128#page=4)
+  proves the embedding step and estimates for three and four
+  prescribed points using a random affine parabola.
+* [Bailleul and Riblet, Theorems 2.1–2.2](https://arxiv.org/pdf/2605.03181#page=3)
+  give a better constant for the size by itself.
+  [Tao, Lemma 1.7](https://arxiv.org/pdf/2409.01343#page=5)
+  and [Bloom, Theorem 7](https://arxiv.org/pdf/2501.09470#page=16)
+  are related uses of four-point estimates.
+* The [six-point proof](six.md) uses affine images over the prime
+  field of a half-circle defined over its quadratic extension.
+  A two-dimensional affine subspace over the prime field cannot
+  contain five labels. For six labels in a hyperplane one must
+  still count solutions to two independent homogeneous equations.
+  Web, arXiv and GitHub searches did not locate the full six-point
+  statement. This does not certify priority.
