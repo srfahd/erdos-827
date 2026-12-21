@@ -8,6 +8,14 @@ $0.23127049\ldots$ in the earlier lower estimate by $0.27109547\ldots$.
 The [upper estimate](motions.md) now gives exponent $455/94$ up to logarithmic factors. These
 are partial results. The two sides are far apart.
 
+[Submission 96dww8](SUBMISSION.md) was acknowledged by the form and
+email on 21 December 2026. A verdict on this partial update is pending.
+At [e6a5fa9](https://github.com/srfahd/erdos-827/tree/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853)
+all 108 tracked files matched the public archive, all 17 PDFs
+rebuilt byte for byte, and the test suite passed from the extracted
+archive. The new general estimates use no unverified numerical
+search or arithmetic uniformity assumption.
+
 **Next step.** The new motion argument iterates until the mass of
 one endpoint class is about $N/D$. A path obstruction of constant
 degree can then meet enough fine cells to exhaust that class.

@@ -1,5 +1,75 @@
 # Erdős Problem a Day submission log
 
+## Fourier lower bound and repeated motions · 96dww8
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**96dww8** on 21 December 2026 in the queue. The confirmation email
+gave the same reference. The indicated path if published is
+`/submission/96dww8`. Submitted as a partial update to p439nn,
+signed Fahd Afwallah with permission to publish. The private email
+field is omitted. All 108 tracked files matched the public archive at
+[the submitted revision](https://github.com/srfahd/erdos-827/tree/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853).
+All 17 PDFs rebuilt byte for byte from that archive and the regression
+suite passed there.
+
+### Submitted text
+
+**Erdős 827 — a Fourier lower bound and repeated motions for the upper bound**
+
+Please treat this as one consolidated partial update to p439nn. If reviewing just one part, the first three pages of frequency.pdf give a self-contained improvement and do not depend on the longer path arguments. The exact threshold and its sharp order are still open.
+
+Let $n_k$ be the least size forcing a $k$-subset whose unordered triples have pairwise distinct circumradii in a planar set with no three collinear and no four concyclic. For natural logarithms we obtain
+
+$$
+\liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
+\ge \frac{64}{e^4}\frac{(6/e)^{3/2}}{8\sqrt\pi}=0.2710954794\ldots .
+$$
+
+The parallelogram obstruction is due to SamKorsky and the order and lattice construction to Ranbaixin. Our previous radial translation test gave $0.23127049\ldots$. The new proof uses a nonnegative kernel $K=|\widehat h|^2$ with nonnegative Fourier transform. Rotation averaging lowers energy. The exact second moment of this kernel and a supporting line for the asymptotic overlap density yield a lower bound for every probability distribution on the thin shell. Fourier series Parseval bounds the expected lattice sum. Conditioning gives one lattice suitable for every candidate subset.
+
+Pages 4–6 show that the coefficient is sharp for this particular universal energy test with nonnegative $h$, via the sharp Nash inequality. The separate barrier.pdf concerns the limits of translation tests. Neither argument establishes sharpness for the Erdős problem.
+
+Independently, motions.pdf gives $n_k\ll k^{455/94}(\log(2k))^{91(A-1)/94}$ and $h(n)\gg n^{94/91}(\log(2n))^{-A}$ for some absolute $A$, where $h(n)$ is the least number of different radii in problem 831. The upper power drops from 4.84875 to 4.84043. Each endpoint now has a positive clock density whose integral is one. A product of two classes of paths certifies a single chamber of the derivative partition, permitting repeated filtering of the pivot list. This proof uses paths.md §2, scales.md §1, tangent.md §§1–3 and filter.md §§1–3. Earlier site reviews left some of these inputs unchecked. The note links to their precise versions.
+
+Two supporting papers address restricted configurations. The fourth link gives energy bounds for two forms, and forces the normalized metric coefficients into the input coordinate field in the exceptional case once $n\ge C k^{10/3}(\log(2k))^{-2/3}$. The fifth link proves an $O(k^3/\log(2k))$ threshold in polynomial-size integer boxes up to similarity. Its separate bounded-individual-degree result is an implication from the uniform genus-five input U5. We checked the public statement and verification report for the external Lean result, without replaying it. Neither general estimate depends on it.
+
+The README gives reproduction commands. All 17 PDFs rebuilt byte for byte from the linked revision and the test suite passed there. The symbolic checks use exact arithmetic. The Fourier convergence table is numerical and plays no role in the proof.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [frequency.pdf](https://github.com/srfahd/erdos-827/blob/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853/output/pdf/frequency.pdf)
+* [motions.pdf](https://github.com/srfahd/erdos-827/blob/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853/output/pdf/motions.pdf)
+* [barrier.pdf](https://github.com/srfahd/erdos-827/blob/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853/output/pdf/barrier.pdf)
+* [descent.pdf](https://github.com/srfahd/erdos-827/blob/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853/output/pdf/descent.pdf)
+* [arithmetic.pdf](https://github.com/srfahd/erdos-827/blob/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853/output/pdf/arithmetic.pdf)
+* [README.md](https://github.com/srfahd/erdos-827/blob/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853/README.md)
+* [experiments](https://github.com/srfahd/erdos-827/tree/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853/experiments)
+
+## Published automated reviews of earlier versions · 21 December 2026
+
+The [problem page](https://erdosproblemaday.com/problem/827) lists these
+site reviews. Each entry below concerns only the stated version.
+A label covers the scope described in that review. It does not certify
+other papers or settle the problem.
+
+| Reference | Site label |
+|---|---|
+| [cdvk4f](https://erdosproblemaday.com/submission/cdvk4f) | UNVERIFIED |
+| [y4dv9r](https://erdosproblemaday.com/submission/y4dv9r) | VERIFIED |
+| [hw549x](https://erdosproblemaday.com/submission/hw549x) | UNVERIFIED |
+| [e5sruy](https://erdosproblemaday.com/submission/e5sruy) | PARTIAL |
+| [hu6tkr](https://erdosproblemaday.com/submission/hu6tkr) | PARTIAL |
+| [qncgrv](https://erdosproblemaday.com/submission/qncgrv) | PARTIAL |
+
+The hyperbola review reproduced the constructions with high-precision
+numerical checks. Its eight-point verdict concerned the combinatorics.
+The path and filter reviews did not check the entire arguments. The
+entries below preserve the original receipts and submitted text.
+
 ## Consolidated general bounds and Sidon selection · p439nn
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
