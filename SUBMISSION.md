@@ -1,5 +1,46 @@
 # Erdős Problem a Day submission log
 
+## Rich comparisons · mjwfs3
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**mjwfs3** on 21 December 2026 in the queue. The confirmation email
+gave the same reference. The indicated path if published is
+`/submission/mjwfs3`. We requested grouping with the upper bound
+in yud68a. It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 141 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/41e32e57201a8ea09b6723c43daafcfad915c893).
+
+### Submitted text
+
+**Erdős 827 — rich comparison curves and the selection threshold**
+
+Please group this partial result with the upper-bound part of yud68a. It gives a stronger bound on a class of point sets and a necessary configuration for near equality in the general estimate. The unrestricted order and exact value of $n_k$ remain open.
+
+Let $P$ consist of $n\ge3$ points, no three collinear and no four concyclic. The question is the least size $n_k$ forcing a $k$-subset with distinct circumradii on unordered triples. Write $\alpha(P)$ for the maximum size of such a subset, $m_R$ for the number of triangles of circumradius $R$, and $E=\sum_R m_R^2$.
+
+**Excess bound.** For each ordered quadruple $Q=(a,b,c,d)$ of distinct points let $r_Q$ count the other points $x$ with $R(xab)=R(xcd)$. Put $B=1+n^{-3}\sum_Q(r_Q-u)_+$ and $V=(u^3 B)^{1/4}$, for $1\le u\le n$. Then
+$$E\ll n^{19/4}V,\qquad \alpha(P)\gg n^{1/4}(\log(2n)/V)^{1/5}.$$
+In particular $O(k^4/(\log(2k))^{4/5})$ points suffice if the total excess over a constant cutoff is $O(n^3)$. A single exceptional comparison can have $n-4$ valid pivots. Section 1 uses one partition for all radii, Cauchy–Schwarz inside each nonexceptional radius, and the Duke–Lefmann–Rödl theorem after sampling and deletion.
+
+**Necessary configuration.** Our previous nested partition estimate is $E\le n^{1018/205}\log^{O(1)}n$ up to a constant. For fixed $0<\eta\le10^{-4}$ assume $E\ge n^{1018/205-\eta}$. This follows in particular if $\alpha(P)\le n^{(212/205+\eta)/5}$ for sufficiently large $n$. There must be at least $n^{556/205+\eta}$ distinct absolutely irreducible matched comparison sextics, each with at least $n^{59/205-4\eta}$ and at most $n^{59/205+2\eta}$ valid pivots. The lower bound survives removing any prescribed set of at most $n^{1-5\eta}$ pivots. At a single pivot and radius at least $n^{9\eta/5}$ disjoint bases give pairwise distinct such sextics with disjoint sets of further witnesses of at least half the lower size.
+
+Sections 2–3 of pivots.pdf prove a moment estimate of order $278/73$ using the motion trees of nested.pdf with a modified schedule and an orientation wall. The two-cut estimate (6) constrains intersections of pivot lists, even when the second construction is chosen for each first label. The proof uses the full Sharir–Zahl theorem for small intersections. Section 4 gives proper random triple colorings showing that the numerical list and energy bounds alone permit a largest rainbow set of order $(N^{212/205}\log N)^{1/5}$. These colorings have no planar realization in general position.
+
+**Verification.** Run "uv run --with sympy==1.14.0 python -B experiments/pivots.py". It checks the exponents with rational arithmetic and exhibits 38 pivots on the same sextic in a 42-point set. The example uses exact sign changes and interval determinants for all triples and quadruples. The irreducibility witness is in circumradii.pdf §2. Independent AI reviewers challenged the proofs and checked the revisions. All 141 files matched the public archive, all 25 PDFs rebuilt byte for byte and the regression suite passed there. These checks do not certify the proofs. No human referee has verified this note.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [pivots.pdf](https://github.com/srfahd/erdos-827/blob/41e32e57201a8ea09b6723c43daafcfad915c893/output/pdf/pivots.pdf)
+* [pivots.md](https://github.com/srfahd/erdos-827/blob/41e32e57201a8ea09b6723c43daafcfad915c893/pivots.md)
+* [pivots.py](https://github.com/srfahd/erdos-827/blob/41e32e57201a8ea09b6723c43daafcfad915c893/experiments/pivots.py)
+* [nested.pdf](https://github.com/srfahd/erdos-827/blob/41e32e57201a8ea09b6723c43daafcfad915c893/output/pdf/nested.pdf)
+* [circumradii.pdf](https://github.com/srfahd/erdos-827/blob/41e32e57201a8ea09b6723c43daafcfad915c893/output/pdf/circumradii.pdf)
+* [RESEARCH.md](https://github.com/srfahd/erdos-827/blob/41e32e57201a8ea09b6723c43daafcfad915c893/RESEARCH.md)
+
 ## Fourth moments on the shell · 8x27nj
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

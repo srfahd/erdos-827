@@ -42,6 +42,14 @@ the public archive at [d479a4d](https://github.com/srfahd/erdos-827/tree/d479a4d
 All 24 PDFs rebuilt byte for byte and the full regression suite
 passed there. The acknowledgment is not a verdict.
 
+[Rich comparisons supplement mjwfs3](SUBMISSION.md) was acknowledged
+by the form and by email on 21 December 2026. We requested grouping
+with the upper bound in yud68a. At
+[41e32e5](https://github.com/srfahd/erdos-827/tree/41e32e57201a8ea09b6723c43daafcfad915c893)
+all 141 files matched the public archive. All 25 PDFs rebuilt byte
+for byte and the regression suite passed there. The site has not
+yet issued a verdict on this submission.
+
 [Rich comparisons](pivots.md) give an upper threshold of
 $O(k^4/(\log(2k))^{4/5})$ when only $O(n^3)$ comparison pivots
 in total exceed a fixed allowance per quadruple. In the general

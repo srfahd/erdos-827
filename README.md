@@ -10,9 +10,10 @@ means no three collinear and no four concyclic.
 
 ## Current bounds for arbitrary point sets
 
-[Partial update yud68a and supplements 4869ne and 8x27nj](SUBMISSION.md)
-are in the review queue. We requested that the latest supplement
-be reviewed in place of 4869ne.
+[Partial update yud68a and supplements 4869ne, 8x27nj and mjwfs3](SUBMISSION.md)
+are in the review queue. We requested that 8x27nj be reviewed
+in place of 4869ne and that the rich comparison bound in mjwfs3
+be grouped with the upper bound in yud68a.
 
 [**New lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/nested.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Product rigidity**](output/pdf/rigidity.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
