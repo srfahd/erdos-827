@@ -117,6 +117,10 @@ the estimates on $n_k$ unchanged.
 
 ### Further attempts on the general upper bound
 
+The [cone calculation](notes/cone.md) and [one-sided reduction](notes/diffuse.md)
+are working drafts for further investigation. They have not
+passed adversarial review and are outside the submitted proofs.
+
 * At a fixed pivot $x$ translated to zero put
   $L_a=\{u:2u\cdot a=|a|^2\}$. Each matched pair $a,c$ defines
   a conic on the three-dimensional quadric $|u|^2=|v|^2$ by
