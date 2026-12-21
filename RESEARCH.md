@@ -215,14 +215,71 @@ The new tree requires this many pairs to be spread over
 $n^{3\tau-o(1)}$ leaves at once. Merely summing their allowed
 pair counts gives equality of exponents again.
 
-**Next experiment.** Within each of the localized lists use a
-common planar partition and two independently chosen balanced
-contact trees. Every surviving pair determines a unique path in
-both trees. Test whether the sets of allowed pairs for these
-joint labels can carry the required power of incidences for
-curves defined by actual quadruples. The two trees cannot
-be presumed independent on the curves. A naive multiplication
-of the two capacities is unjustified.
+**Testing two partitions.** Overlaying two balanced trees does
+not square their usable number of labels. At a given pair of nodes
+the product of the two partition polynomials has degree at most
+$2k$. Its open complement has $O(k^3)$ connected components,
+each specifying one pair of children. Starting from the roots,
+there are only $(Ck^3)^l=h^3 n^{o(1)}$ possible joint paths.
+More generally this holds for a fixed number of trees. No hypothesis
+of independence of the final counts is available.
+
+**A local obstruction to using abstract graphs alone.** At the
+level of exponents set $h=t$, and take a prime $q$ playing the
+role of $\sqrt h$. Use $q^2$ blocks, each of size
+$B=\lfloor q^{12/59}\rfloor$, in one planar cell. Index the blocks
+by the affine plane over the field of order $q$. Each of its
+$q(q+1)$ lines gives a label. Its graph is complete multipartite
+on its $q$ blocks. All pairs of vertices from two different blocks
+occur in exactly one label. A label uses $qB$ vertices, and each
+vertex uses $q+1$ labels. The number of ordered or unordered
+eight-cliques per label has order $(qB)^8$ as $q$ grows, and any
+$j$ vertices with $2\le j\le8$ have at most $(qB)^{8-j}$ extensions
+to an unordered eight-clique.
+
+For the localized list the exponents of $q,B,qB$ are
+$59/410,12/410,71/410$. The population $q^2 B$ has the required
+cell exponent $a-2\tau$. Taking $h^2$ cells achieves the count
+exponents for $h^3$ labels, $r\sqrt h$ pivot-label incidences,
+$r^2/h^2$ pairs and $wt$ octuples together. The
+[direct check](experiments/overlay.py) runs on primes 11, 17 and
+31, including a 961-block example with 1,845,120 pairs and
+2,003,357,491,200 octuples counted by the formula. This is only
+a model for the counts at the limiting exponents. The inverse
+theorem applies below that scale, and we have no realization of
+these abstract graphs by comparison curves.
+
+**Why the geometry matters.** Here is an elementary test for
+one proposed realization. Choose one representative vertex from
+each block. Suppose every line could be drawn as a simple path
+through its $q$ representatives, and that every two paths meet
+at most once, including at a shared representative. No path
+can pass through another representative accidentally. Otherwise
+a nonparallel line through that representative meets the path
+there and at the designated intersection of the two lines.
+Nonparallel paths already meet at a designated vertex. Only
+parallel pairs can have crossings of edge interiors. Hence
+among the $q(q+1)(q-1)$ consecutive edges, deleting at most
+$(q+1)\binom q2$ edges suffices to leave a simple planar graph
+on $q^2$ vertices. It is simple because a pair of blocks specifies
+one line. This would give $(q^3-q)/2\le3q^2-6$, impossible for
+$q\ge7$.
+
+That extra path hypothesis is the difficulty. Inside one label,
+joining separate pieces at a pivot can change the sector of a
+slope root, even if they lift to the same connected chamber.
+One cannot apply the two-arc crossing argument across such a
+change without further proof. Also a set of dense graphs need
+not contain this exact block configuration.
+
+**Next step.** Bound the number of sector changes needed to concatenate
+long paths in a label. At a branching node one may refine by sectors
+of the ordered roots above the discriminant complement, but repeating
+an extra factor polynomial in $k$ at every depth would lose a power.
+Test whether a choice of paths using the actual incidence
+multiplicities can keep the number of changes subpolynomial.
+This experiment and the abstract obstruction are outside submission
+5jprxb.
 
 ## Binary seven-cube and chord tests · 21 December 2026
 
