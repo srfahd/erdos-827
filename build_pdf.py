@@ -127,3 +127,4 @@ if __name__ == "__main__":
     build(("single.md",), "One dispersed group and triangle scales", "single.pdf")
     build(("asynchronous.md",), "Distinct circumradii on arbitrary separated trees", "asynchronous.pdf")
     build(("jets.md",), "Recovering late digits from a circumradius", "jets.pdf")
+    build(("pairjets.md",), "Counting pairs of truncated radius comparisons", "pairjets.pdf")
