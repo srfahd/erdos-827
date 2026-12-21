@@ -44,6 +44,21 @@ $n$ points in general position, [problem 831](https://www.erdosproblems.com/831)
 The upper exponent for $n_k$ is about **4.83491**. The sharp order
 and the exact general values remain open.
 
+* [How many groups must share a radius?](shared.md) · [PDF](output/pdf/shared.pdf).
+  On any list of $L$ radii there are at most
+  $n^3\min(1,(L/n^{212/205})^{205/367})$ triangles up to
+  logarithmic factors. For $m\le n^{11/16}$ balanced groups,
+  the paper bounds the energy in terms of how many group
+  triples share each radius. See the [checks](experiments/shared.py).
+* [Two projection estimates](tubes.md) · [PDF](output/pdf/tubes.pdf).
+  In the unit disk suppose every ball of radius
+  $n^{-0.43}\le r\le1$ contains at most $C n r^\tau$ points,
+  for fixed $C,\tau>0$. Then there is a subset of size
+  $\gg n^{(212/205+\epsilon)/5}$ with distinct triangle radii
+  for some $\epsilon>0$ depending only on $C,\tau$.
+  The proof includes points arbitrarily close to one circle.
+  The dispersion condition on balls is essential to this
+  argument. See the [exact tests](experiments/tubes.py).
 * [Three arrays and group tables](arrays.md) · [PDF](output/pdf/arrays.pdf).
   Fill $X_{ij},Y_{jk},Z_{ki}$ from the points, injectively in
   each row and column of each $s$-by-$s$ array. Even with one

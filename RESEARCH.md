@@ -72,6 +72,106 @@ all 159 tracked files matched the public archive. All 28 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+## Shared groups and two projections · 21 December 2026
+
+[Shared groups](shared.md) · [PDF](output/pdf/shared.pdf) · [Exact tests](experiments/shared.py)
+
+[Projection estimates](tubes.md) · [PDF](output/pdf/tubes.pdf) · [Exact tests](experiments/tubes.py)
+
+**Scope.** These are two partial results. The general upper and
+lower bounds at the top are unchanged. Rechecked the
+[catalogue](https://erdosproblemaday.com/problem/827), the
+[community database](https://github.com/teorth/erdosproblems)
+and GitHub commits with “circumradii” and “erdos” or “projection”
+outside this repository. The relevant results included prior work
+in [open-math-agents](https://github.com/lefttosolve2/open-math-agents/commit/958ed085e8f50aafd1263542330d4aeeff7bee51),
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures/commit/477aa813a552b697c2643eaec02bcf46c18aa402)
+and [sallerk's notes](https://github.com/sallerk/erdos-notes/commit/f3bcf27b9ca521e56783728319f6e395d8eb4dbf).
+The underlying cube and shell constructions are discussed below.
+No full solution surfaced. This does not certify priority.
+
+**Unconditional changes.** Write $E$ for the sum of squared radius
+multiplicities and $\gamma=212/205$. For an arbitrary subcollection
+of $T$ triangles the bound is now
+$E\lesssim n^{6-\gamma}(T/n^3)^{43/205}$, allowing polylogarithms.
+Consequences include a new estimate on short lists of radii and
+moment control up to $367/162$. For a fixed number $n$ of anchors,
+increasing the number $q$ of pivots from $n$ to $n^{16/5}$ saves
+a factor $(q/n)^{90/205}$ in the mean pinned energy. This uses
+both anchor and pivot counts on the lower-degree components.
+
+If the points are grouped into $m\le n^{11/16}$ sets of size
+$O(n/m)$, each radius must be shared by many group triples to
+sustain the old energy exponent. A uniform support bound
+$m^{493/205-\eta}$ outside $n^{3-\eta}$ exceptional triangles
+would improve the selection exponent when $m$ grows as a power
+of $n$ and $\eta>0$ is fixed. Ordinary polynomial partitioning
+gives only $O(m^{5/2})$, missing by $39/410$ in the exponent.
+Optimizing just the numerical moment inequalities left this gap
+unchanged. A second attempt via [Radon transforms](notes/radon.md)
+controls disks for growth exponent greater than one.
+
+**New geometric criterion.** In the unit disk, suppose every
+ball of radius $n^{-0.43}\le r\le1$ contains at most $C n r^\tau$
+points, with arbitrary fixed $C,\tau>0$. Then for some
+$\epsilon>0$ depending only on those constants
+$\alpha(P)\gg n^{(\gamma+\epsilon)/5}$. No explicit numerical
+value of $\epsilon$ is claimed. The result also allows suitable
+projective changes of the paraboloid lift while retaining the
+original radii. Its main external input is
+[Ren, Theorem 1.13 and Remark 1.14(a)](https://arxiv.org/pdf/2309.04097v1#page=5).
+It uses subprobabilities, one exceptional set for all tube radii
+and a bound on concentrated pairs restricted to eligible products.
+
+The initial version relied on polynomial separation of some four
+lifted points on every large subset. Near a circle that argument
+can fail at arbitrarily many successive scales. The new proof
+extracts disjoint classes minimizing the vertical slab width.
+A much larger population close to a class restores a polynomial
+determinant bound after an affine transformation. In the remaining
+case fix the last pivot and two earlier classes. Change height
+using the pivot and both classes, and restrict to pairs whose
+common plane is transverse to both class planes. This suffices
+for the second use of Ren even when an individual class projects
+close to a line. Normalizing the quadratic on the space of planes
+through the pivot and using one row of its matrix when the
+gradient is small removes any condition-number loss.
+
+**Adversarial checks.** The first review led to explicit padding
+at tiny group sizes and a wall-free bisection argument. Tests now
+use 24 distinct partitions and three nonempty collections each.
+Three independent adversarial reviews of the projection argument
+checked the external theorem, quantifiers, two chart cases and
+summation. We made explicit the fixed sets of passing pairs at
+each pivot before deletions by other pivots, and the restrictions
+on the small exponent and padded size. The second script checks
+all 560 triangles in each of two charts, the quadratic pullback,
+projected equations and centered differences in exact arithmetic.
+These reviews and computations are not external peer review.
+
+**Remaining obstruction and next experiment.** The lacunary
+example in §8 defeats all the bounded projective charts on all
+large subsets. A [stronger example](notes/lacunary.md) treats
+lists of rational and logarithmic measurements. Such examples
+can themselves have large rainbow sets. More subtly a multiscale
+population profile $F(t)$ as in §2 could have $\inf F(t)/t=0$
+even if it is positive at every fixed $t>0$. Normalizing inside
+one cell of size $n^{1-c}$ loses a fixed power before the
+selection estimate is applied. The present proof cannot absorb
+that loss uniformly.
+
+Next, test whether one can count the pairs of anchor groups in
+(7) using the order of the observed radii in place of distances.
+Fix a pivot and measure how much the empirical cumulative
+distribution of radii changes when one anchor moves within a
+group, averaging over the other anchor. The target is a common
+partition with typical rank variation $m^{-122/205-\eta}$ and
+a power-small fraction of exceptions. The grouping must be common
+to many pivots for S (6) to apply. A separate
+[sign transfer calculation](notes/traces.md) reduces a fixed
+sample to seven variables but shows why sampled signs alone do
+not limit the number of possible ties.
+
 ## Arrays and displacement grids · 21 December 2026
 
 [Three arrays](arrays.md) · [PDF](output/pdf/arrays.pdf) · [Exact tests](experiments/arrays.py)
