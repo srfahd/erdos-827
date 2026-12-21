@@ -35,6 +35,17 @@ $n$ points in general position, [problem 831](https://www.erdosproblems.com/831)
 The upper exponent for $n_k$ is about **4.83491**. The sharp order
 and the exact general values remain open.
 
+* [Definable curves](definable.md) · [PDF](output/pdf/definable.pdf).
+  On a member of any fixed definable family of dimension at
+  most one in an o-minimal expansion of the real field,
+  $O(k^{40/13}/(\log(2k))^{8/13})$ points suffice. This includes
+  a fixed compact regular analytic arc. Theorem 2 applies to
+  arbitrary finite sets in general position. In a sufficiently
+  large complete product of equal-radius comparisons, the pivot
+  pairs lie on at most two isometry graphs outside a bounded-degree
+  algebraic exception. Both isometries can be necessary. The
+  [exact checks](experiments/definable.py) cover 46-point and
+  20-point examples.
 * [Rich comparisons](pivots.md) · [PDF](output/pdf/pivots.pdf).
   Count the other points $x$ giving $R(xab)=R(xcd)$ for each
   ordered quadruple of distinct anchors. If the total excess
@@ -130,6 +141,9 @@ The proofs use analytic bounds. Arb independently encloses the scalar
 constants in the angular theorem.
 
 ~~~sh
+python3 -B experiments/definable.py
+python3 -B experiments/resistance.py
+python3 -B experiments/minimax.py
 uv run --with sympy==1.14.0 python -B experiments/pivots.py
 uv run --with python-flint==0.9.0 python -B experiments/moments.py
 python3 -B experiments/local.py

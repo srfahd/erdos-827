@@ -57,6 +57,124 @@ case the new inverse theorem gives necessary conditions for
 near equality in the nested bound. It does not improve the
 unrestricted exponent.
 
+## Definable curves and the remaining obstruction · 21 December 2026
+
+[Note](definable.md) · [PDF](output/pdf/definable.pdf) · [Exact examples](experiments/definable.py)
+
+The [catalogue](https://erdosproblemaday.com/problem/827) still
+lists the full question as open. We rechecked
+[the database](https://github.com/teorth/erdosproblems), searched
+GitHub for recent circumradii commits outside this project, and checked
+the catalogue for new submissions. The searches again turned up
+the earlier work by Ranbaixin and open-math-agents discussed below.
+No source we found settled the unrestricted threshold. The four
+recent receipts yud68a, 4869ne, 8x27nj and mjwfs3 did not yet have
+public review pages at this check. Search coverage is incomplete.
+
+**New results submitted for scrutiny in the note.** On curves from
+a fixed o-minimal family we get a rainbow set of size
+$\gg n^{13/40}\log^{1/5}(2n)$ and at least $\gg n^{13/8}$
+different radii. Uniformity is over a given family. Fitting an
+arbitrary finite configuration with an interpolating polynomial
+of growing degree would lose control of the constants. The
+algebraic pieces use [the previous curve bound](close.md). On
+the remaining pieces the new result follows from a structural
+theorem for arbitrary point sets, with no definability requirement
+in the latter theorem.
+
+* Suppose every pivot pair matches every base tuple in two lists.
+  For a sufficiently large base list, apart from pivot pairs whose
+  two points lie on one bounded-degree plane curve, all pivot pairs
+  belong to at most two graphs of isometries sending all first bases
+  to their partners. Two are sometimes necessary. If any paired
+  base lengths differ there are no such graphs. The polynomial
+  exception is needed, as [the hyperbola example](rigidity.md) §8
+  shows. This classifies a complete product. It does not bound the
+  total number of comparisons when large products are absent.
+* The first draft handled analytic germs via derivatives of the
+  Schwarzian. We can avoid that analysis. The signed power of the
+  pole rules out nonaffine graphs with more than eight ordered
+  tuples in general position. Relative isometries reduce to a
+  half-turn. After cutting at changes of monotonicity of absolute
+  curvature, the remaining nonidentity graphs meet an arc in only
+  boundedly many pairs. We use the finite-list version of the
+  incidence theorem and remove identical unordered bases.
+* The global and pinned energies on those arcs have exponents
+  $35/8$ and $7/2$. In the selection argument a sampling slack
+  $1/1000$ absorbs the codegree loss with room to spare. The
+  larger slack used for the previous exponent would not follow
+  from the same uniform $1/80$ bound.
+* Independent AI adversarial reviews checked the finite product
+  argument, the role of conjugation and exceptional projections,
+  the example requiring two graphs, the incidence hypotheses,
+  selection and the revised monotone-curvature proof. We specified
+  the grid range, precise independence convention and scope of
+  uniformity. There were no remaining objections to this note.
+  The earlier algebraic paper has not been independently certified
+  in full by the site. No formal or human review is implied.
+  Run `python3 -B experiments/definable.py` for exact
+  determinant, rational-radius and exponent checks. The integer
+  example has 20 pivot pairs and 16 base tuples on 46 points.
+  The rational example has six pivot pairs and all eight orders
+  for two bases and a nonaffine map on 20 points.
+
+The sources used here include
+[Raz](https://arxiv.org/abs/2510.12191),
+[Chernikov, Galvin and Starchenko, Theorem 5.14(1)](https://arxiv.org/pdf/1612.00908#page=27),
+[Coste, §§2 and 6](https://arxiv.org/pdf/2611.32426),
+[restricted analytic functions, Corollary 2.6](https://people.maths.ox.ac.uk/bays/misc/RanQE/RanQE.pdf#page=5)
+and [Duke, Lefmann and Rödl](https://onlinelibrary.wiley.com/doi/abs/10.1002/rsa.3240060208).
+The scope of the submission is just the new note and its checks.
+
+### Work on arbitrary sets outside the submission
+
+* [Travel](notes/travel.md) addresses the previous next step.
+  Holding the six invariants of a straight path fixed does not
+  produce a cheap last cut. A globally valid polynomial must
+  have travel degree of order at least $h$ for lists of at least
+  $h$ pivots. A configuration near circles forces a positive
+  fraction of matched straight paths to visit order $h$ chamber
+  closures. We can realize about $n^{146/205}$ distinct sextics
+  with $n^{59/205}$ pivots each in this picture, far below the
+  required $n^{556/205+\eta}$. This does not control curved paths.
+  Normalizing one clock by its endpoint gap also failed to give
+  a bound. Projecting the speed from a cut of degree $h$ can
+  cost degree of order $h^2$, exceeding the available savings.
+* [Minimax](notes/minimax.md) fixes a dense collection of failed
+  pairs and a second collection of dispersed successful pairs
+  **before** the motions are chosen. The two-tree argument also
+  gives both colours inside every large subset of surviving leaves.
+  On Cartesian sublists with local density bounds we can rebuild
+  the motion trees and save the density to the power $17/18$.
+  This sharpens the two-block calculation, giving slack $t/108$.
+  The [rational check](experiments/minimax.py) covers the density
+  and quantifier variants. These are exploratory necessary conditions.
+* A purely combinatorial colour argument encounters the
+  matrix multiplication pattern even with strong local density.
+  [The grid example](notes/grid.md) also realizes the colours
+  and balanced motions for a single experiment. It permits a
+  reassignment avoiding every failure. Its abstract triples have
+  no asserted equal-radius realization.
+* [Parameter fibers](notes/fibers.md) is a separate, preliminary
+  attempt to control the base side of the algebraic exception.
+  It needs review, especially for moving zero divisors. Even the
+  proposed estimate does not close the gap in the partition
+  calculation. No conclusion in the new paper depends on it.
+
+**Next step.** For $t=50\eta$ use the fixed oriented pair sets
+at the end of the minimax calculation. Their average loss would
+be at most $n^{-0.46t+o(1)}$ for every admissible experiment.
+Seek an assignment giving at least $n^{-0.4t}$ successes on the
+fixed red set. In particular test whether the variable slope and
+clock construction of the grid example can be made uniform for
+arbitrary secant slopes and horizontal gaps with the required
+local chamber capacities. A single argument about the number
+of crossings of straight paths cannot supply this. The other
+direction is to use the exact equal-radius equations to rule out
+the required links at once across many pivots. This is the present
+mathematical obstruction. The gap between the unrestricted lower
+and upper bounds remains.
+
 ## A further reduction for the next step · 21 December 2026
 
 [Working calculation](notes/resistance.md) · [Rational check](experiments/resistance.py)
