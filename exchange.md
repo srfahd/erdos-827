@@ -176,4 +176,3 @@ holds for this list with its reduced upper bound.
 
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed and checked
 this argument at Fahd Afwallah's request. It awaits external review.
-

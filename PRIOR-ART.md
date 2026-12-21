@@ -128,4 +128,3 @@ weak bound of [Sharir–Zahl, Lemma 3.1](https://arxiv.org/pdf/1604.07877#page=1
 [The newer planar division result, Theorem 1.6](https://arxiv.org/pdf/2612.07619)
 concerns pseudo-circles or pseudo-parabolas. We have no proof of its
 two-intersection hypothesis for arbitrary comparison sextics.
-

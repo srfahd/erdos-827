@@ -453,3 +453,13 @@ sextics in such a cell, all from bases paired in the original endpoint
 partition, have fewer lenses than general plane curves. The new
 pseudo-circle result does not by itself establish this.
 
+### Publication of the consolidated results
+
+The [public snapshot](https://github.com/srfahd/erdos-827/tree/2df4eb6e09469ee9b2a1fdc5843906999f32a333)
+was downloaded from GitHub and all 36 files were compared byte for byte
+with the local copies. The 17 default checks and the separate 37-point
+calculation passed. The form acknowledged the [partial update hw549x](SUBMISSION.md)
+on 21 December. The acknowledgement confirms queue entry only.
+The proposed page is `/submission/hw549x` if published. No external
+verdict was available at submission time. The next mathematical target
+is the local incidence estimate above.

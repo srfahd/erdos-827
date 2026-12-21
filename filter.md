@@ -443,4 +443,3 @@ The power $34/7$ itself is unchanged.
 
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed and checked
 these arguments at Fahd Afwallah's request. They await external review.
-

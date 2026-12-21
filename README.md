@@ -10,6 +10,9 @@ means no three collinear and no four concyclic.
 
 ## Current results
 
+The [consolidated submission hw549x](SUBMISSION.md) is in the review
+queue. The site has not yet issued a verdict.
+
 [**Counting possible extensions**](output/pdf/filter.pdf) · [**Single exchange**](output/pdf/exchange.pdf) · [Proof of the bounds](filter.md) · [Proof of the reconstruction](exchange.md)
 
 The new notes reduce the input to a single round of intersections from

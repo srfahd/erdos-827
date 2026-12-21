@@ -1,5 +1,40 @@
 # Erdős Problem a Day submission log
 
+## Consolidated update · hw549x
+
+On 21 December 2026 the [form](https://erdosproblemaday.com/submit) acknowledged
+**hw549x** for problem 827 in the partial-result category. It confirmed
+that this update entered the queue. An external verdict is pending.
+The indicated path if published is `/submission/hw549x`.
+The signature was Fahd Afwallah. The private contact field is omitted.
+
+[Counting possible extensions](https://github.com/srfahd/erdos-827/blob/2df4eb6e09469ee9b2a1fdc5843906999f32a333/output/pdf/filter.pdf) · [Single exchange](https://github.com/srfahd/erdos-827/blob/2df4eb6e09469ee9b2a1fdc5843906999f32a333/output/pdf/exchange.pdf) · [Frozen source and checks](https://github.com/srfahd/erdos-827/tree/2df4eb6e09469ee9b2a1fdc5843906999f32a333)
+
+### Submitted text
+
+**Erdős 827 — a mixed incidence bound, one-round reconstruction and exact evaluation**
+
+Please treat this as one consolidated update to hu6tkr and e5sruy, with their supporting papers in the same repository. It supersedes the earlier quantitative estimates. The prior correction crediting Ranbaixin for the lower bound is unchanged. The two linked notes contain new arguments.
+
+For planar general position (no three collinear, no four concyclic), let $n_k$ be the least size forcing a $k$-subset with all triangle circumradii distinct. Write $\kappa\ge1$ for any valid logarithmic exponent in Sharir–Zahl Lemma 3.1 for degree six. Put
+$$
+K=k^{34/7}(\log(2k))^{(9\kappa-34)/35}.
+$$
+
+1. We get $n_k=O(K)$, improving the arbitrary power loss in our earlier bound to a fixed logarithmic power. The main exponent is unchanged. For problem 831 the number of radii is at least a constant times $n^{35/34}(\log(2n))^{-9\kappa/34}$.
+2. The main new estimate counts pairs of equal-radius triangles $xab,cde$ with five entries in an $n$-point anchor set and $x$ among $q$ candidate pivots. Each pivot separately preserves general position. The pivots need not be jointly in general position. For $n\le q\le n^{1.01}$ the count is $O(n^{169/34}(\log(2n))^{9\kappa/34}(q/n)^{53/68})$. The proof partitions the eight endpoint coordinates after thickening the incidence tests and matches two different radius-list estimates. The upper threshold also uses the known independence bound for linear hypergraphs.
+3. Every counterexample can be generated in one round from at most $2(k-1)$ of its own points via intersections of distinct components of explicit curves of degree at most six. For a maximum rainbow set, one replacement per anchor suffices. The choice of a removed anchor when there is an opposite pair on a rectangular hyperbola matters.
+4. The mixed estimate yields a recursive degree filter for the exact formula of e5sruy. All coefficients can be found in $\exp(O(K))$ bit operations. The filter uses the minimum six-edge count in smaller subsets computed by the same algorithm. No unknown constant is an algorithm input.
+
+For review, filter.md uses §§1–5 of incidences.md and the line argument of exchange.md. The arithmetic stage uses reconstruction.md. The README lists exact checks, including the negative control for the exchange, agreement with exhaustive enumeration on the projected cube, a separate positive-cutoff test and rational exponent checks. The code uses the original circle tables with the new recursive filter. The full unrestricted tables have not been evaluated.
+
+The estimates leave a large gap to the known lower bound. We claim neither sharp growth nor a new evaluated small threshold. The earlier arithmetic approach by asieke is cited in reconstruction.md. We submit the geometric and algorithmic improvements as partial results for external assessment.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its subagents derived and wrote the arguments, checked sources, conducted adversarial reviews, and ran exact arithmetic and symbolic tests. Fahd Afwallah commissioned the work. No human peer review or Lean verification of this note is claimed.
+
+
 ## Reconstruction paper · e5sruy
 
 On 21 December 2026 the [form](https://erdosproblemaday.com/submit) acknowledged
