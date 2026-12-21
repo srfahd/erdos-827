@@ -6,9 +6,9 @@ The three tests here are the global variation test of
 [distance scales](../annuli.md). We give examples where none
 yields a power saving in its stated form. The last two tests
 fail even after restriction to any subset of size $n^{1-o(1)}$.
-This includes the balanced two-anchor variation criterion of
-[joint partitions](../joint.md) §4. The variation assertion uses the entire sample and one common
-partition. These examples can have all radii distinct.
+For the variation test, including the balanced criterion of
+[joint partitions](../joint.md) §4, the assertion is only on
+the entire sample with one common partition. These examples can have all radii distinct.
 
 Put $l=2^d$, $n=4l^2$, $r=\exp(-n)$ and $\varepsilon=\exp(-n^3)$.
 Take the product grid of two binary digit sets
@@ -150,3 +150,126 @@ denominator zeros the images converge to the bounded limit images
 already covered. Smaller selections can be discarded within the
 exception allowance. Summing over the four copies proves the
 perturbed claim.
+
+## The separated cluster condition also fails here
+
+Consider any subset of size $n^{1-o(1)}$ after a similarity to
+diameter at most one. Inside some copy it uses $n^{1-o(1)}$ labels.
+Let $c>0$ be the resulting scale factor on that local grid.
+At depth $j$ in the $W$ digits, distinct prefixes are separated by
+at least $c r^j/3$, and each prefix has diameter $O(c r^{j+1})$
+for $j<d$. The first $U$ weight is $r^{d+1}$. These facts persist
+under the allowed sufficiently small perturbations.
+
+For any fixed small $b>0$, depth $\lfloor b d\rfloor$ must have
+multiple occupied prefixes, by the bound $l^2/2^{\lfloor b d\rfloor}$
+on each. Hence $c\le r^{-o(d)}$ from the diameter bound.
+Suppose the hypotheses of [separated clusters](../gaps.md) held
+with fixed $0<a<1/100$. There must be at least $n^{a-o(1)}$
+clusters meeting this copy, by their size bound. At depth
+$j=\lfloor a d\rfloor$ there are only $2^j\le n^{a/2}$
+prefixes, so the intercluster separation satisfies
+$\rho\ll c r^{j+1}$. Consequently
+$$
+ \rho^D/c\ll_D c^{D-1}r^{D(j+1)}=o(r^{3ad}).
+$$
+Each cluster can therefore meet only one prefix at depth
+$\lfloor3ad\rfloor$ within the copy. Together they contain at most
+$n^{1-a/2+o(1)}$ labels there, a contradiction.
+
+## A fifth test that succeeds on these examples
+
+The failure of all four preceding criteria does not make this
+construction close to extremal. We show a power gain even for
+perturbations that introduce many exact equalities, provided
+general position and the following two conditions hold on one copy.
+The result is stated for arbitrary sets satisfying these conditions.
+
+Work in local coordinates after a similarity on $N$ labels.
+Let $2\le m\le N^{11/16}$ be an integer and $0<s<1/100$.
+
+* The ordinates belong to $[0,1]$ and every interval of length
+  $s$ contains $O(N/m)$ labels.
+* Labels have binary words of a common length $d=N^{o(1)}$.
+  Each word occurs $O(N/m)$ times. At the first position $k$
+  where two words differ, suppose
+  $x_i-x_j=(b_{ik}-b_{jk})D_k+O(s^3D_k)$, where $b_{ik}$ is
+  digit $k$ of label $i$, and $0<D_k\le s^3$ is common to
+  the whole level. For any two labels agreeing through position
+  $k$, suppose $|x_i-x_j|=O(s^3 D_k)$.
+
+When $m$ grows as a fixed power of $N$, we have
+$$
+ E\le N^{1018/205+o(1)}m^{-43/205},\qquad
+ \alpha\ge (N^{212/205}m^{43/205})^{1/5}N^{-o(1)} .
+$$
+Here $E$ is the energy and $\alpha$ the largest subset with all
+circumradii distinct on those $N$ labels. The constants in the
+hypotheses are uniform. In particular $s=o(1)$ by covering
+$[0,1]$.
+
+Discard triangles with two ordinates within $s$ or two words
+equal. This costs $O(N^3/m)$ triangles, so their energy obeys the
+bound by [shared groups](../shared.md) (1). At the first position
+$k$ where the three words are not identical, designate the point
+$A$ with the odd digit as pivot, and write $B,C$ for the others.
+Then the absolute doubled area is
+$$
+ D_k |y_B-y_C|(1+O(s^2)).
+$$
+Indeed expand the determinant relative to $C$. Its main term
+comes from $x_A-x_C$, and the absolute error is $O(s^3D_k)$.
+Each side length equals its absolute ordinate difference times
+$1+O(s^4)$. Thus
+$$
+ |y_A-y_B|\,|y_A-y_C|=2R D_k(1+O(s^2)).
+$$
+
+Partition the labels in order of ordinate into blocks of
+$\lceil N/m\rceil$ with a possible shorter last block.
+For each fixed $A,R,k$, there are only $O(m)$ supported block
+pairs. To verify this, work separately on the two signs of
+each difference, splitting blocks at $y_A$ for this count.
+The product condition puts the ordinate pair within vertical
+distance $O(s)$ of the monotone graph
+$|y_A-y_C|=2R D_k/|y_A-y_B|$ on that side. In fact the distance
+is only $O(s^2)$ as the second factor is bounded. The intervals
+spanned by the blocks, enlarged at either end by $O(s)$, have
+bounded overlap. Indeed all intervening full blocks in an overlap
+lie in an interval of length $O(s)$, so there are $O(1)$ of them.
+Color each list into boundedly many families of disjoint intervals.
+By monotonicity each pair of families contributes $O(m)$ products.
+There are only $d=N^{o(1)}$ possible levels. Applying
+[many distance scales](../annuli.md) (2) to all ordered block
+pairs gives $N^{1018/205+o(1)}m^{-83/205}$ for the retained energy.
+Use the colorings in §2 there to keep pivots external to anchor
+blocks at logarithmic cost.
+Combine the two bounds and use the sampling argument there, noting
+$(212/205+(11/16)(43/205))/5<1/4$.
+
+Apply this on one copy of the digit grid, after undoing its
+translation and scale and translating the ordinates into $[0,1]$.
+Take $N=l^2$, $s=r^{d/3}$, $m=2^{\lfloor d/3\rfloor}$ and
+$D_k=r^{(d+1)k}$. An interval of length $s$ meets only a bounded
+number of depth $\lfloor d/3\rfloor$ prefixes in $W$ by their
+separation. The tail after any $U$ digit is $O(r^{d+1}D_k)$.
+All bounds persist for perturbations sufficiently small compared
+with $s^3D_d$ in the local coordinates. Thus even allowing arbitrary
+such perturbations in general position, the full configuration
+has $\alpha\ge n^{(212/205+43/(6\cdot205))/5-o(1)}$.
+
+One can instead use weights $r^{(3d+1)k}$ on the horizontal
+axis. All the preceding obstruction estimates still hold.
+The integers $(3d+1)i-j$ are still distinct, and the altered
+minimum gap is at least $r^{(3d+1)d}/2\gg\varepsilon$.
+Now take $s=r^d/4$, $m=l$ and $D_k=r^{(3d+1)k}$ in the last
+test. The vertical spacing is at least $r^d/2$ before perturbation,
+and $D_1=r^{3d+1}\le s^3$ for large $n$. This gives
+$\alpha\ge n^{467/2050-o(1)}$ for the variant.
+[The exact check](../experiments/digits.py) uses $d=3$,
+$r=1/128$ and small integer perturbations after scaling.
+It verifies general position of 64 points and the squared product
+estimate for the 18,816 retained triples.
+
+This uses the special ordering of the two digit axes. Comparable
+horizontal and vertical steps are not covered by this argument.
