@@ -10,6 +10,8 @@ means no three collinear and no four concyclic.
 
 ## Projective images and exceptional degrees
 
+[Supplement vfmhq3](SUBMISSION.md) is in the queue for review.
+
 [**Combined supplements**](output/pdf/images.pdf) · [Projective proof](projective.md) · [Degree proof](degrees.md)
 
 For $n\ge C k^2$, at most $O(k^{20})$ projective images up to

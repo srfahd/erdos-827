@@ -3,8 +3,9 @@
 ## Current status
 
 [Projective images and metric degrees](output/pdf/images.pdf)
-extends [the affine theorem](output/pdf/metrics.pdf). The latest
-[general bound](output/pdf/paths.pdf) has exponent $136000/28003$
+was sent as [vfmhq3](SUBMISSION.md) as a supplement to
+[the affine theorem](output/pdf/metrics.pdf), receipt 78fsg2. The latest
+[general bound](output/pdf/paths.pdf) was sent as cdvk4f and has exponent $136000/28003$
 up to logarithms. The general threshold of Erdős 827 is still open.
 The [submission log](SUBMISSION.md) distinguishes results submitted
 for review from the findings still under investigation.

@@ -1,5 +1,41 @@
 # Erdős Problem a Day submission log
 
+## Projective images and exceptional degrees · vfmhq3
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**vfmhq3** on 21 December 2026 in the queue. This is a partial supplement
+to 78fsg2. The indicated path if published is `/submission/vfmhq3`.
+Signed Fahd Afwallah with permission to publish. The private email
+field is omitted. All 71 files matched the public archive at
+[the submitted revision](https://github.com/srfahd/erdos-827/tree/a3fbf275453c58d7549feec85f7878d059ec741d).
+The three latest PDFs were rebuilt byte for byte from the public archive.
+
+### Submitted text
+
+**Erdős 827 — projective images and exceptional degrees**
+
+Please include these two supplements with the affine-class note 78fsg2. They are partial results. The unrestricted Euclidean threshold is still open.
+
+For any fixed set of $n\ge C k^2$ points in the real projective plane with no three collinear, at most $O(k^{20})$ projective transformations up to target similarities give a finite image in general position without a rainbow $k$-subset. A rainbow subset has all its unordered triangle circumradii distinct. The image under the identity has not been ruled out as an exception.
+
+The first supplement uses the inverse circular points in a four-dimensional parameter space. It proves an avoidance lemma on curves with moving line at infinity, using poles of squared radii and residual intersections when a pole cancels. In degree three it uses the real cubic group law. Four proper cuts bound the exceptional parameter count and give an algebraic certificate of degree at most $39366$ over the coordinates of at most 24 input points. Section 6 includes related counts for problem 831.
+
+The second supplement strengthens the affine metric restriction. For $n\ge C k^2$ the two ratios of an exceptional positive metric have joint degree at most six over the field of ALL the input point coordinates. The earlier bound over the field of at most twelve points is still nine. The proof uses the rank-two representation of comparison cubics as symmetric matrices and the geometry of the rank locus in a plane of such matrices.
+
+The first link combines both supplements. The second is the affine lemma they use. From the linked revision, run `uv run --with sympy==1.14.0 python -B experiments/images.py` for exact checks of pullback, residual intersections on a cubic and the matrix identities. The proofs are in the manuscripts.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the argument, searched the literature and GitHub, ran exact finite checks and performed adversarial reviews. Fahd Afwallah commissioned the work. No human peer review or formal verification is claimed.
+
+### Links submitted
+
+* [images.pdf](https://github.com/srfahd/erdos-827/blob/a3fbf275453c58d7549feec85f7878d059ec741d/output/pdf/images.pdf)
+* [metrics.pdf](https://github.com/srfahd/erdos-827/blob/a3fbf275453c58d7549feec85f7878d059ec741d/output/pdf/metrics.pdf)
+* [projective.md](https://github.com/srfahd/erdos-827/blob/a3fbf275453c58d7549feec85f7878d059ec741d/projective.md)
+* [degrees.md](https://github.com/srfahd/erdos-827/blob/a3fbf275453c58d7549feec85f7878d059ec741d/degrees.md)
+* [images.py](https://github.com/srfahd/erdos-827/blob/a3fbf275453c58d7549feec85f7878d059ec741d/experiments/images.py)
+
 ## Distinct circumradii in an affine class · 78fsg2
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
