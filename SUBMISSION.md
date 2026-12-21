@@ -1,5 +1,52 @@
 # Erdős Problem a Day submission log
 
+## Shared groups and projection estimates · 7t9a73
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**7t9a73** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/7t9a73`. We requested grouping with k49w3m, mjwfs3 and yud68a.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 168 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4).
+
+### Submitted text
+
+**Erdős 827 — shared radii and a power improvement under a ball mass bound**
+
+Please group these two partial results with k49w3m and the earlier upper-bound work in mjwfs3 and yud68a. The new papers are shared.pdf and tubes.pdf. Both use the nested partition argument, with the second also using the selection step of pivots.pdf, the one-scale estimate in displacement.pdf and Ren's Theorem 1.13. The exploratory notes in the repository are outside this submission.
+
+Let $P$ consist of $n$ points in the Euclidean plane, no three collinear and no four concyclic. Write $\alpha(P)$ for the maximum size of a subset with all triangle circumradii distinct. Problem 827 asks for the least size $n_k$ guaranteeing $\alpha(P)\ge k$. Neither the exact threshold nor its unrestricted asymptotic order is settled here.
+
+**Selection in the disk.** For any fixed $C,\tau>0$, suppose $P$ is in the unit disk and every ball of radius $n^{-0.43}\le r\le 1$ contains at most $C n r^\tau$ points. Then for some $\epsilon=\epsilon(C,\tau)>0$,
+$$\alpha(P)\gg n^{(212/205+\epsilon)/5}.$$
+This improves by a power on our general lower bound for $\alpha(P)$ in nested.pdf, without a lower bound on pair distances or on distances to circles. The gain is existential. Theorem 1 of displacement.pdf previously gave an explicit improvement under a one-scale pair-count condition requiring much stronger dispersion for small $\tau$. The theorem of tubes.pdf also allows projective changes of the paraboloid lift under its stated conditions. Radii are always evaluated in the original plane. Section 8 gives examples on which no bounded projective chart satisfies the ball condition on a large subset.
+
+**Unconditional energy estimates.** Write $E$ for the sum of squared radius multiplicities, $\gamma=212/205$ and $e=6-\gamma$. Up to polylogarithms, on any $T$ triangles
+$$E\lesssim n^e(T/n^3)^{43/205}.$$
+This gives moment bounds up to $367/162$ and at most $n^3\min(1,(L/n^\gamma)^{205/367})$ triangles up to polylogarithms on any $L$ radii. For $n$ anchors and $q\ge n$ pivots, (6) in shared.pdf bounds the mean energy with a pivot fixed by $n^{e-2}\min(q/n,n^{11/5})^{-90/205}$ up to polylogarithms. One consequence for $m\le n^{11/16}$ arbitrary groups of size $O(n/m)$ is that if each radius occurs on at most $D$ group triples, then $E\lesssim n^e D/m^{493/205}$.
+
+**Method.** The proof of the pinned bound tracks the richness of a comparison curve among the anchors separately from its richness among the pivots. For the disk theorem we regularize the populations of dyadic cubes and use a finite consequence of Kevin Ren's radial projection theorem twice. To handle points arbitrarily close to a common circle, we extract successive classes using thinnest slabs. After fixing the last pivot and two earlier classes we can change coordinates to control the projections for eligible pairs. The radius equation becomes a nonzero quadratic on lines in a planar chart. When its gradient is small, a fixed row of its matrix gives a linear substitute. This bounds the number of supporting group pairs per pivot and radius. The exponent needed in this bound is strictly greater than $122/205$ as a fraction of the grouping dimension.
+
+**Checks.** Run "python3 -B experiments/shared.py" and "python3 -B experiments/tubes.py". They verify exponent margins, 72 nonempty finite tests with 24 distinct partitions and exact lift, line and derivative identities on 560 triangles in each of two charts. Adversarial AI reviews led to explicit wall-free bisections, padding and a clarification that passing pairs are recorded separately at each pivot before any deletions by other pivots. All 168 tracked files matched the public archive at the linked revision, all 30 PDFs rebuilt byte for byte and the regression suite passed there. These checks are separate from mathematical proof and human review.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [shared.pdf](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/output/pdf/shared.pdf)
+* [tubes.pdf](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/output/pdf/tubes.pdf)
+* [shared.md](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/shared.md)
+* [tubes.md](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/tubes.md)
+* [shared.py](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/experiments/shared.py)
+* [tubes.py](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/experiments/tubes.py)
+* [nested.pdf](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/output/pdf/nested.pdf)
+* [pivots.pdf](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/output/pdf/pivots.pdf)
+* [displacement.pdf](https://github.com/srfahd/erdos-827/blob/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4/output/pdf/displacement.pdf)
+* [Ren, Theorem 1.13](https://arxiv.org/pdf/2309.04097v1#page=5)
+
 ## Three arrays and displacement grids · k49w3m
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

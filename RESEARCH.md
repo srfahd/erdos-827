@@ -72,6 +72,14 @@ all 159 tracked files matched the public archive. All 28 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+[Shared groups and projection estimates, 7t9a73](SUBMISSION.md) were
+submitted as one partial result on 21 December 2026. We requested
+grouping with k49w3m, mjwfs3 and yud68a. The form and email confirmed
+queue placement. At [5442de1](https://github.com/srfahd/erdos-827/tree/5442de1538ef5b92768d4b3fd0be91ac4ad7f7f4)
+all 168 tracked files matched the public archive. All 30 PDFs
+rebuilt byte for byte and the regression suite passed there.
+There is no verdict on this submission yet.
+
 ## Shared groups and two projections · 21 December 2026
 
 [Shared groups](shared.md) · [PDF](output/pdf/shared.pdf) · [Exact tests](experiments/shared.py)
@@ -83,10 +91,13 @@ lower bounds at the top are unchanged. Rechecked the
 [catalogue](https://erdosproblemaday.com/problem/827), the
 [community database](https://github.com/teorth/erdosproblems)
 and GitHub commits with “circumradii” and “erdos” or “projection”
-outside this repository. The relevant results included prior work
-in [open-math-agents](https://github.com/lefttosolve2/open-math-agents/commit/958ed085e8f50aafd1263542330d4aeeff7bee51),
+outside this repository. Of the apparent matches, the change in
+[open-math-agents](https://github.com/lefttosolve2/open-math-agents/commit/958ed085e8f50aafd1263542330d4aeeff7bee51)
+concerns problem 89. Those in
 [formal-conjectures](https://github.com/google-deepmind/formal-conjectures/commit/477aa813a552b697c2643eaec02bcf46c18aa402)
-and [sallerk's notes](https://github.com/sallerk/erdos-notes/commit/f3bcf27b9ca521e56783728319f6e395d8eb4dbf).
+and [sallerk's notes](https://github.com/sallerk/erdos-notes/commit/f3bcf27b9ca521e56783728319f6e395d8eb4dbf)
+are on problem 831. The [Lean gallery audit](https://github.com/rjwalters/lean-genius/commit/a8995f604abe5b51db765a8f7992b25386829ea0)
+records two axioms in its entry on 827, including the previous bound.
 The underlying cube and shell constructions are discussed below.
 No full solution surfaced. This does not certify priority.
 
