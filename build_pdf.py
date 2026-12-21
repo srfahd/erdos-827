@@ -67,3 +67,5 @@ if __name__ == "__main__":
     build(SOURCES, TITLE, "circumradii.pdf")
     build(("curves.md",), "Points on an algebraic curve", "curves.pdf")
     build(("reconstruction.md",), "Reconstructing counterexamples", "reconstruction.pdf")
+    build(("exchange.md",), "Reconstruction by a single exchange", "exchange.pdf")
+    build(("filter.md",), "Counting possible extensions", "filter.pdf")

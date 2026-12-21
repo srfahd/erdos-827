@@ -8,6 +8,7 @@ inputs. These do not generate the full list of realizable tables.
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import combinations
+from math import prod
 
 if __package__:
     from . import cube, table
@@ -28,6 +29,10 @@ class Search:
             raise ValueError("k must be nonnegative")
         duplicates = {e ^ (e & -e) for e in t.forbidden if e.bit_count() == 2}
         self.slots = tuple(x for x in t.slots if x not in duplicates)
+        self.weights = {x: 1 for x in self.slots}
+        for e in t.forbidden:
+            if e.bit_count() == 2 and (e & -e) in self.weights:
+                self.weights[e & -e] += 1
         self.forbidden = t.forbidden
         self.six = tuple(e for e in t.conflicts if e.bit_count() == 6)
         self.k = k
@@ -46,6 +51,11 @@ class Search:
             return True
         chosen = (x for x in self.slots if x & mask)
         return all(self.has_conflict(sum(s)) for s in combinations(chosen, self.k))
+
+    def coefficient(self, j):
+        """Count original slot choices after restoring coincidence multiplicities."""
+        return sum(prod(w for x, w in self.weights.items() if mask & x)
+                   for mask in self.bad_sets(j))
 
     def minimum(self, h):
         """Minimum number of distinct six-point supports, or None if infeasible."""
@@ -90,6 +100,18 @@ class Search:
         if j not in self.levels:
             self.levels[j] = frozenset(mask for mask in self.proposals(j) if self.is_bad(mask))
         return self.levels[j]
+
+
+def sum_until_zero(tables, k, cutoff):
+    """Return the sum's coefficients through its first zero (inclusive if found)."""
+    searches = [Search(t, k) for t in tables]
+    result = []
+    for j in range(cutoff + 1):
+        count = sum(search.coefficient(j) for search in searches)
+        result.append(count)
+        if count == 0:
+            break
+    return tuple(result)
 
 
 def compare(t, k, slots=None):
@@ -137,6 +159,15 @@ def main():
     for k in (4, 8, 9):
         counts = compare(toy, k, toy.slots[:9] + toy.slots[11:])
         print(f"Coincidence table, k={k}, counts match brute force:", counts)
+    # Use a table with all alias substitutions, as in the actual decoder.
+    aliases = table.Table(range(7), [(0, 1), (0, 2), (1, 2)],
+                          [(x, 3, 4, 5) for x in range(3)])
+    for k in (4, 5, 6):
+        direct = table.coefficients(aliases, k)
+        pair = sum_until_zero([aliases, aliases], k, 8)
+        cube.check(pair == tuple(2*c for c in direct[:direct.index(0)+1]),
+                   "Weighted restoration failed")
+    print("All weighted coefficients agree with direct slot counts.")
     counts = compare(table.cube_table(), 7)
     cube.check(counts[12] == 40 and counts[13] == 0, "Cube counts changed")
     print("Projected cube, k=7, counts match brute force:", counts)

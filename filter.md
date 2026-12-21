@@ -28,8 +28,8 @@ We do not know the optimal growth rate of $n_k$.
 The main estimate is about possible additions to $P$. Let $X$ consist of
 $q$ points, either $X=P$, or disjoint from $P$ with each $P\cup\{x\}$
 in general position. **There is no joint general position assumption
-on the new points.** Count pairs of triangles $xab,cde$ of equal
-circumradius with $x\in X$ and the other five points in $P$. When
+on the new points.** Count ordered pairs of ordered triangles $xab,cde$ of equal
+circumradius with $x\in X$ and the other five entries in $P$. The two triangles may overlap or coincide. When
 $n\le q\le n^{101/100}$ the count is
 
 $$
@@ -43,9 +43,9 @@ collinear and concyclic subsets.
 
 ## 1. Two list estimates
 
-For a list of $L$ positive radii write $T_X(L)$ for the number of
+For a list of $L$ distinct positive radii write $T_X(L)$ for the number of
 ordered triples $xab$ of distinct points, $x\in X$, $a,b\in P$,
-whose radii belong to that list. Put $T=T_P$. We prove, uniformly,
+whose radii belong to that list. Put $T=T_P$. We prove, uniformly for $n\le q\le n^{101/100}$,
 
 $$
 \begin{aligned}

@@ -8,9 +8,10 @@ from itertools import combinations, permutations
 from math import prod
 
 if __package__:
-    from . import cube, hermite, radical, sharp, table
+    from . import cube, filtering, hermite, radical, sharp, table
 else:
     import cube
+    import filtering
     import hermite
     import radical
     import sharp
@@ -167,10 +168,10 @@ def threshold(k):
     ctx = hermite.ring(2*b*L)
     values = iter(ctx.gens())
     blocks = [[(next(values), next(values), 1) for _ in range(b)] for _ in range(L)]
-    result = table.first_missing(generate(ctx, blocks), k, U)
-    if result is None:
+    counts = filtering.sum_until_zero(generate(ctx, blocks), k, U)
+    if counts[-1]:
         raise ArithmeticError("No stopping size within proven cutoff")
-    return result
+    return len(counts)-1
 
 
 def main():
@@ -183,6 +184,8 @@ def main():
     blocks = [fixed[i:i+2] for i in range(0, 6, 2)]
     rows = list(generate(ctx, blocks))
     check(len(rows) == 1 and len(rows[0].conflicts) == 3, "Wrong conflict supports")
+    check(filtering.sum_until_zero(rows, 5, 7) == table.coefficients(rows[0], 5)+(0,),
+          "Filtered coefficient mismatch")
     check(table.first_missing(rows, 5, 7) == 7, "Wrong restricted threshold")
     check(table.inclusion_exclusion(rows[0], 5) == table.coefficients(rows[0], 5),
           "Coefficient mismatch")
