@@ -106,3 +106,4 @@ if __name__ == "__main__":
     build(("moments.md",), "Fourth moments for distinct circumradii", "moments.pdf")
     build(("pivots.md",), "Rich comparisons and distinct circumradii", "pivots.pdf")
     build(("definable.md",), "Distinct circumradii on definable curves", "definable.pdf")
+    build(("arrays.md",), "Circumradii in three arrays and in group tables", "arrays.pdf")
