@@ -1,5 +1,58 @@
 # Priority check and corrections · 21 December 2026
 
+## A further submission and independent checks
+
+[Fernando Moreno Ruiz's yq6v7j](https://erdosproblemaday.com/submission/yq6v7j)
+is a partial submission. We read the
+[main source](https://github.com/f3rnandomoreno/erdos-827-distinct-circumradii/blob/1cb87c4ea5cb0612ab1cfc87f582593e088e9c3c/circumradii.tex)
+and [finite supplement](https://github.com/f3rnandomoreno/erdos-827-distinct-circumradii/blob/1cb87c4ea5cb0612ab1cfc87f582593e088e9c3c/finite.tex)
+at the fixed commit. The following checks are independent of his
+programs. We did not run code from that repository.
+
+* In the shell proof the expected sum of the ball kernel and the
+  short-vector indicator over nonzero lattice vectors tends to
+  $1+1/d$. A forbidden short vector costs at least two with its
+  negative. Translation averaging then gives at least the shell
+  volume. This short argument works with any nonnegative continuous
+  compactly supported kernel of integral one. We use it with credit
+  in [the projection note](projection.md) §3.
+* For his radial coordinate the uniform ball shift has limiting
+  normal law of mean $a/2$ and variance $a$. The dual test against
+  the reflected density has integral $e^{-a/4}/(2\sqrt{\pi a})$,
+  from completing the square. The size coefficient is
+  $a^{3/2}e^{-a/4}/(8\sqrt\pi)$, maximized at $a=6$. This gives
+  the same $0.23127049\ldots$ as [our radial calculation](radial.md).
+  The claimed selection bound on a fixed-degree support and the
+  bounds for $6\le k\le10$ are consistent with our earlier
+  [arithmetic](arithmetic.md) and [hyperbola](hyperbola.md) notes.
+  Neither settles the unrestricted threshold. We do not rely on
+  his curve proof, the seven-point parabola certificate or the
+  conditional application of problem 104.
+* We independently verified his **$n_{16}\ge57$** using
+  [a separate exact search](experiments/moreno.py). The 56 columns
+  after applying the indicated projection have 27,720 noncollinear
+  triples and 367,290 nonconcyclic quadruples. The 1,540 pair sums
+  have 883 different values and give 2,268 parallelograms. Every
+  equality of projected pair sums lifts to the original vectors.
+  Thus permutation of the eight indices preserves the whole relation.
+* In a hypothetical Sidon 16-set one sign occurs at least eight
+  times. Make it positive and view these positive vectors as edges
+  on eight indices. Give index zero maximum degree $d$, label its
+  neighbors $1,\ldots,d$, then sort by decreasing degree within the
+  two groups. Every graph has such a labeling. The search enumerates
+  all possible remaining positive edges with this ordering and
+  distinct sums. For each of the 1,958 surviving positive selections
+  it tries every feasible extension by negatives, pruning a vertex
+  as soon as it would repeat a sum. None reaches 16. The same code
+  finds 15 points whose 455 squared circumradii are all distinct.
+  Thus 15 is the maximum for this particular projection.
+* Our other new input comes from
+  [OpenAI, Ten Advances, chapters 1–2](https://cdn.openai.com/pdf/ten-proofs-oai.pdf).
+  We use the residual Gram identity in the spherical-code proof
+  and a Fourier concentration inequality. The projection note
+  specifies the pages, equations and hypotheses. These are external
+  mathematical inputs. We did not reprove the full chapters.
+
 ## Lower bound already established
 
 The lower bound in the first version of our note is prior work by
