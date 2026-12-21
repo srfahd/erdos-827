@@ -50,6 +50,11 @@ def page_furniture(width, height, index, pages, title):
 
 def build(sources, title, filename):
     sections = [typeset(s) for s in sources]
+    if filename == "hyperbola.pdf":
+        for num in (3, 4, 5, 6):
+            marker = f"== {num}. "
+            sections[0] = sections[0].replace(marker, "#pagebreak(weak: true)\n" + marker)
+        sections[0] = "#set text(size: 10.85pt)\n" + sections[0]
     body = STYLE + "\n#pagebreak(weak: true)\n".join(sections)
     pdf = PdfReader(BytesIO(typst.compile(body.encode(), timestamp=1797811200)))
     output = PdfWriter(clone_from=pdf)
@@ -69,3 +74,4 @@ if __name__ == "__main__":
     build(("reconstruction.md",), "Reconstructing counterexamples", "reconstruction.pdf")
     build(("exchange.md",), "Reconstruction by a single exchange", "exchange.pdf")
     build(("filter.md",), "Counting possible extensions", "filter.pdf")
+    build(("hyperbola.md",), "Repeated circumradii on a hyperbola", "hyperbola.pdf")
