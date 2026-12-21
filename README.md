@@ -10,6 +10,8 @@ means no three collinear and no four concyclic.
 
 ## Quadratic threshold outside finitely many affine images
 
+[Submission 78fsg2](SUBMISSION.md) is in the queue for review.
+
 [**Five-page paper**](output/pdf/metrics.pdf) · [Proof](metrics.md) · [Exact checks](experiments/metrics.py)
 
 Fix any planar point pattern with no three collinear and vary its

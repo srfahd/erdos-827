@@ -3,7 +3,8 @@
 ## Current status
 
 A [quadratic bound in each affine class](output/pdf/metrics.pdf)
-has passed internal adversarial review. It applies outside a finite
+was submitted as [78fsg2](SUBMISSION.md) after internal adversarial
+review. It applies outside a finite
 list of metrics in each class. The unrestricted problem is still open.
 The general [upper bound](output/pdf/paths.pdf) was sent as
 [cdvk4f](SUBMISSION.md), including two supplements to the earlier
