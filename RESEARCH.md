@@ -33,6 +33,13 @@ general threshold.
 
 ## Current result
 
+The [consolidated bounds](#consolidated-upper-and-evaluation-bounds)
+replace the arbitrary power loss in the upper bound by a fixed
+logarithmic factor and reduce the cost of the general formula.
+See [filter.md](filter.md) and [exchange.md](exchange.md).
+
+### Earlier submissions
+
 The [arithmetic reduction](#reconstruction-and-the-general-determination-problem)
 and [reference code](experiments/threshold.py) are the current work on
 determining the entire sequence. The quantitative results below remain
@@ -383,4 +390,66 @@ Three candidates are now under investigation.
 
 Next step: check these proofs separately, including the geometric
 exceptions and the actual cost of testing a negative instance.
+
+
+### Consolidated upper and evaluation bounds
+
+[Single exchange](exchange.md) and [counting possible extensions](filter.md)
+now contain the arguments. Write $\kappa\ge1$ for any fixed valid
+logarithmic exponent in [Sharir–Zahl, Lemma 3.1](https://arxiv.org/pdf/1604.07877#page=14)
+for degree six. For
+
+$$
+K=k^{34/7}(\log(2k))^{(9\kappa-34)/35}
+$$
+
+the threshold satisfies $n_k=O(K)$, with an $\exp(O(K))$-bit-operation
+evaluation. This saves the extra $\log k$ in the exponent one would
+incur from testing arbitrary subsets of polynomially many slots at
+that upper bound. The mixed estimate allows $q$ candidate pivots among
+which collinear triples and concyclic quadruples can occur. The gain
+$(q/n)^{15/68}$ over scaling the energy linearly is essential to filtering
+the tables. A direct application of the old theorem to their union would
+assume joint general position. The new partition avoids this assumption.
+The diagonal estimate retains the actual list count, and matching the two
+decreasing lists removes a harmonic sum.
+
+**Internal reviews.** Separate reviewers received the exchange proof,
+the mixed incidence proof and the counting algorithm without the
+authors' verdict. Their objections and changes were as follows.
+
+* Padded or coincident anchors can give an identically zero product.
+  The final construction explicitly disables invalid anchor inputs,
+  zero equations and pairs using either. A rectangular hyperbola with
+  two opposite anchors requires choosing one of them for removal. In
+  the negative control of [exchange.py](experiments/exchange.py)
+  a different removal repeats the same hyperbola.
+* The mixed estimate requires $n\le q\le n^{1.01}$. Without the upper
+  restriction, many individual additions on a circle through two anchors
+  would violate the second list bound. The theorem and the list estimates
+  specify this range. A reviewer simplified the circular-component
+  argument using the sine rule and continuity, including tangencies.
+* The independent review of the transfer checked
+  [Lefmann, Theorem 2](https://www.tu-chemnitz.de/informatik/ThIS/downloads/publications/lefmann_no_three_submitted.pdf#page=5)
+  and the small-degree case. The recursion enumerates all sizes, including
+  failed searches. Removing duplicate slots can change coefficients.
+  Weighting each output by its numbers of copies restores them.
+  Filtering by a block index would break heredity and is disabled in this
+  version.
+
+No mathematical objection remained in these reviews. The exact checks,
+including the 37-point test in [the prior art record](PRIOR-ART.md),
+are documented in the README. A positive degree filter was tested on a
+small core, separately from the full recursion. No new numerical threshold
+has been calculated. The earlier arithmetic approach on GitHub remains
+relevant to the scope of any claim to have determined the sequence.
+
+**Next step.** The range between the lattice construction and $O(K)$
+remains wide. A route to a smaller main power is to improve the local
+incidence bound in the dual partition when $M$ sextics inside one cell
+meet about $M^{5/4}$ pivots. There the two terms in the weak bound balance.
+Removing a logarithm alone cannot improve the power. Test whether the
+sextics in such a cell, all from bases paired in the original endpoint
+partition, have fewer lenses than general plane curves. The new
+pseudo-circle result does not by itself establish this.
 

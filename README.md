@@ -8,6 +8,53 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+## Current results
+
+[**Counting possible extensions**](output/pdf/filter.pdf) · [**Single exchange**](output/pdf/exchange.pdf) · [Proof of the bounds](filter.md) · [Proof of the reconstruction](exchange.md)
+
+The new notes reduce the input to a single round of intersections from
+at most $2(k-1)$ anchors. They also give an upper bound and an exact
+evaluation algorithm on a common scale. Set
+
+$$
+K=k^{34/7}(\log(2k))^{(9\kappa-34)/35},
+$$
+
+where $\kappa\ge1$ is any fixed logarithmic exponent valid in
+[Sharir–Zahl, Lemma 3.1](https://arxiv.org/pdf/1604.07877#page=14)
+for degree six. We obtain $n_k=O(K)$ and a cost of $\exp(O(K))$ bit
+operations to compute $n_k$. The numerical value of $\kappa$ is not
+specified in the lemma. The algorithm uses no such constant as input.
+The upper bound has improved from an arbitrary power loss to a
+polylogarithmic loss. The main exponent remains $34/7$.
+
+The proof bounds simultaneous collisions between an anchor set and
+potential additions, even when the new points fail general position
+among themselves. This lets the algorithm exclude points with too few
+conflicts and enumerate all remaining choices recursively. The argument
+also gives $h(n)\gg n^{35/34}(\log(2n))^{-9\kappa/34}$ for
+[problem 831](https://www.erdosproblems.com/831).
+
+~~~sh
+python3 -B experiments/mixed.py
+python3 -B experiments/filtering.py
+python3 -B experiments/prior37.py
+uv run --with sympy==1.14.0 python -B experiments/exchange.py
+~~~
+
+* The power calculations use rational arithmetic. The filter agrees with
+  brute force on every size in the four-cube and in small synthetic
+  tables. An independent nine-point example exercises positive cutoffs
+  directly. The recursive split first allows a positive cutoff at size 44.
+* The exchange check tests 23 maximum rainbow sets across two examples,
+  including a choice of removed anchor that would repeat the same
+  hyperbola. It uses rational intersection points. It does not construct
+  all the possible sextic components.
+* The 37-point test concerns [an external claim about an intermediate bound](PRIOR-ART.md#follow-up-searches-and-independent-37-point-check).
+* The reference function uses the original circle tables with the new
+  recursive filter. The complexity theorem allows either family of tables.
+
+
 ## Exact reconstruction and finite formula
 
 [Read the nine-page paper](output/pdf/reconstruction.pdf) · [Markdown proof](reconstruction.md) · [Reference code](experiments/threshold.py)
@@ -78,7 +125,7 @@ one variable and can take substantial time.
 ## Quantitative bounds for the original problem
 
 
-The incidence note gives, for every
+Before the logarithmic refinement above, the incidence note gave, for every
 $\varepsilon>0$ and all sufficiently large $k$,
 
 $$
@@ -149,7 +196,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 

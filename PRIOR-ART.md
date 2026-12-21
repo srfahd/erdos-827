@@ -95,3 +95,37 @@ for scope without adopting their proofs.
 This search cannot rule out other work. It also illustrates why a repository
 description, a search snippet or a formalization label alone is insufficient
 evidence of an asymptotic theorem.
+
+## Follow-up searches and independent 37-point check
+
+A further search for “Erdos827.erdos_827”, “circumradii” with “rainbow”,
+and “circumradii” with “34/7” led to four other kinds of records.
+
+* [Open Math Agents, issue 279043](https://github.com/lefttosolve2/open-math-agents/issues/279043)
+  refutes a proposed intermediate counting bound for $k=5$.
+  [The independent check](experiments/prior37.py) scales the 37 rational
+  points to integers. It checks every triple, every four-point determinant,
+  and every five-set containing one of the four designated opposite
+  pairs. Exactly 25,982 such sets have a repetition, exceeding 21,978.
+  The parameters 2 through 6 themselves give ten different radii.
+  This separates the failed intermediate lemma from the threshold
+  question. We did not rely on the issue's report of a local Lean proof.
+* [Formal Conjectures, issue 9178](https://github.com/google-deepmind/formal-conjectures/issues/9178)
+  is expressly about rectangular hyperbolas. We did not use its claimed
+  sharp threshold as a premise.
+* [The conflict transform](https://github.com/morluto/jacobian/issues/2493)
+  and [the inversion transform](https://github.com/morluto/jacobian/issues/2110)
+  describe useful operations. The first is precisely the familiar union
+  of equally coloured triples. For the second, translating the pivot to
+  zero transforms a circle $|z|^2=2c\cdot z$ by $w=z/|z|^2$ to the line
+  $2c\cdot w=1$, at distance $1/(2|c|)$ from zero.
+* [The bounded research task](https://github.com/grandchallenge/MATH-PROGRAMME/issues/2098)
+  is a problem brief. We found no proof of the required general estimate
+  there.
+
+The choice of a polylogarithmic factor in the new paper uses exactly the
+weak bound of [Sharir–Zahl, Lemma 3.1](https://arxiv.org/pdf/1604.07877#page=14).
+[The newer planar division result, Theorem 1.6](https://arxiv.org/pdf/2612.07619)
+concerns pseudo-circles or pseudo-parabolas. We have no proof of its
+two-intersection hypothesis for arbitrary comparison sextics.
+
