@@ -120,3 +120,4 @@ if __name__ == "__main__":
     build(("gradient.md",), "Distinct circumradii on hierarchies with arbitrary scale gaps", "gradient.pdf")
     build(("height.md",), "Can rounding a convex height recover the whole ball?", "height.pdf")
     build(("transverse.md",), "Three nonlinear projections and distinct circumradii", "transverse.pdf")
+    build(("boxes.md",), "A restriction on the scales of near-extremal circumradius sets", "boxes.pdf")
