@@ -15,11 +15,24 @@ all 116 tracked files matched the public archive, all 19 PDFs rebuilt
 byte for byte and the regression suite passed from the extracted
 archive. The two new notes are independent of the moving path proof.
 
-**Next step.** The repeated motion proof still stalls at mass $N/D$
-in a single endpoint plane. Separate parameters controlling the
-position and direction of the two endpoints, and try to bound a
-single obstructed endpoint against a second one that still admits
-balanced paths.
+The [structural addendum j5hw7v](SUBMISSION.md) was also acknowledged
+by the form and email. At [aac41e8](https://github.com/srfahd/erdos-827/tree/aac41e8993444dc5dc45d0bf476c366e7bbe97b5)
+all 119 tracked files matched the public archive. All 20 PDFs were
+reproduced byte for byte and the new rational test passed from that
+archive. Neither acknowledgment is a mathematical verdict.
+
+**Next step.** The [one-sided calculation](notes/one-sided.md)
+suggests that the failure of both endpoint assignments can be
+handled by discarding a small family of triangles before applying
+Cauchy–Schwarz. The open case is a concentrated first endpoint
+list at mass $N/D$ and a second list still admitting a balanced
+assignment. Try bounding the number of second-list histories
+through a fixed anchor that are compatible with prescribed first
+cells and pivot tests. Simply classifying a whole fine cell as
+obstructed is insufficient, since it can also support successful
+paths. The [partition calculations](notes/partitions.md) record
+a different conditional approach which fails the exponent test.
+Neither exploratory note is part of the submitted proofs.
 
 ## Products of circumradius comparisons · 21 December 2026
 

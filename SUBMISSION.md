@@ -1,5 +1,41 @@
 # Erdős Problem a Day submission log
 
+## Structural addendum · j5hw7v
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**j5hw7v** for problem 827 on 21 December 2026 in the queue.
+The confirmation email gave the same reference. The indicated path
+if published is `/submission/j5hw7v`. Sent as a partial addendum
+to jdydaa, signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 119 tracked files matched
+the public archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/aac41e8993444dc5dc45d0bf476c366e7bbe97b5).
+All 20 PDFs rebuilt byte for byte and the new exact check passed
+from the archive.
+
+### Submitted text
+
+**Erdős 827 — a structural addendum on repeated circumradii**
+
+This independent addendum to jdydaa concerns the unrestricted plane. It gives a forbidden configuration for the ties left after deleting a particular class of comparisons. It does not improve the general threshold exponent or claim a solution of 827. It may be grouped with jdydaa.
+
+Let $P$ have no three collinear and no four concyclic. On three copies of $P^2$, make $(p_i,q_i)_{i=1}^3$ an edge if the two genuine triangles on the $p_i$ and on the $q_i$ have equal circumradii but no side length in common. This relation contains no complete tripartite $K_{s,s,s}$ for an absolute $s$. In contrast, grouping the last two parts as one allows arbitrarily large complete bipartite graphs even on disjoint triangles.
+
+The main step is the product theorem in §§1–4. An identity of circumradii on three independent real algebraic curve correspondences, with nonlinear noncircular projections, is induced by a common isometry, allowing independent half-turns on a single rectangular hyperbola. In the latter case at least two signs agree. Section 9 passes to finite sets by lifting the three lists to monomial vectors and interpolating local arcs on the resulting algebraic sets.
+
+Section 8 constructs the bipartite obstruction using two noncongruent hyperbolas. A sign choice makes the squared base lengths differ by ten. Section 10 bounds the numbers of common-side-length ties with four, five and six vertices by $O(n^3),O(n^{7/2}),O(n^4)$ respectively. Sampling can avoid all those ties on $\gg n^{1/3}$ points. Other ties can still occur.
+
+The exact check runs with "uv run --with sympy==1.14.0 python -B experiments/rigidity.py". It verifies a 48-point rational realization with 64 residual equalities, testing general position on every triple and quadruple. The infinite family and the forbidden-product theorem use the proof. The public archive matched the checkout and all 20 PDFs rebuilt byte for byte.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [rigidity.pdf](https://github.com/srfahd/erdos-827/blob/aac41e8993444dc5dc45d0bf476c366e7bbe97b5/output/pdf/rigidity.pdf)
+* [rigidity.md](https://github.com/srfahd/erdos-827/blob/aac41e8993444dc5dc45d0bf476c366e7bbe97b5/rigidity.md)
+* [rigidity.py](https://github.com/srfahd/erdos-827/blob/aac41e8993444dc5dc45d0bf476c366e7bbe97b5/experiments/rigidity.py)
+
 ## Angular lower bound and close triples · jdydaa
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
