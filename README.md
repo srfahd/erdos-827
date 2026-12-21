@@ -8,7 +8,42 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-## Current results
+## Lower bounds on one rectangular hyperbola
+
+[**Read the six-page paper**](output/pdf/hyperbola.pdf) · [Proof and certificates](hyperbola.md) · [Reproduction guide](experiments/SCAN.md)
+
+Write $H_k$ for the least size forcing a rainbow $k$-set on $xy=1$.
+For every $k\ge5$ we get
+
+$$
+n_k\ge H_k\ge 1+2\max\left\{
+\left\lfloor\frac{12(k-1)}7\right\rfloor,
+\left\lfloor\frac{11(k-2)}6\right\rfloor\right\}.
+$$
+
+| $k$ | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Lower bound | 13 | 17 | 21 | 25 | 27 | 31 | 35 |
+
+On one branch **eight** is the largest size for which a fixed radius
+can occur at least twice in every six-set. With multiple radii the
+threshold remains open. The first construction uses seven explicitly
+certified blocks. The second keeps the same radius across arbitrarily
+many blocks. The [five-point precedent and the analytic method](PRIOR-ART.md#finite-configurations-and-prescribed-radii)
+are due to previous work. The known planar lower bound is stronger
+asymptotically.
+
+~~~sh
+python3 -B experiments/witnesses.py
+python3 -B experiments/common.py
+python3 -B experiments/nine.py
+~~~
+
+These checks require only Python 3.10 or later. They verify the
+rational data and finite combinatorics in the paper. The [CUDA and
+CPU searches](experiments/SCAN.md) are separate discovery experiments.
+
+## Upper bounds and reconstruction
 
 The [consolidated submission hw549x](SUBMISSION.md) is in the review
 queue. The site has not yet issued a verdict.
@@ -204,7 +239,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 

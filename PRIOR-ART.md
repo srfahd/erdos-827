@@ -128,3 +128,39 @@ weak bound of [Sharir–Zahl, Lemma 3.1](https://arxiv.org/pdf/1604.07877#page=1
 [The newer planar division result, Theorem 1.6](https://arxiv.org/pdf/2612.07619)
 concerns pseudo-circles or pseudo-parabolas. We have no proof of its
 two-intersection hypothesis for arbitrary comparison sextics.
+
+## Finite configurations and prescribed radii
+
+* [The tracker](https://erdosproblemaday.com/problem/827) lists a
+  [12 December submission on a parabola](https://erdosproblemaday.com/submission/rpcxqa).
+  The unrestricted threshold is a different question.
+* [Atreides-coder's project](https://github.com/Atreides-coder/erdos827-hyperbola)
+  records the twelve-point example and both announcements for the
+  sharp value on the hyperbola. The
+  [Palomar entry](https://delphi.science/r/palomar/PALOMAR-2026-12-04-000003)
+  concerns five points. We use no external Lean result to prove the
+  lower bound. Adding generic opposite pairs to their example already
+  gives $H_k\ge2k+3$, including $H_6\ge15$. We do not claim these
+  consequences as improvements.
+* [Zi Ye and Weiqi Tao](https://doi.org/10.5281/zenodo.25382661),
+  [Proposition 6.1, pp. 14–15](https://zenodo.org/records/25382661/files/Ye_Tao_Erdos827_EN.pdf#page=14),
+  use hyperbolic functions, a quadratic limit, the implicit function
+  theorem and a nonzero four-sum check. We read those pages, expanded
+  the product of hyperbolic cosines in the equivalent coordinates on
+  $xy=1$ and tested their vector independently.
+  Running the following gives a rank-three certificate at their centre,
+  with a different choice of free columns.
+
+~~~sh
+uv run --with sympy==1.14.0 python -B experiments/lift.py --transitive --k 5 -35 -131 69 -75 121 -71
+~~~
+
+* The larger incidence lists, the eleven-variable family with one
+  moving auxiliary equation, the fixed-radius obstruction and the
+  budget argument are the contributions submitted here. Follow-up
+  searches on GitHub and the web used the problem identifiers with
+  terms including “hyperbola”, “circumradii”, “n_six”, “n_6”, “n_7”
+  and “one radius”. We found no resolution of the general problem
+  or earlier proof of these particular results. A search cannot
+  certify priority. The [ordinary-line theorem](https://mathworld.wolfram.com/SylvestersLineProblem.html)
+  is applied to the transformed point sets in §5.

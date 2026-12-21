@@ -512,3 +512,98 @@ For generic pivots, eight suffice by dimension. The exact trace count
 in the continuous family is $\Theta(m^8)$ even in the two-disk
 restriction. The remaining lead is to use the size of the common
 anchor pool, which this obstruction does not constrain.
+
+## Finite lower bounds · 21 December 2026
+
+[Proof](hyperbola.md) · [PDF](output/pdf/hyperbola.pdf) ·
+[Exact checks](experiments/witnesses.py) · [Varying the labels](experiments/common.py)
+
+The current lower result concerns even the restriction to a single
+rectangular hyperbola. Write $H_k$ for that threshold. For $k\ge5$,
+
+$$
+n_k\ge H_k\ge 1+2\max\left\{
+\left\lfloor\frac{12(k-1)}7\right\rfloor,
+\left\lfloor\frac{11(k-2)}6\right\rfloor\right\}.
+$$
+
+The first term includes the known twelve-point example. The second
+has a common-radius construction for $k\ge6$. On one branch, eight
+points are the maximum for forcing two triangles of a *fixed*
+radius in every six-set. General rainbow avoidance is different.
+We have no matching upper bound even for $H_6$. The new results
+leave the general asymptotic gap open.
+
+### Search and change of approach
+
+* For the upper estimate, a proposed grouping by tangent comparisons
+  would need a seven-parameter bound on the number of relevant groups
+  after sampling pivot walls. The rank and secant counterexamples above
+  rule out the straightforward version. A tangent arrangement need not
+  control the original secants. No unconditional upper improvement
+  follows from this step.
+* On the lower side we used the antipodal construction and quadratic
+  limit of [Ye and Tao, §6](https://zenodo.org/records/25382661/files/Ye_Tao_Erdos827_EN.pdf#page=14).
+  [Atreides-coder](https://github.com/Atreides-coder/erdos827-hyperbola)
+  gives the first six-label pattern and the curve threshold for five.
+  We checked both the explicit example in §6 and a smaller integral
+  centre in the same pattern. These are precedents.
+* The [integer experiment](experiments/SCAN.md) on RunPod gave, among
+  other candidates, certified 14- and 18-point obstructions at $k=6,7$.
+  The latter requires transitivity in a class of four triples. Using
+  only the eight directly imposed equations misses four of the
+  36 seven-sets. The ten-label extension rows from this run fail
+  the independent cover test. Extending only integral seeds was too
+  restrictive. Negative results from that scan apply only to its
+  particular ranges and ancestry.
+* We reversed the search. Choose the triples combinatorially, then
+  solve for real labels. The 10-label pattern can be found by looking
+  for a triangle-free cubic graph whose complement decomposes into
+  triples. Cyclic patterns give the larger examples. Early candidates
+  with multiple classes gave 22 and 26 points for $k=8,9$. The final
+  single-class examples give 24 and 26. The numerical approximations
+  are just centres of boxes. Verifying a contraction with exact
+  fractions gives an actual root with a nonsingular Jacobian.
+  The analytic argument is needed to pass from the quadratic limit
+  to exact circumradii.
+* Independent scales preserve general position when adjoining blocks,
+  but can destroy a common radius across blocks. A preliminary way to
+  match radii was to search for many distinct roots of the same
+  normalized 11-variable system. A stronger solution keeps ten
+  prescribed triangles and lets the eleventh vary. All eleven
+  coordinates then move, so arbitrarily many nearby copies fit on
+  one branch with exactly the same marked radius.
+* A translated array of $q$ copies of any signed hyperbola configuration
+  gives a separate bound. Large rows have no repeated label, and two
+  large rows share at most two labels, since three would give identical
+  radii by translation. With $r$ rows of size at least four, the
+  total is at most $m+r(r-1)+3(q-r)$ with $m$ labels per row.
+  This approach leaves the curve and does not improve the known
+  asymptotic lower bound for the plane.
+
+### Refutation attempts and next test
+
+Independent checks used integer central differences, signed minors
+and a subset transform. All 16,743 selections in the first table passed.
+The minimum separation or four-sum at the seven centres exceeds
+$0.0001047$. A reviewer corrected a gap-count assertion in the draft.
+Four deleted vertices on a 13-cycle can have gaps $1,4,4,4$. A single
+short gap suffices in this case. In the proof about five triples on
+eight labels, a second reviewer observed that the degree sum alone
+only forces three of the four high degrees to equal three. This is
+enough for all six pairs to hit at least four triples. Both changes
+are in the paper. A separate exact check of the moving block confirmed
+the last-column minimum exceeds $0.0278$, and checked four-sums with
+unrestricted repetitions.
+
+**Next mathematical step.** For nine labels the independent
+equations cannot force a repetition on every six-set, even allowing
+transitive ties and several classes. The [enumeration](experiments/nine.py)
+gives an upper bound of 81 of the 84 six-sets. To test $H_6=17$,
+work on nine positive abscissae, which one branch must contain out
+of seventeen points. Enumerate *dependent* multi-class covers,
+beginning with cost nine. For each class, use the collinearity
+model of §5 and eliminate its radius by subtracting the first
+triple's score. Exclude only solutions violating strict ordering or
+the product restrictions. The full problem would still require
+a bound for configurations off the curve.
