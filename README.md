@@ -272,6 +272,18 @@ uv run --with sympy==1.14.0 python -B experiments/pencils.py
 uv run --with sympy==1.14.0 python -B experiments/arithmetic.py
 ~~~
 
+### Separated trees and common scales
+
+[The tree theorem](output/pdf/hierarchy.pdf) removes the restriction on
+directions in the earlier projection theorem. It covers arbitrarily
+flat splits in trees of fixed branching, including binary ones.
+[Three clusters](output/pdf/boxes.pdf) and [common scales](output/pdf/sync.pdf)
+give structural conditions on arbitrary near-extremal sequences.
+The [fixed-phase bound](output/pdf/phase.pdf) improves the factor for
+continuous kernel tests on rounded graphs from 2 to 7/5.
+None changes the unrestricted exponents. The [research log](RESEARCH.md)
+records the remaining gap and reproduction commands.
+
 ### Nonlinear projections and height tests
 
 [Three nonlinear projections](output/pdf/transverse.pdf) improve the

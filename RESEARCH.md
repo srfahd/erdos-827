@@ -104,6 +104,96 @@ all 207 tracked files matched the public archive. All 40 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+## Arbitrary directions and common scales · 21 December 2026
+
+**What changed.** The hypothesis left open in the previous update
+is now removed for trees. [Separated trees](hierarchy.md) gives
+a fixed power improvement over the subset exponent $212/1025$
+on full trees of any fixed branching $B\ge2$ with a common scale
+per level, including binary ones. Consecutive ratios need only
+be bounded above by a sufficiently small constant depending on
+$B,C$. They can approach zero and all splits can be arbitrarily
+flat. This does not give a new general upper exponent.
+
+**Two unrestricted structural results.** [The three-cluster
+prohibition](boxes.md) first chooses a triangle sample with a
+common order of radius multiplicities. Every subcollection of
+size $n^{3-o(1)}$ must retain nearly maximal energy. In a product
+of three small groups, disk ranks give a short list of planes
+approximating the sampled ones. A single absolute tolerance
+could be larger than all the plane differences. Instead the
+list achieves error relative to an arbitrary reference, and the
+argument iterates. In a complete product of 27 triangles two
+adjacent ones have separated planes. An independent reference
+makes the two list approximations valid at the same time and
+their intersection localizes a shared vertex. In a tree this
+rules out the slowly varying case after passing to a subtree.
+The proof of the local prohibition itself uses no hierarchy.
+
+[Common distance scales](sync.md) concerns all near-extremal
+sets. Write $d_t(p)$ for the radius containing the nearest
+$\lceil n^{1-t}\rceil$ labels, counting the center. For
+$w=10^{14}u<10^{-4}$, a single scale $R$ works on $n^{1-o(1)}$
+labels with $n^{-10}d_w(p)\le R$ and $n^{-10}d_u(p)\ge R^{10^7}$
+in diameter-one units. The simultaneous version on a large
+restriction is in §5. Its radii are taken in successive hosts.
+The proof deletes pairs whose intervals of scales intersect
+and tests the remaining disk signs after replacing two small
+groups. The first estimate of the cutoff was too optimistic.
+The referee suggested $S^{2/K}$, which retains the needed
+power margins. We used the direct ordered pair test and verified
+the revised proof independently.
+
+**The remaining tree case.** In [the hierarchy proof](hierarchy.md)
+we use two changes of height, a distribution function of vertical
+thresholds and the [one-coordinate projection argument](notes/axis.md).
+The coordinate denominator need only stay nonzero on the shell
+being tested. The other label enters via the two-dimensional
+quotient by its vector, so its auxiliary denominator may vanish.
+All six orders in the first case enter the marking procedure,
+as the two independent referees pointed out. The use of a
+common metric for all labels in the test group is essential.
+
+**Lower construction.** In the continuous kernel test,
+[fixed-phase rounding](phase.md) improves the factor for arbitrary
+single-phase graphs without an upper Hessian hypothesis from
+$2$ to $7/5$ times the [projection coefficient](projection.md).
+The sharp factor one holds for central shifts. A smooth
+strongly convex counterexample gives a pointwise overlap factor
+above $1.05139$ at a noncentral shift. This precludes the
+simplest pointwise extension, leaving open the integrated test.
+No new lower bound on $n_k$ is deduced.
+
+**Prior work and checks.** The [catalogue](https://erdosproblemaday.com/problem/827)
+still reports the full question open. A new search for GitHub
+submissions again found the [five-label branch](https://github.com/lefttosolve2/open-math-agents/commit/64f88e7cc7b684dee13fca8ee4fde98fec8d7574)
+already inspected, with no change to our general estimates.
+The [new higher-dimensional projection preprint](https://arxiv.org/abs/2612.31315)
+uses dimension hypotheses and we do not use it as an input.
+The mathematical reviews here are adversarial AI reviews
+conditional on earlier cited results. For the new finite checks run
+
+```sh
+for name in boxes hierarchy sync phase; do python3 -B experiments/$name.py; done
+```
+
+These reproduce the product enumeration, the projection differentials
+including zero auxiliary denominators, the endpoint replacements
+and all 429 rational intervals for the overlap bound. They are
+separate from the asymptotic proofs.
+
+**Next step.** The fixed number of children in T §1 supplies a
+uniform strict four-variable inequality. Common scales by
+themselves need not give this, since a long arithmetic progression
+has additive energy of order the cube of its size. Study what
+near-equality of the three coordinate counts forces on the
+*same* projected set at several resolutions in sync.md §5.
+An effective bound must pay for any discarded mass of labels
+and for the precision lost when directions are almost parallel.
+This remains the obstacle before applying the tree argument
+to arbitrary sets. A general improvement in the upper exponent
+would still leave the gap to the lower construction.
+
 ## Three nonlinear projections and rounded heights · 21 December 2026
 
 **Upper side.** [The new selection theorem](transverse.md) applies
