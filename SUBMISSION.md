@@ -1,5 +1,49 @@
 # Erdős Problem a Day submission log
 
+## Fourth moments on the shell · 8x27nj
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**8x27nj** on 21 December 2026 in the queue. The confirmation email
+gave the same reference. The indicated path if published is
+`/submission/8x27nj`. We requested grouping with yud68a and review
+in place of 4869ne. It was signed Fahd Afwallah with permission
+to publish. The private email field is omitted. All 134 files
+matched the public archive at
+[the submitted revision](https://github.com/srfahd/erdos-827/tree/d479a4de204c2c3fda120425081880aa5e3d0344).
+
+### Submitted text
+
+**Erdős 827 — a degree-four limit for the projected shell construction**
+
+Please group this partial result with yud68a. It strengthens the local-law supplement 4869ne, so reviewing this version in place of that supplement is sufficient. There is no new claim on the unrestricted value of $n_k$.
+
+The target is the least size forcing $k$ points with distinct circumradii on their unordered triples, assuming no three collinear and no four concyclic. For generic planar projections of the lattice shell a rainbow selection is equivalent to a Sidon selection before projection. The parallelogram obstruction is due to SamKorsky, the lattice construction to Ranbaixin and the converse for generic projections to Fernando Moreno Ruiz (§4 of yq6v7j).
+
+**Result.** In the random shell model of projection.pdf §5 take fixed $a,r>0$, $N=ak^2$, $m_0=\sqrt{2e/\pi}$ and $\Phi(s)=e^{-s^2/8}/(\sqrt{2\pi}s)$. Test Boolean moments through degree four with fixed size $k$, zero weight on all parallelograms and positivity on the square of every quadratic polynomial. With probability tending to one, uniformly under the stated deletion budget, the test is infeasible if $a<\Phi(m_0r)$ and feasible if $a>\Phi(m_0r)$. This is the same transition as for the pair test. We make no claim at equality.
+
+Above the transition the same moments extend to consistent Sidon selection laws on all subsets of at most $\lfloor k^\alpha\rfloor$ indices for every fixed $0<\alpha<1/2$. These have the uniform marginals, conditional size equations and conditional difference bounds stated in §9.
+
+**Method.** The proof is in moments.pdf. §§2–3 treat sums and differences together by trace norm duality and the Fourier concentration estimate in projection.pdf (5), using Chapter 1 of Ten Advances. §§4–8 build the cubic and quartic moments from forests, positive Gram corrections and two linear systems. A three-edge path factors through a bounded diagonal between two tensor operators. The Gram term controls the coupling of single indices to pairs. §§9–12 enforce all fourth marginals exactly by orthogonal projections and clipping.
+
+The construction permits at most four nonisolated selected vertices locally in a prescribed proximity graph. In §13, a log-convexity argument shows that positivity on squares through degree $s$ would require mass on $s$ disjoint nearby edges for $s=o(2^{d/2})$. At $s=3$ we also prove a lower bound for disjoint nearby triples using Sidon support. Hence this particular extension cannot be global. Other extensions and integral feasibility above the transition remain open.
+
+Independent AI reviewers checked the construction, extensions and obstructions, conditional on the cited Fourier and shell estimates. No human referee has verified this note.
+
+**Checks.** Run "uv run --with python-flint==0.9.0 python -B experiments/moments.py". This tests finite algebra on rational toy inputs with $k=5$ and one forbidden quartet. A negative control at $n=9$ fails positivity. At $n=10$ all 3,360 assignment probabilities are nonnegative and the full order-56 matrix has rank 45 with positive pivots on the pair block. These checks do not certify the limiting proof. The 134 files of the submitted revision matched the public archive. All 24 PDFs rebuilt byte for byte and the regression suite passed there.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [moments.pdf](https://github.com/srfahd/erdos-827/blob/d479a4de204c2c3fda120425081880aa5e3d0344/output/pdf/moments.pdf)
+* [moments.md](https://github.com/srfahd/erdos-827/blob/d479a4de204c2c3fda120425081880aa5e3d0344/moments.md)
+* [moments.py](https://github.com/srfahd/erdos-827/blob/d479a4de204c2c3fda120425081880aa5e3d0344/experiments/moments.py)
+* [projection.pdf](https://github.com/srfahd/erdos-827/blob/d479a4de204c2c3fda120425081880aa5e3d0344/output/pdf/projection.pdf)
+* [local.pdf](https://github.com/srfahd/erdos-827/blob/d479a4de204c2c3fda120425081880aa5e3d0344/output/pdf/local.pdf)
+* [RESEARCH.md](https://github.com/srfahd/erdos-827/blob/d479a4de204c2c3fda120425081880aa5e3d0344/RESEARCH.md)
+
 ## Local distributions supplement · 4869ne
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

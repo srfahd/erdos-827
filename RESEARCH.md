@@ -35,6 +35,13 @@ matched all 131 tracked files. All 23 PDFs rebuilt byte for byte
 and the checks for projection, nested partitions and local laws
 passed there. The acknowledgment is not a verdict.
 
+[Fourth-moment supplement 8x27nj](SUBMISSION.md) was acknowledged
+by the form and by email on 21 December 2026. We requested grouping
+with yud68a and review in place of 4869ne. All 134 files matched
+the public archive at [d479a4d](https://github.com/srfahd/erdos-827/tree/d479a4de204c2c3fda120425081880aa5e3d0344).
+All 24 PDFs rebuilt byte for byte and the full regression suite
+passed there. The acknowledgment is not a verdict.
+
 **Next step.** The fourth-moment construction below reaches the
 same limit as the earlier pair relaxation. Further improvements
 of the lower bound on these shells must use information beyond

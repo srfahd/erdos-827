@@ -120,6 +120,18 @@ not adopted mathematical dependencies.
   order $k^5$, as its first comment and the definitions of the cutoff
   and final minimum show. It does not assert sharp growth. We did not
   run this Lean proof or treat a decision procedure as a sharp estimate.
+* [Chambersmason's five-point calculation](https://github.com/chambersmason/erdos827-n5-le-64/blob/049d261e77afd5a8ebba392c8addd5baf599501b/README.md)
+  and its [statement](https://github.com/chambersmason/erdos827-n5-le-64/blob/049d261e77afd5a8ebba392c8addd5baf599501b/Challenge.lean)
+  target $n_5\le64$. For a fixed triangle each of its edges
+  has at most one other completion of its radius. At each
+  vertex the other triangles sharing only that vertex give
+  a graph of maximum degree two on the $N-3$ outside points,
+  hence at most $N-3$ choices. Double counting gives
+  $2\binom N5\le\binom N3(3(N-4)+3(N-3))$ if no five-set
+  is rainbow. At 64 the two sides are 15,249,024 and
+  15,124,032, a contradiction. At 63 they are 14,057,694 and
+  14,176,827. This checks the count independently. We did not
+  run the Lean project or use it as an input to a general bound.
 * [The five-point files](https://github.com/yeezy888/erdos827-lean) and
   [the shape-rank investigations](https://github.com/janm67/erdos-827-lean)
   concern a fixed $k=5$. The [formal-conjectures issue](https://github.com/google-deepmind/formal-conjectures/issues/8736)
