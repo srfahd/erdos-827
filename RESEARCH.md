@@ -88,6 +88,14 @@ all 181 tracked files matched the public archive. All 33 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+[Circumdisks, two hierarchies and dense lattices, uc2t8y](SUBMISSION.md) were
+submitted as one partial result on 21 December 2026. We requested
+grouping with q8np4w and yud68a. The form and email confirmed
+queue placement. At [0c1df69](https://github.com/srfahd/erdos-827/tree/0c1df693e527bfc7b410737a26beb5cced180913)
+all 193 tracked files matched the public archive. All 37 PDFs
+rebuilt byte for byte and the regression suite passed there.
+There is no verdict on this submission yet.
+
 ## Circumdisks, two hierarchies and dense lattices · 21 December 2026
 
 [Random circumdisks](disks.md) · [PDF](output/pdf/disks.pdf) · [Checks](experiments/disks.py)

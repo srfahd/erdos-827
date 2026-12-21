@@ -1,5 +1,56 @@
 # Erdős Problem a Day submission log
 
+## Circumdisks, two hierarchies and dense lattices · uc2t8y
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**uc2t8y** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/uc2t8y`. We requested grouping with q8np4w and yud68a.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 193 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/0c1df693e527bfc7b410737a26beb5cced180913).
+
+### Submitted text
+
+**Erdős 827 — random circumdisks, two types of hierarchy and a denser lower construction**
+
+Please group these four partial results with q8np4w and yud68a as one supplement for review. The new proofs are disks.pdf, binary.pdf, special.pdf and packing.pdf. Their earlier dependencies are linked in the notes. Joint.pdf and projection.pdf below are included for convenience. The general threshold remains open.
+
+For $n$ planar points $P$ with no three collinear and no four concyclic, let $\alpha(P)$ be the largest size of a subset with all triangle circumradii distinct. The question asks for the least size $n_k$ that forces $\alpha(P)\ge k$. Our earlier general estimates are the exponent $1025/212$ up to logarithmic factors on the upper side and a liminf of at least $0.308909319651716\ldots$ for $n_k L/k^2$ on the lower side, $L=\log k/\log\log k$. Both are research claims awaiting verification. The results below add an inverse theorem, two special cases, and a finite-dimensional improvement compared with the optimized continuous construction. The general exponent and the numerical liminf coefficient are unchanged.
+
+**Random circumdisks.** Put $e=1018/205$ and $\beta=43/205$. For any nonempty collection of unordered triangles, use the probability that a uniformly random open circumdisk from that collection separates two labels as their pseudodistance. For $0<\varepsilon\le1$ and $t=n^\tau$, $0<\tau\le1/1000$, a heavy point has at least $n/t^{2-\varepsilon}$ points within pseudodistance $1/t$. On triangles in the collection touching such vertices, the sum of squared radius counts is at most
+$$n^e t^{-\beta\varepsilon/100}(\log n)^{O(1)}.$$
+In particular on a sequence with $\alpha(P)\le n^{212/1025+o(1)}$, the full triangle distribution has at most $nt^{-\beta\varepsilon/(200e)}$ heavy points. The proof incorporates strict sign classes into the first motion partition from nested.pdf and uses complementary arcs of a pencil for replacements on opposite sides of its chord. This reaches the dimension-two threshold for the sufficient condition. We cannot yet force this condition on arbitrary point sets.
+
+**Binary hierarchies.** For $n=2^d$, suppose points are indexed by binary words and distances are comparable up to a common scale to $r^l$, where $l$ is common prefix length and $0<r\le n^{-100}$. Then $\alpha(P)\ge n^{(212/205+\beta\xi/2)/5}$ for an explicit, very small absolute $\xi>0$. Angles are arbitrary. A separate chart for each distance shell about the pivot gives a horizontal coordinate with strong gaps. The upper bound on smoothed additive energy contradicts three simultaneous small projections within a subtree. The surviving products for a fixed pivot and radius number at most $M^{1.492}$ for $M$ common groups. This beats the required exponent in joint.pdf by $7/10250$. The argument uses earlier energy and chart estimates. It leaves large branching with high additive energy untreated.
+
+**Three integer evaluations.** For $n=4^d$, use the Cartesian square of the sums of $d$ consecutive powers starting with $r^0$, with coefficients 0 or 1, for $0<r\le d^{-12}$. Perturb every point by at most $r^{10d}$ in any way giving general position. Then
+$$\alpha(P)\ge n^{1/2-o(1)}.$$
+This also holds for a positive-density subset. Every tie gives a polynomial identity. Evaluate at $2,-2$ to eliminate parallelograms caused by carries, and use Ghosal, Goenka and Keevash, Theorem 1.3 (arXiv 2509.06935) on both sorts of cyclic quadruples. At 3, squared translation counts of ordered shapes sum to at most $10^{2d}$. A random affine image of a binary Sidon set controls joint probabilities up to six labels, including the dependent six-sets. These steps do not need the incidence estimates in our other papers.
+
+**Dense lattices.** Let $U_k$ be the supremum of shell volumes passing the continuous positive semidefinite kernel test of packing.pdf §6, including signed kernels and allowing dimension, radius and thickness to vary. Then
+$$n_k\ge(1+(2-o(1))\log L/L)U_k.$$
+A lattice near the packing supremum permits smoothing on a bounded fundamental domain. We offset its covariance in the quadratic form defining the shell. The argument applies Klartag's published lattice packing theorem (DOI 10.1007/s00222-026-01412-w) and the earlier projection construction. The alternative factor 3 is conditional on a separate preprint by Gu. We have no corresponding numerical second term after the explicit liminf coefficient. SamKorsky and Ranbaixin supplied the underlying parallelogram and lattice shell methods, as detailed in projection.pdf.
+
+**Checks.** Run each of the four linked scripts with Python 3.9 or later and standard assertions enabled. They include 76,028 threshold tests, 4,095 small graphs, 512 eligible triples in the two-digit grid and 4,067 exact density identities. All 193 tracked files matched the public archive at the linked revision, all 37 PDFs rebuilt byte for byte and the regression suite passed there. The finite computations do not prove the asymptotic statements. Adversarial AI reviews of the arguments included a correction to the grid of candidate levels in binary.pdf. The reviews rely on the cited results.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [disks.pdf](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/output/pdf/disks.pdf)
+* [binary.pdf](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/output/pdf/binary.pdf)
+* [special.pdf](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/output/pdf/special.pdf)
+* [packing.pdf](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/output/pdf/packing.pdf)
+* [disks.py](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/experiments/disks.py)
+* [binary.py](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/experiments/binary.py)
+* [special.py](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/experiments/special.py)
+* [packing.py](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/experiments/packing.py)
+* [joint.pdf](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/output/pdf/joint.pdf)
+* [projection.pdf](https://github.com/srfahd/erdos-827/blob/0c1df693e527bfc7b410737a26beb5cced180913/output/pdf/projection.pdf)
+
 ## Distance scales and conditional ranks · q8np4w
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
