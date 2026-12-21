@@ -181,6 +181,20 @@ for the extra height information without losing the strict gain
 in (2) of transverse.md. Even that step would leave arbitrary
 point sets without balanced hierarchies.
 
+**Subsequent local step outside n656v4.** [The horizontal lemma](notes/axis.md)
+allows an arbitrary second coordinate and multiple separated
+vertical levels above each prefix. Each row or column of the
+rounded graph can use at most one label per word, recovering the
+gap argument. A referee pointed out that contraction must apply
+even at unary levels. The note includes the counterexample to
+omitting these checks. In an inverted shell a finite set of
+directions gives horizontal separation after a small power loss.
+The next task is to combine the shell coordinate with the
+prescribed height in one well-conditioned chart, and prove a
+uniform disk bound by the choice of tested graph described in
+the note. The case of a template collapsing onto a line at
+every split remains open for general contraction profiles.
+
 ## Circumdisks, two hierarchies and dense lattices · 21 December 2026
 
 [Random circumdisks](disks.md) · [PDF](output/pdf/disks.pdf) · [Checks](experiments/disks.py)
