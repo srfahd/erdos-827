@@ -119,3 +119,4 @@ if __name__ == "__main__":
     build(("packing.md",), "Passing the continuous shell test with dense lattices", "packing.pdf")
     build(("gradient.md",), "Distinct circumradii on hierarchies with arbitrary scale gaps", "gradient.pdf")
     build(("height.md",), "Can rounding a convex height recover the whole ball?", "height.pdf")
+    build(("transverse.md",), "Three nonlinear projections and distinct circumradii", "transverse.pdf")
