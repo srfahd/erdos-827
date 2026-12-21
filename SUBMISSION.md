@@ -1,5 +1,50 @@
 # Erdős Problem a Day submission log
 
+## Three arrays and displacement grids · k49w3m
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**k49w3m** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/k49w3m`. We requested grouping with mjwfs3 and yud68a.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 159 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/25e248958065db451969e0b9c9aa11e33141220e).
+
+### Submitted text
+
+**Erdős 827 — three arrays of points, group tables and a one-scale condition for distinct radii**
+
+Please group these two partial results with the upper-bound work in mjwfs3 and yud68a. The new papers are arrays.pdf and displacement.pdf. The geometric theorem of the first is independent of the previous estimates. The second uses the nested partition argument in nested.pdf and the selection lemma in pivots.pdf. The exploratory notes in the repository are outside this submission.
+
+Let $P$ be $n$ planar points with no three collinear and no four concyclic. Write $\alpha(P)$ for the maximum size of a subset whose unordered triples all have distinct circumradii. Problem 827 asks for the least size $n_k$ guaranteeing $\alpha(P)\ge k$. Neither the exact threshold nor its general asymptotic order is settled here.
+
+**Three arrays.** Fill $s$-by-$s$ arrays $X_{ij},Y_{jk},Z_{ki}$ from $P$ with no repetitions in any row or column of each array. Entries elsewhere can coincide. Prescribe any positive numbers $r_i$. Only $O(s^{3-1/63})$ index triples can give genuine triangles with $R(X_{ij},Y_{jk},Z_{ki})=r_i$. For a single fixed radius the bound is $O(s^{3-1/56})$. Consequently for a group of order $s$ and any three injective labellings into $P$, genuine triangles at labels $(g,h,(gh)^{-1})$ determine $\gg s^{1/56}$ different radii for sufficiently large $s$. This applies also to noncommutative groups.
+
+The pattern comes from a combinatorial example for which the two-circle rule alone gives no saving. Six auxiliary comparisons and a dimension descent reduce the estimate to a dominant component with finite choices over pairs of parameters. Independent conjugates force a common centre of symmetry. Parity on moving divisors leaves a bidegree $(2,2)$ case, excluded by persistent tangencies. Section 7 proves a limitation. The abstract colourings of pivots.pdf §4 with small rainbow sets can simultaneously satisfy a stronger bound of $O(s^{5/2})$ for all arrays, so the numerical constraints there together with our new array bounds do not force a better general selection exponent.
+
+**One distance scale.** Normalize the diameter to one and suppose that at most $n\log^{O(1)}(2n)$ ordered pairs have sup-norm distance at most $n^{-450239/832710}$. Then
+$$\alpha(P)\ge n^{144254/693925}/\log^{O(1)}(2n)$$
+up to a constant. Thus a sufficient exponent for the threshold in this class is $693925/144254=4.8104385\ldots$ up to logarithmic factors, compared with $1025/212=4.8349056\ldots$ in our general bound. Theorem 1 gives a range of exponents and permits simultaneous bounded-degree rational and logarithmic measurements. All radii are computed in the original plane.
+
+We use a partition weighted by the number of close neighbours and impose displacement cuts via the derivatives of the measurements along motions of unit duration. The number of occupied target cubes for a fixed source cube is controlled in the original plane. Sections 6–8 give a necessary local concentration property and prove limitations even when the measurements are chosen after seeing the input. Section 9 uses overlaps between intervals of radii on triples of clusters and proves a bound allowing independent measurements on each cluster.
+
+**Checks.** With standard Python run "python3 -B experiments/arrays.py" and "python3 -B experiments/velocity.py". These check a complete two-by-two example on twelve rational points, group counts for six labellings of S3, the exponent arithmetic, 924 ordered minors, 90 directed occupancy tests and an 18-point example with 26 ordered interval overlaps. An early spacing calculation missed a factor in the diagonal term. The version submitted corrects it, including the endpoint restriction on t. AI reviewers checked the revised arguments. All 159 files matched the public archive at the linked revision, all 28 PDFs rebuilt byte for byte and the regression suite passed there. These checks are separate from mathematical proof and human review.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [arrays.pdf](https://github.com/srfahd/erdos-827/blob/25e248958065db451969e0b9c9aa11e33141220e/output/pdf/arrays.pdf)
+* [displacement.pdf](https://github.com/srfahd/erdos-827/blob/25e248958065db451969e0b9c9aa11e33141220e/output/pdf/displacement.pdf)
+* [arrays.md](https://github.com/srfahd/erdos-827/blob/25e248958065db451969e0b9c9aa11e33141220e/arrays.md)
+* [displacement.md](https://github.com/srfahd/erdos-827/blob/25e248958065db451969e0b9c9aa11e33141220e/displacement.md)
+* [arrays.py](https://github.com/srfahd/erdos-827/blob/25e248958065db451969e0b9c9aa11e33141220e/experiments/arrays.py)
+* [velocity.py](https://github.com/srfahd/erdos-827/blob/25e248958065db451969e0b9c9aa11e33141220e/experiments/velocity.py)
+* [nested.pdf](https://github.com/srfahd/erdos-827/blob/25e248958065db451969e0b9c9aa11e33141220e/output/pdf/nested.pdf)
+* [pivots.pdf](https://github.com/srfahd/erdos-827/blob/25e248958065db451969e0b9c9aa11e33141220e/output/pdf/pivots.pdf)
+
 ## Definable curves · x4gexe
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

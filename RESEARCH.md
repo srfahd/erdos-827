@@ -64,6 +64,14 @@ all 151 files matched the public archive. All 26 PDFs rebuilt
 byte for byte and the regression suite passed from the extracted
 archive. The receipt indicates queue placement. No verdict yet.
 
+[Three arrays and displacement grids, k49w3m](SUBMISSION.md) were
+submitted as one partial result on 21 December 2026. We requested
+grouping with mjwfs3 and yud68a. The form and email confirmed
+queue placement. At [25e2489](https://github.com/srfahd/erdos-827/tree/25e248958065db451969e0b9c9aa11e33141220e)
+all 159 tracked files matched the public archive. All 28 PDFs
+rebuilt byte for byte and the regression suite passed there.
+There is no verdict on this submission yet.
+
 ## Arrays and displacement grids · 21 December 2026
 
 [Three arrays](arrays.md) · [PDF](output/pdf/arrays.pdf) · [Exact tests](experiments/arrays.py)
