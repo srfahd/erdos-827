@@ -1,6 +1,6 @@
 # Distinct circumradii in the plane
 
-[**Read the eight-page note**](output/pdf/circumradii.pdf) · [Problem 827](https://www.erdosproblems.com/827) · [Research log](RESEARCH.md)
+[**Read the eight-page note**](output/pdf/circumradii.pdf) · [Problem 827](https://www.erdosproblems.com/827) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md)
 
 **Fahd Afwallah · 21 December 2026 · Partial results for external review**
 

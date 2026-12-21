@@ -33,7 +33,8 @@ general threshold.
 
 ## Current result
 
-Partial result ready for external review. The [note](output/pdf/circumradii.pdf)
+Submitted as a partial result on 21 December 2026.
+[Receipt qncgrv and submitted text](SUBMISSION.md). External verdict pending. The [note](output/pdf/circumradii.pdf)
 proves, for all fixed $\varepsilon>0$,
 
 $$
@@ -119,6 +120,9 @@ separate. No proof assistant was used for our arguments.
   uses rational numbers and failed-parameter controls.
 
 ## Concrete next step and obstruction
+
+Check the external verdict against the frozen submission and address any
+specific mathematical objection before using the bounds in further work.
 
 The method loses information when it replaces the actual comparison
 quadruples by all quadruples with a given component. The $s=6$ term at
