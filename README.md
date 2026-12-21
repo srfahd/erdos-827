@@ -8,6 +8,53 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+## Current bounds for arbitrary point sets
+
+[**General bounds**](output/pdf/bounds.pdf) · [**Arithmetic restrictions**](output/pdf/fields.pdf) · [Previous path lemma](output/pdf/paths.pdf)
+
+For natural logarithms the new estimates are
+
+$$
+\liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
+\ge \frac{(6/e)^{3/2}}{8\sqrt\pi}=0.23127049\ldots,\qquad
+n_k\ll k^{2725/562}(\log(2k))^{(144\kappa-545)/562}.
+$$
+
+Here $\kappa\ge1$ is any fixed logarithmic exponent valid in degree six
+in [Sharir–Zahl, Lemma 3.1](https://arxiv.org/pdf/1604.07877#page=14).
+The upper exponent is about $4.84875$. The sharp order is unknown.
+
+* [Upper bound](scales.md). A fractional assignment balances
+  the possible paths in position and velocity. Successive scales
+  deal with the remaining comparisons. The same proof gives
+  $h(n)\gg n^{562/545}(\log(2n))^{-144\kappa/545}$ for
+  [problem 831](https://www.erdosproblems.com/831).
+* [Lower bound](radial.md). Counting collision energy by radial
+  intervals gives the explicit coefficient above. The order and
+  the lattice shell method are due to
+  [Ranbaixin](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md).
+* [Conjugate metrics](five.md) and [translated triangles](translate.md).
+  For $n\ge C k^2$ the two ratios of an exceptional metric have joint
+  degree **at most four** over the field of all input coordinates.
+  This strengthens the earlier six in the projective supplements.
+* [Quadratic extensions](quadratic.md). If a set has no rainbow
+  $k$-subset then some $O(k^2)$ of its points generate a field
+  over which every point has degree at most two. The remaining
+  degree-two points lie on $O_\epsilon(k^{4/5+\epsilon})$
+  rectangular hyperbolas. The result gives no size bound on the
+  part of the set already defined over the field.
+
+The geometric arguments are independent of the following tests.
+The radial quadrature is numerical. The exponent, polynomial and
+small-prime tests are exact.
+
+~~~sh
+python3 -B experiments/scales.py
+python3 -B experiments/translate.py
+uv run --with sympy==1.14.0 python -B experiments/jets.py
+uv run --with sympy==1.14.0 python -B experiments/refinements.py
+~~~
+
 ## Projective images and exceptional degrees
 
 [Supplement vfmhq3](SUBMISSION.md) is in the queue for review.
@@ -322,7 +369,7 @@ With Pandoc 3.15 on the executable path, run
 uv run --with typst==0.15.2 --with reportlab==5.1.3 --with pypdf==7.4.2 python build_pdf.py
 ~~~
 
-The script typesets the Markdown sources and writes [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
+The script typesets the Markdown sources and writes [the new bounds](output/pdf/bounds.pdf), [the arithmetic notes](output/pdf/fields.pdf), [the projective and arithmetic supplements](output/pdf/images.pdf), [the affine paper](output/pdf/metrics.pdf), [the simultaneous path paper](output/pdf/paths.pdf), [the hyperbola note](output/pdf/hyperbola.pdf), [the mixed estimate](output/pdf/filter.pdf), [the exchange note](output/pdf/exchange.pdf), [the reconstruction paper](output/pdf/reconstruction.pdf), [the incidence note](output/pdf/circumradii.pdf) and [the supplement](output/pdf/curves.pdf).
 
 ## Authorship and review
 
