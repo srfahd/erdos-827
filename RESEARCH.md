@@ -3,27 +3,54 @@
 ## Current status
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
-remains open. A [Fourier bound](frequency.md) replaces the coefficient
-$0.23127049\ldots$ in the earlier lower estimate by $0.27109547\ldots$.
-The [upper estimate](motions.md) now gives exponent $455/94$ up to logarithmic factors. These
-are partial results. The two sides are far apart.
+remains open. The new [angular construction](angular.md) gives
+$\liminf n_k\log k/(k^2\log\log k)\ge0.30436538386589633$.
+The [upper estimate](motions.md) gives exponent $455/94$ up to
+logarithmic factors. These are partial results.
 
 [Submission 96dww8](SUBMISSION.md) was acknowledged by the form and
-email on 21 December 2026. A verdict on this partial update is pending.
+email on 21 December 2026. Its Fourier coefficient was
+$0.2710954794\ldots$. A verdict on that update is pending.
 At [e6a5fa9](https://github.com/srfahd/erdos-827/tree/e6a5fa9d2efca18eba1efd87cc6dc2bc964ae853)
 all 108 tracked files matched the public archive, all 17 PDFs
 rebuilt byte for byte, and the test suite passed from the extracted
-archive. The new general estimates use no unverified numerical
-search or arithmetic uniformity assumption.
+archive.
 
-**Next step.** The new motion argument iterates until the mass of
-one endpoint class is about $N/D$. A path obstruction of constant
-degree can then meet enough fine cells to exhaust that class.
-Try bounding how often the *same* obstruction can be nearly
-extremal for many different pivot lists, or replacing the path
-choices by a single partition adaptive to those lists. On the
-lower side a genuine further gain must leave at least one of the
-tested families or use integrality beyond pair energy.
+**Next step.** For points on a fixed curve, try to count repeated
+comparison components by lifting matched pairs to isotropic zeros.
+For unrestricted positions, study the complete bipartite subgraphs
+in the incidence relation produced by matching all three vertices.
+The repeated motion proof still stalls at mass $N/D$ in a single
+endpoint plane. Replacing the two paths by their sum and difference
+does not bypass the obstruction. For example, a wall defined by
+the sum of their vertical coordinates can detect a forced crossing
+in the first path regardless of the second.
+
+## Angular construction · 21 December 2026
+
+[Proof](angular.md) · [Limit of the method](angular-limit.md) · [PDF](output/pdf/angular.pdf)
+
+* We used the transform from [Cohn and Zhao, Theorem 3.4](https://arxiv.org/pdf/1212.5966#page=9)
+  with the square of a sum of consecutive orthonormal polynomials.
+  Its cosine concentrates by the three-term recurrence. The shift
+  difference now has length asymptotic in probability to
+  $1.3203718015\ldots$ times the reference radius, below the $e/2$
+  barrier for the earlier family. The projection and shell ideas
+  are attributed in the proof.
+* A separate internal reviewer checked both the lower estimate and
+  the matching limit for probability mixtures of the specified
+  squares. The upper limit uses nonnegative coefficients in the
+  orthogonal expansion of the square root. It does not cover all
+  positive semidefinite kernels or bound $n_k$ from above.
+* [Exact identities and numerical convergence](experiments/angular.py)
+  include 3,549 rational integrals. The finite-dimensional table uses
+  floating point. [Arb enclosures](experiments/angular_interval.py)
+  certify the leading digits both at the stated rational parameter
+  and at the unique optimum established by the analytic argument.
+* Rechecked the [problem listing](https://erdosproblemaday.com/problem/827)
+  and GitHub commits for Erdős 827, distinct circumradii and Sidon
+  constructions. No new complete solution was found in the results
+  examined. This search cannot establish priority.
 
 ## Repeated motions · 21 December 2026
 

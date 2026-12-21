@@ -97,3 +97,4 @@ if __name__ == "__main__":
     build(("frequency.md", "nash.md"), "A Fourier bound for Sidon subsets", "frequency.pdf")
     build(("barrier.md",), "Limits of the shell argument", "barrier.pdf")
     build(("motions.md",), "Filtering by repeated motions", "motions.pdf")
+    build(("angular.md", "angular-limit.md"), "An angular kernel for distinct circumradii", "angular.pdf")
