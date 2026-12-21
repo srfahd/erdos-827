@@ -57,9 +57,9 @@ submitted as a partial amendment to az6gvw. We requested a
 single review and publication decision.
 The form and email acknowledged receipt.
 
-[**New lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/nested.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Product rigidity**](output/pdf/rigidity.pdf) · [**Previous results and reviews**](SUBMISSION.md)
+[**Lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/curvature.pdf) · [**Comparison theorem**](output/pdf/triples.pdf) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
-For natural logarithms and some absolute $C$ the current estimates are
+For natural logarithms the current estimates proposed here are
 
 $$
  \liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
@@ -68,14 +68,34 @@ $$
 $$
 
 $$
- n_k\ll k^{1025/212}(\log(2k))^C,\qquad
- h(n)\gg n^{212/205}(\log(2n))^{-C}.
+ n_k\le k^{1045/217+o(1)},\qquad h(n)\ge n^{217/209-o(1)}.
 $$
 
 Here $h(n)$ is the least number of distinct circumradii on
 $n$ points in general position, [problem 831](https://www.erdosproblems.com/831).
-The upper exponent for $n_k$ is about **4.83491**. The sharp order
+The upper exponent for $n_k$ drops from $1025/212$ to about **4.81567**. The sharp order
 and the exact general values remain open.
+
+* [Comparison of second jets](triples.md) proves a uniform cut
+  bound at fixed degree of the partition. Two pieces sharing three
+  points have jets in the same chamber or both on the wall.
+  See the [exact tests](experiments/triples.py).
+* [Counting incidences by triples](curvature.md) applies this
+  to comparison sextics. The proof uses [endpoint pairs](visits.md)
+  §1 and [nested partitions](nested.md) §§2–5. It gives
+  $\sum_R m_R^2\le n^{6-217/209+o(1)}$.
+  See the [determinant and exponent checks](experiments/curvature.py).
+* [Cutting to two intersections](cutting.md) gives a second proof
+  of the incidence estimate using the same comparison theorem.
+  It also proposes a proof of the bounded-degree $k=2$ case of
+  [Zahl's Conjecture 5](https://arxiv.org/pdf/1807.06580#page=2).
+  See the [perturbation and parameter checks](experiments/cutting.py).
+
+In the earlier work below, references to the general selection
+exponent or near equality use the bound in force in the relevant
+note. In particular hypotheses requiring saturation of the older
+exponent $212/205$ up to $n^{o(1)}$ become vacuous asymptotically
+under the new bound. The older notes retain their original statements.
 
 * [Random circumdisks](disks.md) · [PDF](output/pdf/disks.pdf).
   Measure the distance between two points by the probability that
@@ -275,6 +295,9 @@ uv run --with sympy==1.14.0 python -B experiments/pivots.py
 uv run --with python-flint==0.9.0 python -B experiments/moments.py
 python3 -B experiments/local.py
 python3 -B experiments/projection.py
+python3 -B experiments/triples.py
+python3 -B experiments/curvature.py
+python3 -B experiments/cutting.py
 python3 -B experiments/nested.py
 python3 -B experiments/moreno.py
 python3 -B experiments/angular.py

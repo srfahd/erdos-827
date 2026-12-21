@@ -4,13 +4,18 @@
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
 remains open. For natural logarithms, the [projection construction](projection.md)
-and [nested upper bound](nested.md) give
+and [second derivative estimate](curvature.md) give the proposed bounds
 
 $$
  \liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
  \ge \frac{(6\pi/e)^{3/2}}{8e^2}=0.308909319651716\ldots ,
- \qquad n_k\le k^{1025/212}(\log k)^{O(1)}.
+ \qquad n_k\le k^{1045/217+o(1)}.
 $$
+
+The new upper bound uses [three-point comparison](triples.md).
+An [alternative proof of the incidence step](cutting.md) uses the
+same lemma and an additional argument on the partition wall.
+The two proofs share this main dependency.
 
 These are partial results. The [review of jdydaa](https://erdosproblemaday.com/submission/jdydaa)
 checked the previous angular coefficient $0.30436538386589633\ldots$
@@ -139,6 +144,144 @@ to sxx72z. The form and email confirmed queue placement. No verdict
 yet. At [ce6e2e2](https://github.com/srfahd/erdos-827/tree/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19)
 all 249 tracked files matched the public archive. All 52 PDFs
 rebuilt byte for byte and the regression suite passed there.
+
+## Second derivatives and three marked points · 21 December 2026
+
+**Question.** Determine the minimum $n_k$ such that *every* set of
+$n_k$ planar points with no three collinear and no four concyclic
+contains $k$ points whose $\binom{k}{3}$ circumradii are pairwise
+different. The [catalogue](https://erdosproblemaday.com/problem/827)
+still reports open. The new upper exponent $1045/217$ improves on
+our earlier $1025/212$. We have neither a matching construction nor
+an exact formula. Any older inverse problem predicated on asymptotic
+equality at $212/205$ must be restated at the new scale.
+
+**Search.** Fresh GitHub searches for #827 and for Erdős circumradii
+found recent [Open Math Agents work](https://github.com/lefttosolve2/open-math-agents/commit/64f88e7cc7b684dee13fca8ee4fde98fec8d7574).
+The relevant diff concerns a local hyperbola configuration in a
+branch of the $k=5$ upper bound. We inspected its scope, did not
+compile it and used none of its conclusions. See also the
+[separate problem listing](https://aixiv.online/problems/erdos-827).
+The searches found no convincing general resolution. They are
+incomplete evidence about priority.
+
+**Changing the comparison.** The previous log ends with a question
+about recording all sector changes on one path. For a fixed terminal
+path, one can take the product of the ancestor polynomials and the
+pulled-back planar discriminants, including coefficient tests for
+leading terms. In three dimensions its degree is $O(\ell b^2)$
+for depth $\ell$ and degree budget $b$ using square-free factors
+and resultants. The complement thus has $O((1+\ell b^2)^3)$
+components. On a component, simple ordered roots over the base
+have a fixed sector for each ancestor. Even after this refinement
+the endpoint-pair count gives no demonstrated power saving.
+It leaves the possibility of many small pieces in the same sector.
+
+We switched to three marked points. Recording the second derivative
+makes the ambient space four-dimensional. The naive comparison
+by ordered second derivatives fails because the difference can
+oscillate. Even $f=(x^3-x)^2-1/1000$ has six zeros while
+$f''+1000 f$ is strictly positive on $[-3/2,3/2]$. Trying to use
+just a strict differential inequality after rescaling also fails
+at a double Euler root. [The comparison proof](triples.md)
+uses uniform cuts defined by tests on individual graphs. A
+hypothetical obstruction would have constant semialgebraic types
+on a three-intersection interval in a real closed field. The
+constant-coefficient and Euler limits have to be algebraic.
+At a double root the first variation would make $\log t$ algebraic.
+For distinct scales the last secant estimate takes the position
+difference at the larger of the two radii. Interchanging those
+radii would lose the required uniform bound.
+
+**Two derivations.** [The incidence proof](curvature.md) controls
+triples of marks by the rank of tangent evaluations at a coefficient
+point. On each regular piece an integral of three derivatives stays
+in a complex sector and hence cannot vanish. A second-jet partition
+then keeps every repeated triple in a single leaf. Solutions on the
+partition wall belong to a parameter family of dimension at most two
+by local uniqueness of the associated differential equation.
+Counting those solutions separately gives
+$I\lesssim r^{24/55}w^{52/55}$ for the required ranges of $r$ pivots
+and $w$ distinct comparison sextics.
+
+The [cutting argument](cutting.md) instead applies the comparison
+theorem to both signs of a positive quadratic perturbation. This
+also deals with curves on the wall, including even order contacts.
+It gives $O_{D,\epsilon}(N^{4/3+\epsilon})$ open arcs meeting at
+most twice per pair for $N$ distinct irreducible plane curves of
+degree at most $D$, the bounded-degree case $k=2$ of
+[Zahl's Conjecture 5](https://arxiv.org/pdf/1807.06580#page=2).
+A coefficient partition gives a second derivation of the same
+estimate, with a more general statement for dimensions $s\ge3$.
+Both derivations depend on the comparison proof.
+
+For $D=\lceil n^{67/209}\rceil$, $W=n^4/D^4$ and $S=D^{1/3}$,
+the path assignments of [the nested proof](nested.md) give
+$$
+ n^{24/55}W^{52/55}S^{-3/55}\asymp n^3 .
+$$
+The lists of radii now give energy at most $n^{6-217/209+o(1)}$.
+This also gives $h(n)\ge n^{217/209-o(1)}$ for
+[Erdős 831](https://www.erdosproblems.com/831). Random selection and
+deletion give the threshold exponent above.
+
+**References checked.** [Coste, Theorem 4.1](https://arxiv.org/pdf/2611.31550#page=62)
+gives the semialgebraic triviality used for uniform component tests.
+See the [ultraproduct construction](https://plato.stanford.edu/entries/modeltheory-fo/)
+for transfer. The partitions use [Guth, Theorems 0.1 and 0.3](https://arxiv.org/pdf/1410.8871)
+and [Agarwal, Aronov, Ezra and Zahl, Proposition 2.5 and Theorem 3.6](https://arxiv.org/pdf/1812.10269#page=13).
+The coefficient proof uses [Barone and Basu](https://arxiv.org/abs/1104.0636)
+and [Sharir and Zahl, Theorems 1.2 and 1.3](https://arxiv.org/pdf/1604.07877).
+The new [Chan and Zheng cutting theorem](https://arxiv.org/pdf/2612.08300)
+concerns circles and parabolas. Its hypotheses do not cover the
+sextics in the application.
+
+**Checks and adversarial review.** Independent agents challenged
+the comparison proof, the incidence steps and the unrestricted
+application, then separately the wall perturbation and coefficient
+dimensions. The proof clarifies the case of zero slope partials,
+boundedness in the real representatives, the scope of transfer,
+vertical lines and the exact-degree parameter spaces. One objection
+was that arbitrarily many absolutely irreducible curves can each
+have one real point on a fixed line. For example
+$y^2+(x-a)^2+(x-a)^4=0$ has just $(a,0)$ over the reals.
+The final incidence proof counts divisors of the partition
+polynomial and applies Bézout to all other curves, including this
+case. The reviewer rechecked the correction. No open objection
+from these internal reviews remains. They are neither external
+verification nor formal proofs.
+
+* [Comparison tests](experiments/triples.py) give the six sign
+  changes, a positive Bernstein bound on 300 intervals, and 8,352
+  rational cases for the secant estimates.
+* [Incidence tests](experiments/curvature.py) check the affine
+  exponent inequalities at all corners of the input rectangle,
+  the final balance and 43,680 determinants in the Gaussian integers.
+* [Cutting tests](experiments/cutting.py) certify signs around
+  1,296 triples of zeros of prescribed orders, and check 15,136
+  exponent choices including 14,040 strict comparisons. These
+  are finite controls. In particular no numerical test proves the
+  compactness argument or the universal cutting theorem.
+
+**Remaining obstruction and next experiment.** More derivatives
+alone look unpromising. Even supposing that curves can be cut at
+cost $w^{1+1/j+o(1)}$ to at most $j-1$ meetings and that $j$
+evaluations work, the dimension-eight balance in this approach is
+$$
+ T=(r^8/w)^{1/(24-j-8/j)}.
+$$
+The denominator is $18,55/3,18$ for $j=2,3,4$. A smaller $T$ is
+better. A fourth mark would already lose the advantage. At the
+triple balance a full ordinary coefficient leaf has about $T^3$
+curves and the predicted total of $T^4$ selected arcs there
+matches the cutting cost. For the next experiment count the
+**distinct triples actually occupied** in a planar chamber by
+curves from the same motion label. The current proof allows every
+triple in that chamber. A saving by a fixed power in this count
+on labels carrying the bulk of incidences would change the balance.
+One must use the geometry of the anchors or another extra condition
+to exclude saturation. Even a further improvement here would leave
+the gap to the construction and the exact values unresolved.
 
 ## Pairs of endpoints and tangent partitions · 21 December 2026
 
