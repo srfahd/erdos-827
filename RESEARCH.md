@@ -463,3 +463,35 @@ on 21 December. The acknowledgement confirms queue entry only.
 The proposed page is `/submission/hw549x` if published. No external
 verdict was available at submission time. The next mathematical target
 is the local incidence estimate above.
+
+### An obstruction after hw549x
+
+[Local comparison analysis](proximity.md) · [Exact check](experiments/proximity.py)
+
+Simply putting matched endpoints into two arbitrarily small disks does
+not reduce the parameter rank from eight to seven. The projective
+coefficient map has full rank on an open piece even with these disk
+restrictions. Eight independent pivot evaluations give at least
+$\lfloor m/8\rfloor^8$ traces on an $m$-point pivot set. Even inside a small
+arc one can make every pair of $M$ graphs intersect at least seven times
+by perturbing the eight heights alternately. The construction imposes
+no bound on how many distinct anchors must be used over all traces.
+
+The tempting replacement of a short secant by one tangent also fails.
+Four exact comparisons can hold at arbitrarily close paired bases while
+the four gradient rows at the midpoint are independent. In the example
+the corresponding zeros given by Rolle's theorem already differ at
+quadratic order for the first two pivots. A separate reviewer checked
+the rank proof and the Taylor coefficients, and independently confirmed
+the determinant orders certifying general position. This is a check on
+a failed proof strategy, not an additional claim in hw549x.
+
+**Remaining question.** A size constraint on the common pool of anchors
+could still help. In the regime of the upper bound there are about
+$n^{46/17}$ candidate comparisons formed from just $n$ anchors. Any
+argument based on sharpness of the entire continuous family must explain
+whether a comparable set of rich curves can occur with so much anchor
+reuse. A next test is to fix a near pair $a,c$ and count the allowed
+partners $b,d$ for which many different pivots from the same pool give
+equality, summing over the first pairs only after controlling the overlap
+of their pivot sets.

@@ -43,6 +43,7 @@ python3 -B experiments/mixed.py
 python3 -B experiments/filtering.py
 python3 -B experiments/prior37.py
 uv run --with sympy==1.14.0 python -B experiments/exchange.py
+uv run --with sympy==1.14.0 python -B experiments/proximity.py
 ~~~
 
 * The power calculations use rational arithmetic. The filter agrees with
@@ -53,6 +54,10 @@ uv run --with sympy==1.14.0 python -B experiments/exchange.py
   including a choice of removed anchor that would repeat the same
   hyperbola. It uses rational intersection points. It does not construct
   all the possible sextic components.
+* The [proximity check](proximity.md) treats the local rank of the
+  sextic family. Even very close corresponding endpoints need eight
+  parameters for the full family. This follow-up explains a limitation
+  of a possible improvement and is separate from the submitted estimates.
 * The 37-point test concerns [an external claim about an intermediate bound](PRIOR-ART.md#follow-up-searches-and-independent-37-point-check).
 * The reference function uses the original circle tables with the new
   recursive filter. The complexity theorem allows either family of tables.
