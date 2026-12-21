@@ -123,6 +123,8 @@ $\ell_{ab}$, hence zero since the normal has unit length. The
 coprime polynomials $Q_a,Q_b$ must then divide their respective
 derivatives of degree at most one. This forces both velocities zero.
 
+Rotate axes so all anchor horizontal coordinates are distinct.
+Keep this coordinate system for all coefficient norms.
 Let $\|G\|$ mean the Euclidean norm of its coefficient vector and
 write $g_Y=G/\|G\|$, with velocity understood. Every unit polynomial
 of degree at most five vanishes at at most 30 distinct pivots of any
@@ -133,8 +135,7 @@ velocity. Indeed, for each choice of 31 pivots on the sextic, the
 maximum absolute evaluation has positive minimum on the unit sphere.
 There are only finitely many choices.
 
-Rotate axes so all anchor horizontal coordinates are distinct.
-For each of four horizontal orientations in the [path lemma](https://github.com/srfahd/erdos-827/blob/feat/circumradii/paths.md) (proved below in the combined paper), use
+For each of four horizontal orientations in the [path lemma](https://github.com/srfahd/erdos-827/blob/97423e7edd39a967a91bfcdf571c0a1ad58e0a95/paths.md) (proved below in the combined paper), use
 the seven variables there to specify positions and velocities,
 undoing the reflections before evaluating $G$. Set
 $G_0=\|b-a\|^3 G$, polynomial in all variables by differentiation

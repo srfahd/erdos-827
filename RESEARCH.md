@@ -2,7 +2,7 @@
 
 ## Current status
 
-A [new upper bound](output/pdf/paths.pdf) is in adversarial review.
+A [new upper bound](output/pdf/paths.pdf) passed internal adversarial review.
 The general threshold and the sharp order are still open. The
 [hyperbola paper](output/pdf/hyperbola.pdf) was submitted as a
 partial result on 21 December 2026 under [y4dv9r](SUBMISSION.md).
@@ -43,7 +43,11 @@ The integer algorithm uses the new bound with no change in its input.
   a small derivative. The routine in [tangent.py](experiments/tangent.py)
   checks the widened incidence range, the padding, the balancing
   exponents and the threshold with rational arithmetic. It does
-  not establish any geometric input.
+  not establish any geometric input. A second referee examined the
+  application and its dependencies. The final draft fixes the axes
+  before choosing the coefficient norm and tolerance, specifies
+  distinct entries and pins the link to the path lemma. No internal
+  objection remains. No external verification is claimed.
 * **Prior art check.** Revisited the [open tracker](https://erdosproblemaday.com/problem/827).
   Recent GitHub hits in open-math-agents
   [e46ada6](https://github.com/lefttosolve2/open-math-agents/commit/e46ada6f1a94e87bc4eb4f98f9dbedb48fb0d2a0),
@@ -51,7 +55,7 @@ The integer algorithm uses the new bound with no change in its input.
   and [38d1b33](https://github.com/lefttosolve2/open-math-agents/commit/38d1b335fda8b96e37c7ac2ecb7b0e30669c6db1)
   concern reductions for $k=5$. They supply no general solution.
   This check cannot prove priority.
-* **Next step.** Finish the application review and test whether a
+* **Next step.** Test whether a
   multiscale count can replace the single use of the path lemma.
   Simply reapplying the argument on arbitrary subfamilies is invalid
   because the exceptional-pair estimate is absolute, relative to the
