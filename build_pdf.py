@@ -50,7 +50,7 @@ def page_furniture(width, height, index, pages, title):
 
 def build(sources, title, filename):
     sections = [typeset(s) for s in sources]
-    if filename in ("paths.pdf", "metrics.pdf", "motions.pdf"):
+    if filename in ("paths.pdf", "metrics.pdf", "motions.pdf", "rigidity.pdf"):
         sections[0] = "#set text(size: 11.25pt)\n" + sections[0]
     if filename in ("bounds.pdf", "fields.pdf"):
         sections[-1] = "#set text(size: 11pt)\n" + sections[-1]
@@ -99,3 +99,4 @@ if __name__ == "__main__":
     build(("motions.md",), "Filtering by repeated motions", "motions.pdf")
     build(("angular.md", "angular-limit.md"), "An angular kernel for distinct circumradii", "angular.pdf")
     build(("close.md",), "Close triples on algebraic curves", "close.pdf")
+    build(("rigidity.md",), "Product rigidity for circumradius comparisons", "rigidity.pdf")
