@@ -50,7 +50,7 @@ def page_furniture(width, height, index, pages, title):
 
 def build(sources, title, filename):
     sections = [typeset(s) for s in sources]
-    if filename in ("paths.pdf", "metrics.pdf"):
+    if filename in ("paths.pdf", "metrics.pdf", "motions.pdf"):
         sections[0] = "#set text(size: 11.25pt)\n" + sections[0]
     if filename in ("bounds.pdf", "fields.pdf"):
         sections[-1] = "#set text(size: 11pt)\n" + sections[-1]
@@ -96,3 +96,4 @@ if __name__ == "__main__":
     build(("arithmetic.md",), "Arithmetic bounds for distinct circumradii", "arithmetic.pdf")
     build(("frequency.md", "nash.md"), "A Fourier bound for Sidon subsets", "frequency.pdf")
     build(("barrier.md",), "Limits of the shell argument", "barrier.pdf")
+    build(("motions.md",), "Filtering by repeated motions", "motions.pdf")
