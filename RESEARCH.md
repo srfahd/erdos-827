@@ -123,6 +123,16 @@ the full regression suite passed. All previously tested scripts
 were unchanged between these two revisions.
 There is no verdict on this submission yet.
 
+[Binary seven-cube and chord tests, sxx72z](SUBMISSION.md) were
+submitted together as partial results on 21 December 2026. The form
+and email confirmed queue placement. No verdict yet. At
+[5fc44bd](https://github.com/srfahd/erdos-827/tree/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac)
+all 243 tracked files matched the public archive. All 50 PDFs
+rebuilt byte for byte, the regression suite passed and a fresh C++17
+build from the extracted archive reproduced every count in the first
+enumeration. The alternate enumeration was run separately as recorded
+below. No external review of these new results has been received.
+
 ## Binary seven-cube and chord tests · 21 December 2026
 
 **What remains open.** [The catalogue](https://erdosproblemaday.com/problem/827)

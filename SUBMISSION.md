@@ -1,5 +1,47 @@
 # Erdős Problem a Day submission log
 
+## Binary seven-cube and chord tests · sxx72z
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**sxx72z** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/sxx72z`. We requested grouping with our earlier work on 827.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 243 tracked files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac).
+
+### Submitted text
+
+**Erdős 827 — an exact binary cube maximum, two planar configurations and a chord-counting estimate**
+
+Please group these partial results with our earlier work on 827 for review. The finite computations in the first note are self-contained. The second uses coefficient and selection lemmas from our earlier papers. The unrestricted problem of determining the least size $n_k$ that forces $k$ points with distinct circumradii on all triples is still open. General position throughout means no three collinear and no four concyclic.
+
+**Finite theorem.** The maximum size of a Sidon subset of the binary seven-cube, with coordinatewise ordinary integer addition, is 24. This gives $n_{25}\ge129$. We also get $n_{16}\ge65$ and $n_{1+\lfloor(81m+144)/10\rfloor}\ge64m+1$ for every positive integer $m$. The planar projections on 64 and 128 points have exactly 15 and 24 as their respective largest rainbow sizes. These inequalities are lower bounds on the thresholds. We do not claim their sharpness.
+
+[OEIS A309370](https://oeis.org/A309370) credits Christian Sievers for the lower bound 24. [Jared Wilder's search](https://github.com/jaredwilder/binary-sidon-f7/blob/3cc86365f2864cf8509032a31c529684c2c5c21c/README.md) records an upper bound of 30 and unresolved cases at 25. We found no prior proof of the exclusion of 25, though priority is uncertain. We use the known projection argument of SamKorsky and check the two planar examples directly.
+
+Split any putative 25-set into two sections of the six-cube. Both must be Sidon and their nonzero ordered difference sets must be disjoint. A weighted count of short differences restricts the 13+12 split. Two C++17 implementations checked all splits, with different symmetry filters and arithmetic. They share the mathematical reduction. The first performed 320,644 second-section searches and the second 7,837,028. Neither admits a compatible completion. Compile and run as in cubes67.pdf §§2–3. The first program suffices and took approximately 91 seconds on one CPU thread. Run `python3 -B experiments/cubes67.py` to check the witnesses, projections and small tables by integer arithmetic. The program checks 341,376 triangles in the 128-point set.
+
+**Upper estimate under a geometric hypothesis.** If the points admit a projective chart in the unit square with at most $O(n^{1/4})$ points in every rectangle of dimensions $n^{-1/4}$ by $n^{-1/2}$ in any orientation, then $O(k^{80/17}(\log(2k))^{-16/17})$ points suffice. All radii are those in the original coordinates.
+
+Chords.pdf proves a more general estimate for any configuration. On short arcs of a comparison curve, ordered chords give the same signs on a list of probes. Count determining tuples on each arc with multiplicity to bound the excess of rich comparisons via a seventh moment. See also the grid work of Ezra and Sharir cited there. The estimate yields a necessary condition at multiple scales on any set approaching the earlier unrestricted energy exponent. Section 5 extends the argument to fixed definable families of probes and constructs configurations where the small-moment criterion fails on every large subset despite the absence of radius ties. Run `python3 -B experiments/chords.py` for finite sign counts and exponent checks. These tests do not certify the asymptotic arguments.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents designed the arguments, wrote and ran both enumerations and the projection checks, searched the literature and GitHub, and conducted adversarial reviews. Fahd Afwallah commissioned and authorized this submission. No human peer review or formal proof verification is claimed.
+
+### Links submitted
+
+* [cubes67.pdf](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/output/pdf/cubes67.pdf)
+* [cubes67.cpp](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/experiments/cubes67.cpp)
+* [cubes67_alt.cpp](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/experiments/cubes67_alt.cpp)
+* [cubes67.py](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/experiments/cubes67.py)
+* [chords.pdf](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/output/pdf/chords.pdf)
+* [chords.py](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/experiments/chords.py)
+* [pivots.md](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/pivots.md)
+* [incidences.md](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/incidences.md)
+* [shared.md](https://github.com/srfahd/erdos-827/blob/5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac/shared.md)
+
 ## Unequal trees and digit grids · huh4bn
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

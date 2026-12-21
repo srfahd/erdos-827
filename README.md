@@ -8,6 +8,11 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Latest partial submission [sxx72z](SUBMISSION.md)** · [Binary seven-cube](output/pdf/cubes67.pdf) · [Chord directions](output/pdf/chords.pdf)
+
+The form and confirmation email placed both papers in the review
+queue on 21 December 2026. The unrestricted problem remains open.
+
 ## Current bounds for arbitrary point sets
 
 [Partial update yud68a and supplements 4869ne, 8x27nj and mjwfs3](SUBMISSION.md)
