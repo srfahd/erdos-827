@@ -110,3 +110,4 @@ if __name__ == "__main__":
     build(("displacement.md",), "Displacement grids for distinct circumradii", "displacement.pdf")
     build(("shared.md",), "How many groups must share a circumradius?", "shared.pdf")
     build(("tubes.md",), "Distinct circumradii from projection estimates", "tubes.pdf")
+    build(("annuli.md",), "Distinct circumradii across many distance scales", "annuli.pdf")
