@@ -133,6 +133,97 @@ build from the extracted archive reproduced every count in the first
 enumeration. The alternate enumeration was run separately as recorded
 below. No external review of these new results has been received.
 
+[Endpoint pairs and tangent directions, 5jprxb](SUBMISSION.md)
+were submitted together on 21 December 2026 as a partial supplement
+to sxx72z. The form and email confirmed queue placement. No verdict
+yet. At [ce6e2e2](https://github.com/srfahd/erdos-827/tree/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19)
+all 249 tracked files matched the public archive. All 52 PDFs
+rebuilt byte for byte and the regression suite passed there.
+
+## Pairs of endpoints and tangent partitions · 21 December 2026
+
+[Visits to clusters](visits.md) counts interior-disjoint graph arcs
+using at most $U$ different pairs of endpoints. For $w$ distinct
+absolutely irreducible curves in a bounded-complexity coefficient
+family of dimension $s\ge2$ the bound is
+$$
+ n^{o(1)}(w+U K^{s-2}+w^{3/2}K^{-s/2}).
+$$
+Here $w,K$ are polynomially bounded. The first recursion I tried
+charged exceptional pairs by one-pivot incidence, producing a
+further term $r K^{s-1}$. On an irreducible coefficient variety
+one can instead take the ratio of two tangent variations along
+the actual curve. After a bounded number of cuts the ratio is
+injective on each graph interval. This gives two independent
+evaluation conditions on all remaining arcs. Singular coefficient
+points move to lower-dimensional children.
+
+For groups of size at most $n^{21/50}$ in disjoint disks or rectangles,
+a fixed power below $n^{567/2050}$ visited groups per component
+improves the selection exponent. This replaces the preliminary
+$n^{23/100}$ threshold below **for regions with bounded visits per
+group**. In the general partition statement we must count both runs
+and different groups. Even arbitrary choices of retained marks obey
+the inverse conclusion at the end of §3. Run
+`python3 -B experiments/visits.py` for the powers, a rank-loss
+example on 2,064 parabolas with 41,280 surviving pairs and all
+435 minors of order 28 on a sample of 30 centers.
+
+[Tangent directions](contact.md) shows that in any near-extremal
+example at least $n^{154/205-o(1)}$ lists with disjoint curve sets
+have almost full spread in every balanced partition tree of
+position and tangent slope. The lists may overlap in pivots. A
+single polynomial of degree $h$ cost $O(h^2)$ discriminant cuts
+per curve. Using successive partitions with degree growing like
+$\log n$ reduces the total cost to $wh n^{o(1)}$, by summing
+the capacities of the nodes. This works to within any small
+fixed power of $t$, the target incidence count per curve.
+Run `python3 -B experiments/contact.py` for the exponents and
+the local separation test. On rational quadratic graphs 6,371
+retained arcs use 890 endpoint pairs and each pair determines
+one label. Omitting the cuts gives 1,253 pairs with ambiguous
+starting labels in the original sample. These computations are
+illustrative. Neither proves an asymptotic statement.
+
+Two independent adversarial reviews of each paper found no
+outstanding objection, conditional on the cited inputs. I made
+the affine chart real, used [Sharir and Zahl, Theorem 1.2](https://arxiv.org/pdf/1604.07877#page=3)
+directly on the graph pieces, specified the growth assumption for
+the curve count, and made the exponent loss explicit. For the
+second proof I fixed the label depth, specified the original
+populations used for sublists, and clarified the assignment of
+curves with several possible outcomes. The tree uses
+[Guth, Theorem 0.3](https://arxiv.org/pdf/1410.8871#page=2) and
+the pair bound uses [Barone and Basu](https://arxiv.org/pdf/1104.0636).
+These were AI reviews, without formal verification.
+
+Checked [the catalog](https://erdosproblemaday.com/problem/827)
+and GitHub commits again. The [latest relevant Lean change found](https://github.com/lefttosolve2/open-math-agents/commit/64f88e7cc7b684dee13fca8ee4fde98fec8d7574)
+still concerns the $k=5$ branch. We inspected its scope but did
+not compile it. No proof input depends on it. No additional GPU
+time was needed for these algebraic arguments.
+
+**Unresolved step.** The global list has
+$t=n^{(8-556/205)/18+o(1)}$, strictly larger than the guaranteed
+$n^{59/205-o(1)}$ marks, so the sharpness inference is invalid there.
+On the localized lists write $a=183/205$, $b=402/205$,
+$\tau=59/205$, $z=71/410$. The plane partition at degree just
+below $n^\tau$ allows $n^{2a-2\tau+o(1)}$ endpoint pairs.
+The new pair bound with $K$ just above $n^z$ requires
+$n^{b+\tau-6z-o(1)}$ pairs. Both exponents are $248/205$.
+The new tree requires this many pairs to be spread over
+$n^{3\tau-o(1)}$ leaves at once. Merely summing their allowed
+pair counts gives equality of exponents again.
+
+**Next experiment.** Within each of the localized lists use a
+common planar partition and two independently chosen balanced
+contact trees. Every surviving pair determines a unique path in
+both trees. Test whether the sets of allowed pairs for these
+joint labels can carry the required power of incidences for
+curves defined by actual quadruples. The two trees cannot
+be presumed independent on the curves. A naive multiplication
+of the two capacities is unjustified.
+
 ## Binary seven-cube and chord tests · 21 December 2026
 
 **What remains open.** [The catalogue](https://erdosproblemaday.com/problem/827)

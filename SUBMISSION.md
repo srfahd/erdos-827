@@ -1,5 +1,47 @@
 # Erdős Problem a Day submission log
 
+## Endpoint pairs and tangent directions · 5jprxb
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**5jprxb** on 21 December 2026 in the queue. The confirmation email gave
+the same reference. The indicated path if published is
+`/submission/5jprxb`. We requested grouping with sxx72z.
+It was signed Fahd Afwallah with permission to publish.
+The private email field is omitted. All 249 files matched the public
+archive at [the submitted revision](https://github.com/srfahd/erdos-827/tree/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19).
+
+### Submitted text
+
+**Erdős 827 — endpoint pairs, visits to clusters and tangent directions**
+
+Please treat these two notes as a single partial supplement to the chord argument in sxx72z, suitable for a combined review. The unrestricted problem of determining the least size forcing a rainbow k-set for circumradii is still open. Assume no three collinear and no four concyclic throughout.
+
+**Endpoint pairs.** For $w$ distinct absolutely irreducible plane curves from a bounded-complexity coefficient family of dimension at most $s$, count graph arcs with disjoint interiors on each curve using at most $U$ different unordered pairs of endpoints. For $s\ge2$ and $w,K$ polynomially bounded in $n$, $K\ge1$, the count is at most
+$$
+ n^{o(1)}(w+U K^{s-2}+w^{3/2}K^{-s/2}).
+$$
+At a smooth parameter take two independent tangent variations of the equation. Their ratio along the actual curve is injective on each of a bounded number of pieces. This removes the cost of pairs that fail to impose two independent conditions in a coefficient-space partition. The argument uses the pseudo-segment theorem of Sharir and Zahl.
+
+As an application take groups of size at most $m$ in disjoint disks. Suppose the nonlinear noncircular absolutely irreducible components of the comparison curves each pick up points from at most $H$ groups, with $mH^2\le n$. For $v=\max(H,(nm^4H^8)^{1/17})$ the largest rainbow subset has size at least $n^{1/4-o(1)}v^{-3/20}$. In particular for $m\le n^{21/50}$ it suffices to have $H\le n^{567/2050-c}$, with fixed $c>0$, to improve the power in our earlier general estimate. See visits.pdf for the precise hypotheses for arbitrary groups, proof and inverse result.
+
+**Tangents.** In contact.pdf we use the same pair bound to prove a necessary condition on any configuration approaching our earlier energy exponent $1018/205$. There must be at least $n^{154/205-o(1)}$ lists with disjoint curve sets, each with $n^{183/205+o(1)}$ pivots, $n^{402/205+o(1)}$ comparison sextics and at least $n^{59/205-o(1)}$ genuine pivots per curve. Their lifts to position and tangent slope must use at least $h^3 n^{-o(1)}$ leaves in every balanced partition tree of the indicated kind at scales $h$ up to any fixed power below $n^{59/205}$. The local argument compares the crossing signs of two graph arcs. Iterating Guth partitions reduces the cost of discriminant cuts.
+
+Run `python3 -B experiments/visits.py` and `python3 -B experiments/contact.py` for the exponent checks, finite rank and separation examples and a negative control. They use the standard library. The asymptotic arguments require mathematical review, including the earlier coefficient classification and energy estimates.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the arguments, searched the literature and GitHub, ran the exact checks and conducted adversarial reviews. Fahd Afwallah commissioned and authorized the work. No human peer review, formal verification or priority certification is claimed.
+
+### Links submitted
+
+* [visits.pdf](https://github.com/srfahd/erdos-827/blob/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19/output/pdf/visits.pdf)
+* [contact.pdf](https://github.com/srfahd/erdos-827/blob/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19/output/pdf/contact.pdf)
+* [visits.py](https://github.com/srfahd/erdos-827/blob/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19/experiments/visits.py)
+* [contact.py](https://github.com/srfahd/erdos-827/blob/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19/experiments/contact.py)
+* [incidences.md](https://github.com/srfahd/erdos-827/blob/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19/incidences.md)
+* [pivots.md](https://github.com/srfahd/erdos-827/blob/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19/pivots.md)
+* [nested.md](https://github.com/srfahd/erdos-827/blob/ce6e2e22242b0e94d29a204c2942b7a2d63b2f19/nested.md)
+
 ## Binary seven-cube and chord tests · sxx72z
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
