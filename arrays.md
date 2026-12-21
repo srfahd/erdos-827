@@ -435,4 +435,62 @@ It also compares the radius counts in the group and array models
 for six labellings using the symmetric group on three letters.
 These finite tests are separate from the asymptotic proof.
 
+## 7. Why the array estimate alone cannot close the gap
+
+The abstract colouring proposition of [rich comparisons](https://github.com/srfahd/erdos-827/blob/8a34213006a7a99c9c9789a7d96fde11e54a4498/pivots.md)
+§4 can be strengthened as follows. In that proposition there are
+$N$ vertices, $M=\lceil N^{212/205}\rceil$ colours on unordered
+triples, no equal colours on triples sharing two vertices, and
+largest rainbow size $\asymp(M\log N)^{1/5}$. One may keep all
+its conclusions while requiring **simultaneously** for every
+array in Theorem 1 and every choice of prescribed colours $r_i$
+that at most $O(s^{5/2})$ index triples succeed. Here success
+requires three different vertices with the prescribed colour.
+Thus even a stronger array bound together with the numerical
+constraints of that proposition would be insufficient for a
+better power in selection. These abstract colourings are not
+realizable as circumradii in general position.
+
+Choose the uniform proper colouring used there. We first claim
+that with probability tending to one, whenever $l\le\sqrt N$,
+three $l$-by-$l$ arrays, this time allowing blanks but with all
+filled entries **globally distinct**, have at most $12l^2$
+successes. A success uses three filled cells. For any fixed
+choice of these arrays and colours, $H=12l^2$ successful
+index triples require prescribed colours on $H$ distinct
+unordered triples. The probability of these specified colours
+is at most $(2/M)^H$ by the conditional estimate in that proof.
+Thus for $l\ge12$ a union bound gives
+
+$$
+ (N+1)^{3l^2} M^l\binom{l^3}{H}(2/M)^H
+ \le (N+1)^{3l^2} M^l (e l/(6M))^{12l^2}
+ \le N^{-2l^2}
+$$
+
+for sufficiently large $N$. Sum over $l$, with smaller $l$
+automatic. Intersect this high-probability event with those
+of the cited proposition.
+
+Now take any arrays of side $s$ as in Theorem 1, so $s\le N$.
+For sufficiently large $s$ sample $l=\lfloor\sqrt{s}/10\rfloor$
+indices uniformly without replacement on each axis, independently
+across axes. Blank every cell whose entry occurs more than
+once anywhere in the three sampled arrays. Fix a success and
+condition on sampling its three indices. Each of its three
+entries occurs in at most $s$ cells in each array. Among the
+other occurrences per array, at most two can share exactly
+one of the fixed indices by row and column injectivity. None
+can share both, because the three fixed cells contain
+distinct entries. Each occurrence sharing one is retained
+before blanking with probability at most $l/s$, and each
+sharing neither with probability at most $(l/s)^2$. Thus
+the chance the success survives blanking, under the conditioning,
+is at least $1-9(2l/s+l^2/s)\ge1/2$ for large $s$.
+
+If the full number of successes was $T$, the expected surviving
+number is at least $T(l/s)^3/2$, and the blanked arrays always
+have at most $12l^2$. Therefore $T\ll s^3/l\ll s^{5/2}$.
+Bounded $s$ can be absorbed in the constant.
+
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed these arguments at Fahd Afwallah's request. They await external review.

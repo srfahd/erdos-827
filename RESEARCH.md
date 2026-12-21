@@ -107,6 +107,18 @@ a bare forbidden-pattern assertion to all sizes. The proof gives
 no bound on how frequently this pattern must occur among arbitrary
 equal-radius triangles. That missing implication is substantive.
 
+Section 7 makes the obstruction precise. The low-rainbow abstract
+colourings of [rich comparisons](pivots.md) §4 can satisfy the
+stronger bound $O(s^{5/2})$ for **every** array and every permitted
+list of prescribed colours. A union bound handles partial arrays
+with distinct filled entries. Independently sample about $\sqrt s/10$
+indices on each axis and blank all repeated entries. Conditional
+on a given success being sampled, it survives the blanking with
+probability at least one half. This transfers the estimate to
+all arrays. An independent adversarial review checked this
+argument. Thus trying to force arrays from the earlier numerical
+bounds alone cannot work.
+
 **Counting motion failures.** The new argument fixes velocity walls
 to compare the change in each measured coordinate with a real cut.
 The motion duration is exactly one. This yields a box for the
