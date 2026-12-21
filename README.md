@@ -276,6 +276,14 @@ uv run --with sympy==1.14.0 python -B experiments/pencils.py
 uv run --with sympy==1.14.0 python -B experiments/arithmetic.py
 ~~~
 
+### Counting pairs of triangles on digit grids
+
+[Two triangles at once](output/pdf/pairjets.pdf) allows
+perturbations up to $t^{1.398d}$ in the grid below.
+The method combines weighted ranks with extra equations
+obtained at rank deficiencies. The [check](experiments/pairjets.py)
+uses only the Python standard library.
+
 ### Recovering digits from equal radii
 
 [Truncated comparisons](output/pdf/jets.pdf) give a power gain

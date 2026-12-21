@@ -112,6 +112,54 @@ all 221 tracked files matched the public archive. All 44 PDFs
 rebuilt byte for byte and the regression suite passed there.
 There is no verdict on this submission yet.
 
+## Pair comparisons below the single-triangle precision · 21 December 2026
+
+[Counting pairs](pairjets.md) gets past the single-triangle
+cutoff in the entry below. For arbitrary general-position moves
+by at most $t^{1.398d}$ in the same grid, the selection exponent
+exceeds $212/1025$ by a fixed amount. The obstruction to the
+disk test persists. No improvement in the general exponent
+is inferred.
+
+**What changed.** One can compare two formal radii by a single
+system of polynomial equations on eight displacement coordinates.
+Take independent digit columns starting at the latest positions.
+Large rank at each of the chosen cutoffs gives enough weighted
+columns. Otherwise one gets a short relation between the two
+gradients. Differentiating this additional relation gives more
+independent columns even when the first relation has small rank.
+Compensating the extra columns only up to the last auxiliary
+equation can leave a baseline column unaccounted for. The proof
+compensates through $M+3h$ to allow a nonzero order on the
+original gradient. The reviewers also observed that the valuation
+cutoff itself can be used as the perturbation exponent.
+
+For regular pairs, the lower bounds on the saving in the
+exponent, up to $o(1)$, are $1.0349093796875$ and
+$1.0359166079375$, both above $212/205$. Run
+`python3 -B experiments/pairjets.py` to recompute the
+rational bounds and 2156 examples of the column operations.
+The proof of a gain for the exceptional part still uses
+[the subcollection theorem](shared.md) (1). Three adversarial
+AI reviews found no open objection conditional on cited results.
+
+**Remaining problem.** A truncated equality with precision only
+$d+o(d)$ on this grid provides only $l+o(d)$ possible ranks
+on the top $l$ digits, since their columns vanish through degree
+$d-l$. Thus summing the weights of independent columns of the
+comparison alone gives at most $1/2+o(1)$ in the exponent.
+More fundamentally, arbitrary real points lack the integer
+coefficient bounds that turn an exact tie into a formally
+vanishing initial segment. The [growing digit grid](notes/diskcodes.md)
+also rules out proving a universal gain by forcing heavy disk
+vertices in a dense sample. A concrete next step is to study
+the radius equations when the same base appears in several
+comparisons at different pivots. Look for an additional real
+incidence inequality controlling these linked comparisons
+without relying on integer specialization. That information
+is absent from the eight-coordinate rank test. The gap between
+the unrestricted bounds remains open.
+
 ## Truncated radius comparisons on the growing grid · 21 December 2026
 
 **Progress on the obstruction below.** [Recovering late digits](jets.md)
