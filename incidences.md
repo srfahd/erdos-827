@@ -8,7 +8,7 @@ For any list of $L\ge 1$ distinct positive numbers, let $T$ count the
 **Theorem.** Uniformly in the list, for every $\varepsilon>0$,
 
 $$
-T^2\ll_\varepsilon n^{499/100+\varepsilon} L.
+T^2\ll_\varepsilon n^{199/40+\varepsilon} L.
 $$
 
 Two consequences are a superlinear lower bound on the number of radii and a
@@ -44,30 +44,35 @@ Both coefficients in the last factor are nonzero. Thus $F$ is nonzero and
 the restriction has three distinct double roots $a,b,p$. The same statement
 holds with the bases exchanged.
 
-## 2. How often can a component occur?
+## 2. Multiplicity and dimension
 
 Fix a real absolutely irreducible plane curve $\Gamma$ with affine equation
-$G=0$, of total degree $D$ between 2 and 6, other than a circle. Write
-$r=|P\cap\Gamma|$. Count ordered quadruples of distinct points of $P$
-for which $G$ divides $F$. We claim that their number is at most a constant
-times
+$G=0$, of total degree between 2 and 6, with a real affine point, other
+than a circle. Write $r=|P\cap\Gamma|$. We count ordered quadruples of
+distinct points of $P$ for which $G$ divides $F$.
 
-$$
-\begin{cases}
-n+r^2 & D=2,\\
-1+r^2 & D=3,\\
-1+r   & D\ge4 .
-\end{cases}
-$$
+**An endpoint on each line.** The projective closure of $\Gamma$ has
+a defining form dividing the degree-six homogenization in Section 1.
+If neither $a$ nor $b$ belongs to $\Gamma$, restriction to $ab$ shows
+that all roots of this form on the projective line must be at $p$,
+with total multiplicity at most two. The only possible case is a conic
+with a double intersection at $p$. But the local order of $F$ at $p$
+is two, since both summands vanish to order at least two and its
+restriction has order two. A projective absolutely irreducible conic
+is smooth, so its order at $p$ would be one, and that of the cofactor
+would also be one. On restriction the latter still vanishes at $p$,
+contradicting total order two on the line. This argument works in a
+local chart even if $p$ is at infinity. Thus at least one of $a,b$
+and at least one of $c,d$ belongs to $\Gamma$.
 
-**Fibres.** Identify a point with a complex number and use independent
-complex coordinates $z=X_1+iX_2$, $w=X_1-iX_2$. Reality means conjugating
-coefficients interchanges the variables. In particular $G$ has the same
-degree $m$ in each variable. We have $m\ge2$ since a real equation of
-bidegree at most $(1,1)$ is a line or a multiple of
-$X_1^2+X_2^2$ plus affine terms. An irreducible conic of the latter type
-with real points is a circle (the zero-radius case factors over the complex
-numbers). Curves without real points can simply be omitted throughout.
+**A fixed base has boundedly many partners.** Identify a point with
+a complex number and use independent complex coordinates
+$z=X_1+iX_2$, $w=X_1-iX_2$. Reality means conjugating coefficients
+interchanges the variables. Thus $G$ has the same degree $m$ in each.
+We have $m\ge2$ since a real equation of bidegree at most $(1,1)$ is
+linear or has quadratic part proportional to $X_1^2+X_2^2$. The
+latter with real points defines a circle or factors over the complex
+numbers in the zero-radius case.
 
 There is an exceptional set $E$ of $O(1)$ complex numbers such that for
 $c\notin E$, $G(c,w)$ has $m$ distinct finite roots. Take the zeros of its
@@ -82,84 +87,72 @@ $$
 
 For $c\notin E$ at least one of $\bar a,\bar b$ is a root of $G(c,w)$.
 Neither $G(z,\bar a)$ nor $G(z,\bar b)$ vanishes identically since $G$
-has no line factor. Consequently, **given $a,b$, there are only $O(1)$
-choices of $c,d$**. The argument applies to either base.
+has no line factor. Consequently, given $a,b$, there are only $O(1)$
+choices of $c,d$. The argument applies to either base.
 
-If some endpoint, say $c$, is outside both $E$ and $\Gamma$, then $\bar c$
-is not a root, so both $\bar a,\bar b$ must be roots. Choosing $c$ first
-gives $O(n)$ quadruples. If all endpoints lie in $E\cup\Gamma$, there
-are $O((1+r)^2)$ choices of the first base. This proves the conic estimate.
+**An endpoint off the curve.** Suppose, after relabeling, that $c$ is
+outside $\Gamma$. Then $d$ is on it. If $c\in E$, choose $c,d$ in $O(r)$
+ways, which also bounds the number of quadruples up to a constant.
+Otherwise $\bar c$ is not a root of $G(c,w)$, so both $\bar a,\bar b$
+must be roots. Label the first base so that $a\in\Gamma$. Choose $a$
+in $r$ ways and then $c$ in $O(1)$ ways using $G(c,\bar a)=0$.
+This leaves $O(1)$ choices for $b$ by $G(c,w)$ and for $d$ by the
+fixed-base bound. Thus quadruples having any endpoint off $\Gamma$
+contribute $O(r)$. Those entirely on $\Gamma$ contribute at most $O(r^2)$
+by choosing the first base.
 
-**Intersections with the base.** Now let $D\ge3$ and work projectively.
-The degree-$D$ homogenization of $G$ divides the degree-six form above.
-Every intersection with $ab$ is at $a,b$ or $p$. At each of these three
-points $F$ has local multiplicity exactly two. Indeed both summands vanish
-to order at least two there, and restriction to the line has order two.
-For any factor vanishing at such a point the order on the line equals its
-local multiplicity. Restriction can only increase the order, and the orders
-add for a product, with equality already for $F$. In particular the
-intersection contributes one at a smooth point of $\Gamma$ and at most
-two at a singular point. This also applies at infinity in a local chart.
+**The parameter count.** The following step trades large multiplicity for
+a smaller family of curves. For each degree take the fixed real
+semialgebraic relation between the projective coefficient vector $[G]$
+and **all** real quadruples of distinct points with no three collinear
+such that $G$ divides $F$. Here one can allow all real polynomial divisors
+of the given degree, imposing irreducibility only when counting incidences.
+The relation is semialgebraic in coefficient charts by introducing the
+coefficients of the cofactor, clearing the nonzero squared base lengths,
+and projecting. Its dimension is at most eight, because over each
+quadruple the possible $[G]$ are finite by unique factorization.
 
-There are only $O(1)$ singular points on $\Gamma$ by Bézout applied to a
-nonzero partial derivative. If $a$ is singular on $\Gamma$, its quadratic
-initial form is proportional to that of $F$ at $a$, which in local
-coordinates $U$ is
+For clarity, we use the following standard consequences of semialgebraic
+triviality. In a fixed semialgebraic family the finite fibres have uniformly
+bounded cardinality. The locus of parameters with fibres of dimension $j$
+is semialgebraic of dimension at most the dimension of the total space
+minus $j$. A zero-dimensional semialgebraic set is finite, and the real
+Zariski closure of a semialgebraic set has the same dimension as the set.
+See [Coste, Theorems 3.18, 3.20, 4.1 and Corollary 4.2](https://arxiv.org/abs/2611.31550).
+We use finitely many projective charts. In each, taking the projective
+closure of the affine Zariski closure preserves the dimension.
 
-$$
-A\|U\|^2-B(\nu_{ab}\cdot U)^2,\qquad A,B>0,
-$$
+Let $B_G$ be the fibre of **quadruples** over $[G]$. This fibre is defined
+before selecting $P$. Split the nonempty fibres into three classes
+according to their real dimension. The following table gives bounds on
+the family dimension $s$ and on the number of quadruples from $P$.
 
-where $\nu_{ab}$ is a unit normal. Here
-$A=Q_b(a)\ell_{cd}(a)^2$ and $B=Q_c(a)Q_d(a)$. The two eigenvalues
-are distinct even if one is zero. Thus one of two fixed eigendirections
-is the direction of $ab$. No three points of $P$ are collinear, so a
-singular endpoint gives only $O(1)$ bases and hence $O(1)$ quadruples.
-This covers any singular endpoint by symmetry.
+| Dimension of $B_G$ | $s$ | Multiplicity |
+|:---|---:|:---|
+| 0 | 8 | $O(1)$ |
+| 1 | 7 | $O(r)$ |
+| At least 2 | 6 | $O(r^2)$ |
 
-Otherwise, if $p$ is singular on $\Gamma$, at least one of $a,b$ lies on
-$\Gamma$ since $D\ge3$ and $p$ contributes at most two. Choosing this
-endpoint and $p$ determines the line, hence the other endpoint if it exists.
-This costs $O(r)$, including a possible $p$ at infinity. In all remaining
-cases the restriction of $G$ to the projective line has at most three
-simple roots and must have $D$ roots counted with multiplicity. Thus $D=3$
-and both $a,b$ lie on $\Gamma$. There are at most $r^2$ such bases.
-This proves all the claims.
+Indeed the family dimensions follow by the preceding dimension bound.
+The first multiplicity follows by uniform finiteness and the last was
+proved above. For the middle case we need only count quadruples entirely
+on $\Gamma$. Project $B_G$ to the first point $a$. Since $\dim B_G=1$,
+the set of $a$ with positive-dimensional fibre has dimension at most
+zero. It therefore has $O(1)$ elements, uniformly in $G$. In detail,
+these exceptional pairs $([G],a)$ form a fixed semialgebraic set by
+applying the fibre statement to the projection to $([G],a)$ and
+restricting to $\dim B_G=1$. Its fibres over $[G]$ are finite, so the
+uniform bound applies. At an exceptional $a$, choose $b$ in at most $r$
+ways, leaving $O(1)$ partners. At each of the other at most $r$ possible
+$a$, uniform finiteness gives only $O(1)$ triples $(b,c,d)$. This proves
+the table.
 
-## 3. Families of curves and incidences
+## 3. Incidences with repeated components
 
-The factors of degree at least four belong to a fixed algebraic family of
-dimension at most 8 in coefficient space. For cubics we can use dimension
-7, and for conics 5. We give the dimension argument because the saving
-for cubics matters.
-
-Allow the endpoints to vary, with nonzero squared lengths of the bases
-and $F\ne0$. All coefficients of $F$ are rational in the eight real
-coordinates, since the normalizing denominators are squared. Equivalently
-clear those denominators. Over the complex numbers take the graph of
-the projective coefficient map and adjoin projective factors $G,H$
-of degrees $D,6-D$ satisfying $[F]=[GH]$. This is a constructible
-incidence set with finite fibres over the parameters by unique
-factorization. The dimension theorem for fibres and the dimension
-bound for images give dimension at most eight for the Zariski closure
-of the projection to $[G]$. All degrees and the family itself are fixed
-independently of $P$. Dehomogenizing identifies degree-$D$ forms with
-polynomials of degree at most $D$.
-
-For parallel bases the parameter locus already has dimension at most
-seven by the determinant equation. For nonparallel real bases the
-leading part of $F$ is
-
-$$
-(X_1^2+X_2^2)^2
-\big((\nu_{cd}\cdot X)^2-(\nu_{ab}\cdot X)^2\big).
-$$
-
-It is nonzero. Every real cubic factor has leading part divisible by
-$X_1^2+X_2^2$, since the remaining factor on display has degree two.
-This imposes two independent linear conditions in the projective space
-of dimension nine for cubics. This proves the stated bound by a finite
-union. All conics lie in projective dimension five.
+Each class of coefficients is thus contained in a fixed algebraic
+family of the indicated dimension or less, of complexity independent
+of $P$. We use the coefficient space of polynomials of degree at most
+six, padding missing coefficients with zeros.
 
 We use [Sharir–Zahl, Theorem 1.3 and Definition 3.1](https://arxiv.org/pdf/1604.07877#page=13).
 For $M$ distinct irreducible curves from one such family of dimension $s$,
@@ -175,7 +168,7 @@ One can enlarge a lower dimensional family to the stated dimension by
 a union with a fixed projective linear space. Alternatively the bound
 is applied to each fixed family separately.
 
-**Weighted estimate.** Select any collection of $O(n^{2.68})$ distinct
+**Weighted estimate.** Select any collection of $O(n^{2.70})$ distinct
 ordered quadruples of distinct endpoints. The total number of incidences
 of $P$ with their comparison curves, counting each quadruple separately,
 is $O_\varepsilon(n^{3+\varepsilon})$.
@@ -185,39 +178,38 @@ each factor once per quadruple. This only overcounts. A real irreducible
 factor which is not absolutely irreducible has only $O(1)$ real points,
 since they lie on the intersection of two distinct conjugate factors.
 Lines and circles also have $O(1)$ points by general position. The sum
-of all weights is $O(n^{2.68})$ since the degree is bounded. Thus all
-components with at most $n^{0.32}$ points together contribute $O(n^3)$.
+of all weights is $O(n^{2.70})$ since the degree is bounded. Thus all
+components with at most $n^{0.30}$ points together contribute $O(n^3)$.
 
 Group the rest by the three families above and by dyadic ranges $[u,2u)$
-starting at $u=n^{0.32}$. If there are $M$ distinct curves in a group,
+starting at $u=n^{0.30}$. If there are $M$ distinct curves in a group,
 then $uM\le I$. Absorb the $O(M)$ term for large $n$ and use
-$M=O(n^{2.68})$ in $M^\zeta$. Solving separately for the three possible
+$M=O(n^{2.70})$ in $M^\zeta$. Solving separately for the three possible
 dominant terms yields
 
 $$
-M\ll_\zeta n^{s+2.68q\zeta}u^{-q}+n^2u^{-3}+n/u.
+M\ll_\zeta n^{s+2.70q\zeta}u^{-q}+n^2u^{-3}+n/u.
 $$
 
-By Section 2 each curve contributes $O(u^2)$ for $s=8$, $O(u^3)$
-for $s=7$, and $O(nu+u^3)$ for $s=5$, including its weight. To make
-the arithmetic explicit, the following are the largest exponents of $n$
-after multiplication by the indicated cost, ignoring $2.68q\zeta$ in
-the first term. Each maximum is at an endpoint of $0.32\le\log_n u\le1$.
+By Section 2 each curve contributes, including its weight, $O(u)$
+for $s=8$, $O(u^2)$ for $s=7$, and $O(u^3)$ for $s=6$. The following
+are the largest exponents of $n$ after multiplication by the indicated
+cost, ignoring $2.70q\zeta$ in the first term. Each maximum is at an
+endpoint of $0.30\le\log_n u\le1$.
 
 | $s$ | Cost | First term | Second term | Third term |
 |---:|:---|---:|---:|---:|
-| 8 | $u^2$ | 2.88 | 1.68 | 2 |
-| 7 | $u^3$ | 3 | 2 | 3 |
-| 5 | $nu$ | 2.96 | 2.36 | 2 |
-| 5 | $u^3$ | 2.60 | 2 | 3 |
+| 8 | $u$ | 2.90 | 1.40 | 1 |
+| 7 | $u^2$ | 2.95 | 1.70 | 2 |
+| 6 | $u^3$ | 3 | 2 | 3 |
 
-Choose $\zeta$ with $2.68\cdot18\zeta\le\varepsilon/2$ and absorb the
+Choose $\zeta$ with $2.70\cdot18\zeta\le\varepsilon/2$ and absorb the
 logarithmic number of levels into $O_\varepsilon(n^{\varepsilon/2})$.
 This proves the weighted estimate.
 
 ## 4. Grouping bases by cells and radius
 
-Set $t=n^{33/50}$ and $D=\lceil\sqrt t\rceil$. We will assign each point
+Set $t=n^{13/20}$ and $D=\lceil\sqrt t\rceil$. We will assign each point
 apart from $O(t)$ exceptions to one of $O(t)$ cells with $O(n/t)$ points
 each. For a fixed $x\in P$ we want few occupied groups of the form
 
@@ -257,7 +249,7 @@ It is nonzero because evaluations anywhere in the plane span the dual
 of the polynomial space, as no nonzero polynomial vanishes everywhere.
 Algebraic independence therefore suffices even though $f$ has real coefficients.
 
-Omit from the count any triple having a base endpoint on the partition
+Omit from the count any triple whose base endpoint has its copy on the partition
 wall, at cost $O(tn^2)$. We do not exclude pivot points on this account.
 Assign every remaining base endpoint the component containing its copy.
 
@@ -296,7 +288,7 @@ For disjoint bases the total number of candidate ordered quadruples,
 
 $$
 \left(\sum_i n_i^2\right)^2
-    \ll n^4/t^2=n^{2.68}
+    \ll n^4/t^2=n^{2.70}
 $$
 
 as an upper bound, where $n_i$ denotes the population of cell $i$.
@@ -310,25 +302,27 @@ U^2\ll_\varepsilon n^{4+\varepsilon}(t^2+L t^{3/2}).
 $$
 
 Since $6T=U+O(tn^2)$ the same bound holds for $T^2$.
-For $L\ge\sqrt t$ the second term dominates and $4+(3/2)(33/50)=4.99$.
+For $L\ge\sqrt t$ the second term dominates and $4+(3/2)(13/20)=4.975$.
 For smaller $L$ use $T\le Ln^2$, by fixing one pair and a radius and
-again using the two possible circles. Then $T^2\le L n^{4.33}$.
+again using the two possible circles. Then $T^2\le L n^{4.325}$.
 This proves the theorem.
 
 ## 6. Consequences for the two problems
 
+Let $n_k$ be the least size guaranteeing a $k$-subset with all triangle
+radii distinct in every set in the stated general position.
 Let $h_P$ be the number of distinct circumradii and $m_1\ge\cdots\ge m_{h_P}$
 their triangle counts. Taking all radii in the theorem gives
 
 $$
-h_P\gg_\varepsilon n^{101/100-\varepsilon}.
+h_P\gg_\varepsilon n^{41/40-\varepsilon}.
 $$
 
-Taking the first $i$ radii gives $(i m_i)^2\ll_\varepsilon n^{4.99+\varepsilon}i$.
+Taking the first $i$ radii gives $(i m_i)^2\ll_\varepsilon n^{4.975+\varepsilon}i$.
 Summing the resulting bounds and using $h_P\le n^3$ gives
 
 $$
-\sum_i m_i^2\ll_\varepsilon n^{4.99+\varepsilon}\log n .
+\sum_i m_i^2\ll_\varepsilon n^{4.975+\varepsilon}\log n .
 $$
 
 Call two distinct unordered triples with the same radius a conflict.
@@ -338,27 +332,27 @@ In the first case choose one triangle and a shared edge. In the second
 choose a triangle, its shared vertex and one further vertex. In both
 cases the last vertex has at most two choices.
 
-Write $\beta=101/500$ and fix $0<\varepsilon<\beta$. Keep each point
+Write $\beta=41/200$ and fix $0<\varepsilon<\beta$. Keep each point
 independently with probability $p=n^{\beta-1-\varepsilon}$. The expected
 sample size is $n^{\beta-\varepsilon}$. The expected number of conflicts
 remaining is at most a constant depending on $\varepsilon$ times
 
 $$
-n^3p^4+n^4p^5+n^{4.99+\varepsilon}(\log n)p^6
+n^3p^4+n^4p^5+n^{4.975+\varepsilon}(\log n)p^6
 =o(n^{\beta-\varepsilon}).
 $$
 
-Indeed the three powers of $n$ are $-0.192-4\varepsilon$,
-$0.01-5\varepsilon$ and $\beta-5\varepsilon$, respectively.
+Indeed the three powers of $n$ are $-0.18-4\varepsilon$,
+$0.025-5\varepsilon$ and $\beta-5\varepsilon$, respectively.
 Some sample has size minus conflict count at least
 $\tfrac12 n^{\beta-\varepsilon}$ for all sufficiently large $n$.
 Deleting one point per surviving conflict leaves a subset of at least
 that size with all its triangle radii distinct. For any $\eta>0$ take
-$\varepsilon$ small enough that $1/(\beta-\varepsilon)<500/101+\eta$.
+$\varepsilon$ small enough that $1/(\beta-\varepsilon)<200/41+\eta$.
 This gives
 
 $$
-n_k\ll_\eta k^{500/101+\eta}.
+n_k\ll_\eta k^{200/41+\eta}.
 $$
 
 The energy and sampling steps do not give an exact threshold. The

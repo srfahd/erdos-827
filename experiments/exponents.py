@@ -13,10 +13,10 @@ def check(condition, message):
         raise ArithmeticError(message)
 
 
-T = Q(33, 50)                    # t = n^T
-X = Q(8, 25)                     # rich curves start at r = n^X
+T = Q(13, 20)                    # t = n^T
+X = Q(3, 10)                     # rich curves start at r = n^X
 W = 4 - 2 * T                    # total weight and upper bound on N_r
-CASES = [(8, 0, 2), (7, 0, 3), (5, 1, 1), (5, 0, 3)]  # s, n power, r power
+CASES = [(8, 0, 1), (7, 0, 2), (6, 0, 3)]  # s, n power, r power
 
 
 def incidence_terms(s, a, b, x):
@@ -30,7 +30,7 @@ def incidence_terms(s, a, b, x):
 
 
 def check_curves():
-    check(W == Q(67, 25) and W + X == 3, "small-curve bound")
+    check(W == Q(27, 10) and W + X == 3, "small-curve bound")
     print("Small curves: W + X =", W + X)
     print("s  cost       maxima of the three terms     coefficient of SZ loss")
     max_loss = 0
@@ -40,7 +40,7 @@ def check_curves():
         right = incidence_terms(s, a, b, Q(1))
         maxima = tuple(map(max, left, right))
         check(max(maxima) <= 3, f"curve bound failed for {(s, a, b)}")
-        check((maxima[0] == 3) == (s == 7), "unexpected leading equality")
+        check((maxima[0] == 3) == (s == 6), "unexpected leading equality")
         check((maxima[2] == 3) == (b == 3), "unexpected linear equality")
         loss = W * Q(5 * s - 4, 2)
         max_loss = max(max_loss, loss)
@@ -56,14 +56,14 @@ def check_radii():
     constant = 4 + 2 * T
     with_L = 4 + Q(3, 2) * T
     switch = constant - with_L
-    check(switch == Q(33, 100), "wrong crossover for L")
-    check(with_L == Q(499, 100), "wrong large-L bound")
+    check(switch == Q(13, 40), "wrong crossover for L")
+    check(with_L == Q(199, 40), "wrong large-L bound")
     # For ell below the switch, T(L)<=L*n^2 gives T(L)^2/L<=n^(4+ell).
     check(4 + switch < with_L, "small-L bound too weak")
     # T(h) is of order n^3. For sorted counts m_i, i*m_i<=T(i).
     # Thus m_i^2 <= O(n^(with_L+eps)/i); h<=n^3 gives one harmonic log.
     h = 6 - with_L
-    check(h == Q(101, 100), "wrong lower bound for h")
+    check(h == Q(41, 40), "wrong lower bound for h")
     print(f"L crossover: {switch}. T(L)^2/L exponent <= {with_L} + eps.")
     print(f"h exponent >= {h} - eps. Energy: O(n^({with_L}+eps) log n).")
     return with_L
@@ -72,7 +72,7 @@ def check_radii():
 def check_sampling(energy):
     beta = (6 - energy) / 5
     p = beta - 1
-    check(beta == Q(101, 500) and p == -Q(399, 500), "sampling probability")
+    check(beta == Q(41, 200) and p == -Q(159, 200), "sampling probability")
     # Sample with probability n^(p-eps). The energy incurs one eps and a log.
     # Each pair below represents a base exponent and a coefficient of eps.
     print(f"Expected sample size exponent: {beta} - eps.")
@@ -87,16 +87,16 @@ def check_sampling(energy):
     # Delete one point per conflict. To invert k=Omega(n^(beta-eps)) with
     # any desired eta>0, take 0<eps<eta*beta^2/(1+eta*beta). This is
     # exactly the condition (1/beta+eta)*(beta-eps)>1.
-    check(1 / beta == Q(500, 101), "wrong inverse exponent")
+    check(1 / beta == Q(200, 41), "wrong inverse exponent")
     print(f"For every eta>0, n_k = O(k^({1/beta} + eta)).")
     return beta
 
 
 def check_negative_controls(beta, energy):
-    # A higher cutoff breaks the small-curve bound. A lower one breaks s=7.
+    # A higher cutoff breaks the small-curve bound. A lower one breaks s=6.
     step = Q(1, 10000)
     check(W + X + step > 3, "high-cutoff control did not fail as expected")
-    check(incidence_terms(7, 0, 3, X - step)[0] > 3, "low-cutoff control")
+    check(incidence_terms(6, 0, 3, X - step)[0] > 3, "low-cutoff control")
     check(energy + 6 * (beta + step - 1) > beta + step, "oversampling control")
     print("All checks passed, including three negative controls.")
 
