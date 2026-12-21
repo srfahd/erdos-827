@@ -115,3 +115,4 @@ if __name__ == "__main__":
     build(("gaps.md",), "Distinct circumradii in separated clusters", "gaps.pdf")
     build(("special.md",), "Three integer evaluations for distinct circumradii", "special.pdf")
     build(("binary.md",), "Three projections on a binary hierarchy", "binary.pdf")
+    build(("disks.md",), "Heavy balls of the random circumdisk metric", "disks.pdf")
