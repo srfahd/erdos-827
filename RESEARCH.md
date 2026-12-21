@@ -18,6 +18,13 @@ but left the previous upper bound unverified. It did not cover the
 two new proofs. [Ten public review labels](SUBMISSION.md) are
 recorded with their scope.
 
+[Submission yud68a](SUBMISSION.md) was acknowledged by the form and
+email on 21 December 2026 as a consolidated partial update to jdydaa
+and 96dww8. It awaits a verdict. At [64b5bcb](https://github.com/srfahd/erdos-827/tree/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb)
+all 128 tracked files matched the public archive, all 22 PDFs rebuilt
+byte for byte and the regression suite passed from the extracted
+archive. These checks do not certify the proofs.
+
 **Next step.** The semidefinite test in §5 of the projection note
 succeeds fractionally above a precise transition. Add moments for
 triples, requiring that conditional on choosing $x$ the pairs

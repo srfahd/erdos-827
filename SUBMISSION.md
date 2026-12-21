@@ -1,5 +1,57 @@
 # Erdős Problem a Day submission log
 
+## General bounds and the semidefinite transition · yud68a
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**yud68a** on 21 December 2026 in the queue. The confirmation email
+gave the same reference. The indicated path if published is
+`/submission/yud68a`. No verdict has been received. This is a
+consolidated partial update to jdydaa and 96dww8, signed Fahd
+Afwallah with permission to publish. The private email field is
+omitted. All 128 files matched the public archive at
+[the submitted revision](https://github.com/srfahd/erdos-827/tree/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb).
+
+### Submitted text
+
+**Erdős 827 — improved general bounds and a limit for the shell method**
+
+Please treat this as one consolidated partial update to jdydaa and 96dww8. It supersedes the general bounds in those versions. The sharp order and the exact unrestricted threshold remain open. The two new proofs are independent. If reviewing one first, the lower bound is in the first three pages of projection.pdf.
+
+Let $n_k$ be the least size forcing a $k$-subset whose unordered triples have distinct circumradii, in any planar set with no three collinear and no four concyclic. With natural logarithms the new estimates are
+
+$$
+\liminf_{k\to\infty}\frac{n_k\log k}{k^2\log\log k}
+\ge \frac{(6\pi/e)^{3/2}}{8e^2}
+=0.308909319651716\ldots ,
+\qquad n_k\le k^{1025/212}(\log k)^{O(1)}.
+$$
+
+**Lower bound.** The parallelogram obstruction and generic projection are due to SamKorsky, the order of lower bound and lattice shell construction to Ranbaixin. We use the short lattice averaging argument in §2 of Fernando Moreno Ruiz's yq6v7j. The previous angular coefficient in jdydaa was 0.30436538…
+
+In projection.pdf §§1–3 we apply the Cohn–Zhao transform to overlaps of projections from OpenAI's Ten Advances, Chapter 2. The residual Gram identity (53) gives a mean cosine estimate. The second moment of the resulting Euclidean density suffices via an affine minorant of the shell overlap density as a function of squared distance. The finite-level packing objectives in that chapter give distance factors approaching $\sqrt{2e/\pi}$.
+
+Sections 4–5 give limitations of the method. Using the Fourier concentration bound from Chapter 1 of Ten Advances, we obtain a matching limit for a continuous energy test allowing signed positive semidefinite kernels. On typical random lattice shells we also find the precise transition, away from equality, for the semidefinite relaxation (6) of Sidon selection. Above the transition uniform fractional marginals admit a feasible pair matrix even after arbitrary deletions of a vanishing fraction. This uses separation, centering the separating matrix and smoothing the resulting signed difference weights. It says nothing about integral feasibility above the transition.
+
+**Upper bound.** In nested.pdf the sum of squared radius multiplicities is at most $n^{6-212/205}(\log n)^{O(1)}$. This gives the stated threshold by sampling and deletion, and at least $n^{212/205}/(\log n)^{O(1)}$ distinct radii for problem 831. The previous threshold exponent was $455/94$.
+
+The proof includes the moving-path argument and the incidence estimates in one note. It does not require the prior multiscale or synchronized path lemmas. We use the factor classification of §2 of the original incidence note (circumradii.pdf) and the elementary line and circle exclusions linked in §6. The key change in §5 is to partition positions in a hierarchy at the same scales as motion chambers. Compatible position and motion histories can be counted in four dimensions by the initial point of a lifted path. This bounds the total failed weight even if individual classes are concentrated. The pivot restrictions reach scale $D^{1/3}$ for planar partition degree $D$ up to constant factors.
+
+**Checks.** All 128 files matched the public GitHub archive. All 22 PDFs rebuilt byte for byte and the regression suite passed from the extracted revision. The new standard-library tests check exponent arithmetic, enclose the coefficient by rational intervals, and verify small primal and dual examples. The finite hierarchy table is numerical. We also independently verified Moreno Ruiz's 56-point example from yq6v7j, including an exact rainbow witness of size 15. These checks do not certify the asymptotic arguments.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed and wrote the proofs, searched GitHub and the literature, ran exact and numerical checks, and conducted adversarial reviews. Fahd Afwallah commissioned the work. No human peer review, formal verification of these proofs or priority certification is claimed.
+
+### Links submitted
+
+* [projection.pdf](https://github.com/srfahd/erdos-827/blob/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb/output/pdf/projection.pdf)
+* [nested.pdf](https://github.com/srfahd/erdos-827/blob/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb/output/pdf/nested.pdf)
+* [circumradii.pdf](https://github.com/srfahd/erdos-827/blob/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb/output/pdf/circumradii.pdf)
+* [README.md](https://github.com/srfahd/erdos-827/blob/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb/README.md)
+* [projection.py](https://github.com/srfahd/erdos-827/blob/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb/experiments/projection.py)
+* [nested.py](https://github.com/srfahd/erdos-827/blob/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb/experiments/nested.py)
+* [moreno.py](https://github.com/srfahd/erdos-827/blob/64b5bcbe95f8c2d7d79e4affb2ec23c093b21ceb/experiments/moreno.py)
+
 ## Structural addendum · j5hw7v
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

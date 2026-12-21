@@ -10,6 +10,8 @@ means no three collinear and no four concyclic.
 
 ## Current bounds for arbitrary point sets
 
+[Partial update yud68a](SUBMISSION.md) is in the review queue.
+
 [**New lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/nested.pdf) · [**Close triples on curves**](output/pdf/close.pdf) · [**Product rigidity**](output/pdf/rigidity.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
 For natural logarithms and some absolute $C$ the current estimates are
