@@ -78,6 +78,15 @@ the estimates on $n_k$ unchanged.
   moment of the count of ordered triples with a nearby center.
   The cutoff then forces its second moment below the square of
   its first. This cutoff is an extra construction choice.
+* With the conditional difference constraint on selected
+  triples, the same obstruction also works with a cutoff at
+  five. Use neighborhoods of radius $10D$ and group triples
+  meeting at a single vertex by the difference of the two new
+  vertices. The relevant volume factors are $(20+o(1))^d$ in
+  the upper estimate and $25^d$ in the lower. A further
+  independent review checked this version. Without any cutoff,
+  disjoint triples must contribute at least $(1-o(1))$ times
+  the squared mean if positivity extends to degree six.
 * An independent adversarial review checked the two signs,
   the row equations, each term of the quadratic form, the
   extension operator and the initial cubic obstruction. We
@@ -95,6 +104,26 @@ the estimates on $n_k$ unchanged.
   assignments are nonnegative and the order-56 matrix has rank
   45 with positive pivots on the pair block. These checks test
   algebra, not the limiting theorem.
+
+### Further attempts on the general upper bound
+
+* At a fixed pivot $x$ translated to zero put
+  $L_a=\{u:2u\cdot a=|a|^2\}$. Each matched pair $a,c$ defines
+  a conic on the three-dimensional quadric $|u|^2=|v|^2$ by
+  $u\in L_a,v\in L_c$. Tied triangles give intersections.
+  Even a bound of $M^{3/2}$ at each pivot for $M=n^2/t$ pairs
+  gives $n^4/t^{3/2}$ overall. The group count in the planar
+  partition has the opposite factor $t^{3/2}$. The powers
+  cancel. This approach needs an exponent below $205/139$ or
+  a simultaneous gain across pivots. This calculation is
+  conditional and makes no incidence claim.
+* Appending one more motion step to the nested construction
+  leaves a case with only one obstructed history. The
+  remaining history can assign very little weight to any one
+  anchor. An estimate on pairs of obstructed histories does
+  not control this case. A three-dimensional partition by
+  slope loses resolution when the relative speeds must be
+  ordered for the two endpoints.
 
 ## Local selection laws · 21 December 2026
 

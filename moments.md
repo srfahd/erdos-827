@@ -706,45 +706,75 @@ If the pair is far this follows by isolation. If it is near, the union of its tw
 
 In fact the cutoff at four nonisolated vertices in §9 prevents
 positivity on squares of cubics for **any** family of consistent
-local laws satisfying (1) with that cutoff and $t\ge6$. For this
-argument only, write $\mathcal E$ for the functional defined by
-their moments through degree six. Put
-$N_i=\sum_{j\ \text{near}\ i,\,j\ne i}I_j$ and
-$S=\sum_i\mathcal E[I_i N_i]$.
+local laws satisfying (1) with that cutoff and $t\ge6$. With the
+conditional difference bounds of §9 even a cutoff at five fails.
+We give a quantitative necessity for disjoint nearby triples.
 
-We have $S\gg_{a,r} k2^d$ by [the local note](https://github.com/srfahd/erdos-827/blob/af724f9d6017ba84d3b970b708c16f266dcacacd/local.md) (7).
-Its argument uses only the nonnegative first and second moments,
-total first moment $k$, Booleanity and positive semidefinite
-covariance, all implied here. Our near graph includes all pairs
-at distance at most $4D$. Now let $Z=\sum_i I_i N_i(N_i-1)$,
-a sum of monomials over ordered triples of distinct indices with
-both other vertices near the first. Apply Cauchy–Schwarz to
-the lists of polynomials $I_i$ and $I_i N_i$ under the direct
-sum of the positive semidefinite forms in (1). This gives
+Write $\mathcal E$ for the functional defined by the moments of
+such laws through degree six, initially imposing neither cutoff.
+For this section use the smaller graph $i\sim j$ if $i\ne j$
+and $|x_i-x_j|\le10D$. Its edges are near in §9.
+Put $N_i=\sum_{j\sim i}I_j$ and $S=\sum_i\mathcal E[I_i N_i]$.
+
+We have $S\gg_{a,r} k5^d$ by [the local note](https://github.com/srfahd/erdos-827/blob/af724f9d6017ba84d3b970b708c16f266dcacacd/local.md) (7)
+with ball radius $5D$ in place of $2D$. Indeed the convolution
+of that ball's uniform probability density with its reflection
+has maximum $1/(k5^d)$, support radius $10D$ and mass at most
+$10^{-d}$ inside $D/2$. Its energy against the second moment
+matrix is at least $(\Phi(10r)-o(1))/a$ by the same rotation
+argument. The diagonal contributes only $5^{-d}$. This uses the
+nonnegative first and second moments, total first moment $k$,
+Booleanity and positive semidefinite covariance, all implied here.
+
+Let $Z=\sum_i I_i N_i(N_i-1)$, a sum over ordered triples of
+distinct indices with both other vertices adjacent to the first.
+Apply Cauchy–Schwarz to the lists of polynomials $I_i$ and $I_i N_i$
+under the direct sum of the positive semidefinite forms in (1).
+This gives
 
 $$
  S^2\le k\sum_i\mathcal E[I_i N_i^2]
- =k(\mathcal E Z+S),\qquad \mathcal E Z\gg_{a,r} k4^d.
+ =k(\mathcal E Z+S),\qquad \mathcal E Z\gg_{a,r} k25^d.
 $$
 
-Fix an ordered triple with index set $T$ in $Z$. Any partner
-triple contributing to $\mathcal E[I_T Z]$ must share at least
-two indices, since every vertex of the union is nonisolated.
-There are at most six orderings within $T$ and at most eighteen
-partners for each extra label $l$ (three choices of the common
-pair, six orderings). The size equation at $T$ gives
+Fix an ordered triple with index set $T$ in $Z$. In
+$\mathcal E[I_T Z]$ partners sharing at least two indices cost
+at most
 
 $$
- \mathcal E[I_T Z]\le6\mathcal E I_T+
- 18\sum_{l\notin T}\mathcal E I_{T\cup\{l\}}
- =(6+18(k-3))\mathcal E I_T .
+ 6\mathcal E I_T+18\sum_{l\notin T}\mathcal E I_{T\cup\{l\}}
+ =(6+18(k-3))\mathcal E I_T
 $$
 
-Summing proves $\mathcal E Z^2\le18k\mathcal E Z<(\mathcal E Z)^2$
-for large $k$. The centered cubic therefore has negative expected
-square, ruling out a global law. The cutoff is auxiliary. We
-leave open the existence of other extensions positive through
-degree six and of actual rainbow subsets above the transition.
+by the size equation at $T$. There are at most six orderings
+within $T$ and eighteen partners per extra label (three choices
+of the common pair, six orderings). Under the cutoff at four
+these are the only possible partners. Summing proves
+$\mathcal E Z^2\le18k\mathcal E Z<(\mathcal E Z)^2$
+for large $k$.
+
+Assume now the conditional difference bound given a selected
+triple of positive probability. Partners sharing just one index
+use a pair of fresh vertices at distance at most $20D$.
+The number of possible ordered differences is at most
+$k(20+3B/D)^d/|Q|$ by the disjoint translates of $Q$ by elements
+of $\mathcal L_0$ in this ball. For each of nine choices of the
+shared index and its position, order the fresh indices by position and sum over these differences.
+Each costs at most $\mathcal E I_T$ by conditioning on $T$,
+with the zero-probability case automatic. Hence the overlapping
+terms of $\mathcal E Z^2$ cost at most
+
+$$
+ \left(18k+9k(20+3B/D)^d/|Q|\right)\mathcal E Z
+ =o((\mathcal E Z)^2).
+$$
+
+Positivity on squares of cubics therefore requires disjoint
+triple terms of total mass at least $(1-o(1))(\mathcal E Z)^2$.
+All six of their vertices are nonisolated, which rules out
+a cutoff at five. The cutoff is auxiliary. We leave open
+the existence of other extensions positive through degree six
+and of actual rainbow subsets above the transition.
 
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed
 these arguments at Fahd Afwallah's request. They await external
