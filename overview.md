@@ -11,7 +11,7 @@ determine $n_k$, the least integer such that every set of $n_k$ points
 in general position contains $k$ points whose $\binom{k}{3}$ triangles
 have pairwise distinct circumradii.
 
-We obtain the following **partial bounds** for every $\varepsilon>0$ and
+The known lower bound and our proposed upper bound give for every $\varepsilon>0$ and
 all sufficiently large $k$.
 
 $$
@@ -51,8 +51,9 @@ multiplicities. We group nearby bases using one partition and bound
 multiplicities of the comparison curves by the dimensions of their parameter
 fibres. On the lower-bound side,
 [SamKorsky](https://www.erdosproblems.com/forum/thread/827#post-7019)
-obtained $k^2\exp(-4\sqrt{(\log 2)\log k}-O(\log\log k))$. We use short
-translations in a lattice shell to reduce that loss to a logarithmic factor.
+obtained $k^2\exp(-4\sqrt{(\log 2)\log k}-O(\log\log k))$. The lattice shell and inward shifts giving the stronger lower bound above
+already appear in [Ranbaixin, 16 December 2026](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md). We missed that paper in the first version.
+The last section reproduces its argument with different parameters.
 
 ## Reading the note
 
@@ -62,6 +63,6 @@ but a component occurring often belongs to a smaller family. Section 3
 uses this trade-off before the partition argument in Sections 4–5.
 The second proof uses only elementary geometry, probability and counting.
 
-**Disclosure.** OpenAI Codex (GPT-6) and its agents developed the arguments,
+**Disclosure.** OpenAI Codex (GPT-6) and its agents derived the bounds,
 wrote the note and code, and performed the internal checks at Fahd Afwallah's
 request. There has been no human referee review or formal verification of this note.

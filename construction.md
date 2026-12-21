@@ -1,5 +1,9 @@
 # A thin lattice shell with small Sidon subsets
 
+**Attribution.** [Ranbaixin, 16 December 2026](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md) already proves this theorem with the same method.
+This exposition gives a different choice of parameters. It is included
+for context. No novelty is claimed for the lower bound.
+
 **Theorem.** For every sufficiently large integer $k$ there are at least
 $c k^2\log\log k/\log k$ points in general position in the plane such that
 every $k$ of them contain a nondegenerate parallelogram. Here $c>0$ is absolute.

@@ -14,7 +14,10 @@ c\, k^2\frac{\log\log k}{\log k}
 \ \le\ n_k\ \le\ C_\varepsilon k^{200/41+\varepsilon}.
 $$
 
-The exact threshold remains open. The two arguments are independent.
+The exact threshold remains open. **Priority correction, 21 December 2026.**
+The lower bound and its method were already given by [Ranbaixin, 16 December 2026](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md).
+The first release missed that paper. The contribution submitted for
+assessment is the **upper bound** and the underlying concentration theorem.
 
 * [Upper bound](incidences.md). If $T$ triangles among $n$ points use a list
   of $L$ radii, then $T^2\ll_\varepsilon n^{199/40+\varepsilon}L$.
@@ -22,7 +25,7 @@ The exact threshold remains open. The two arguments are independent.
   curve can occur. Taking all radii gives a lower bound of
   $c_\varepsilon n^{41/40-\varepsilon}$ distinct radii for
   [problem 831](https://www.erdosproblems.com/831).
-* [Lower bound](construction.md). A thin lattice shell has no three collinear
+* [Prior lower bound, reproduced](construction.md). A thin lattice shell has no three collinear
   points. Counting its translates rules out large Sidon subsets. A generic
   projection gives a planar set where every $k$ points contain a parallelogram.
 

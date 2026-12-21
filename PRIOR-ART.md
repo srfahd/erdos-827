@@ -1,0 +1,74 @@
+# Priority check and corrections · 21 December 2026
+
+## Lower bound already established
+
+The lower bound in the first version of our note is prior work by
+[Ranbaixin, 16 December, paper at commit 5fe4bea](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md).
+The first search missed it. A follow-up GitHub search for commits containing
+“distinct circumradii” found the proof and its
+[companion Lean source](https://github.com/Ranbaixin/palomar-sidon-shell/blob/8b8bcde7fbfa15f8f0f60d3090400d788dd6d715/Solution.lean).
+Both the asymptotic statement and the key method coincide. The original
+submission is preserved for traceability. We withdraw any implication of
+novelty for the lower bound.
+
+### Independent mathematical check of the paper
+
+The following checks use Ranbaixin's notation and parameters. The paper
+is independent of Lean. We read the source of the formal statement but
+did not rebuild the Lean project or use it as a premise.
+
+* **Energy.** Symmetry supplies at least half the shift pairs in the enlarged
+  ball. Even counting collisions outside it costs at most $km+m(m-1)$
+  when there are $m\ge k$ shifts, which gives the required $k^2/8$.
+* **Rounding.** In dimension $d$ the unit-cube error is $\sqrt d/2$.
+  With $d\le X\le 2d$, the paper's radius bounds give $dh/R\le1/20$.
+  The annulus fraction is at least $0.95-e^{-0.95}>1/2$ and
+  $1+2R^2/d^2\le80001d$. Thus the lower estimate on the chosen bin holds.
+* **Single random choice.** Distinct shell points remain distinct modulo
+  $p$ as $2R<p$. Appending the coordinate $-1$ makes the two affine
+  conditions independent. The expected number of short nonzero kernel
+  vectors is bounded by $(7.5/100)^d$. The enlarged-ball failure probability
+  is at most $8\cdot10^{-4}e^5<0.12$. Together with the Chebyshev bound
+  these estimates give simultaneous success for large $d$.
+* **Shifts and projection.** Since $X^{d/2}=k$, the largest residue class
+  in the half-radius shift ball has size at least $10^{-4}(1.4)^d k$.
+  Differences from one member, together with their negatives, suffice.
+  The kernel minimum strictly exceeds $\sqrt d$, ruling out collinear
+  triples by the squared-norm interpolation identity. The projection
+  determinants are nonzero polynomials, including for dependent four-point
+  differences, where the mixed coefficient is nonzero. A repeated difference
+  then yields a parallelogram and two equal circumradii.
+* **Conclusion.** The proof gives the claimed order
+  $k^2\log\log k/\log k$. The constants and scaling in our presentation
+  differ without improving that order.
+
+## Other GitHub leads and their scope
+
+Searches covered repositories, commits, files, issues and pull requests
+using the terms “circumradii”, “distinct circumradii”, “erdos_827”,
+“Erdos827.erdos_827”, “upper bound”, “energy” and “Sharir”. Results were
+checked against the actual conclusions. The links below are scope checks,
+not adopted mathematical dependencies.
+
+* [Open Math Agents submission 261260, source](https://github.com/lefttosolve2/open-math-agents/blob/9859f88b188c4fc88ba67d04864e4cc5c1ef2045/proofs/Erdos827.erdos_827.lean)
+  encodes the minimum by a finite arithmetic search. The cutoff is of
+  order $k^5$, as its first comment and the definitions of the cutoff
+  and final minimum show. It does not assert sharp growth. We did not
+  run this Lean proof or treat a decision procedure as a sharp estimate.
+* [The five-point files](https://github.com/yeezy888/erdos827-lean) and
+  [the shape-rank investigations](https://github.com/janm67/erdos-827-lean)
+  concern a fixed $k=5$. The [formal-conjectures issue](https://github.com/google-deepmind/formal-conjectures/issues/8736)
+  highlights an overlap in a published count. No numerical assertion for
+  five points from these sources is used here.
+* [The threshold project](https://github.com/lean4human/L4H-20261217-010626-B543-FiniteThresholdForDistinctTriangleCircumradii)
+  asks for finiteness. [The minimum-radii project](https://github.com/lean4human/L4H-20261217-011146-C6CB-BoundsForMinimumDistinctCircumradiiInGeneralPosition)
+  has a linear lower target. Neither target would supply the fixed-power
+  bounds on the upper side of our note.
+* [The Math Not Slop transfer](https://github.com/alexlegeartis/MathNotSlop/blob/e8c1dbbb814cd9b101cf76857bba8d118df9b6ce/results/geometry/erdos-827-rich-circle-transfer/solution.md)
+  explicitly uses the number of disjoint equal-radius conflicts. It does
+  not supply our bound on that number. Our proof gives the elementary
+  sampling step in full and does not assume the sharper hypergraph transfer.
+
+This search cannot rule out other work. It also illustrates why a repository
+description, a search snippet or a formalization label alone is insufficient
+evidence of an asymptotic theorem.

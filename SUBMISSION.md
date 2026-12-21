@@ -10,6 +10,10 @@ The submitted version is [the note](https://github.com/srfahd/erdos-827/blob/b61
 [the full repository](https://github.com/srfahd/erdos-827/tree/b6142a53941eacb659faaff18f3787082e4f748b) at commit `b6142a5`.
 The contact email is omitted here.
 
+**Correction to the original submission.** [Ranbaixin, 16 December 2026](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md) predates this submission
+and gives the same lower bound by the same method. The text below is preserved
+as sent. Only the upper-bound argument and its consequences are proposed as new.
+
 ## Submitted text
 
 **Distinct circumradii in the plane — partial bounds for Erdős #827**

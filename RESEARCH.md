@@ -65,9 +65,11 @@ checks from the two general proofs.
   for the small-parameter question. The disputed published argument for
   $n_5\le37$ is irrelevant to our bounds and is not used.
 * Searches of arXiv, Zenodo, GitHub, the two trackers and adjacent problems
-  as of 21 December did not identify an earlier general fixed-power saving
-  of this kind or the lattice-shell lower bound. Priority remains subject
-  to external checking.
+  have not identified an earlier general fixed-power saving on the upper side.
+  The original search **missed** [Ranbaixin, 16 December 2026](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md). A targeted GitHub commit search
+  for “distinct circumradii” found this prior lower bound. See the
+  [verification record](PRIOR-ART.md). Priority of the upper bound remains
+  subject to external checking.
 * Proof inputs are
   [Coste, §§3–4](https://arxiv.org/abs/2611.31550),
   [Sharir–Zahl, Theorem 1.3](https://arxiv.org/abs/1604.07877),
