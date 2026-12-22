@@ -1,5 +1,49 @@
 # Erdős Problem a Day submission log
 
+## Binary seven-cube verification · ame9zv
+
+The [submission form](https://erdosproblemaday.com/submit) acknowledged
+**ame9zv** for [827](https://erdosproblemaday.com/problem/827) on
+22 December 2026. A confirmation email gave the same reference.
+It was submitted as a partial result under the name Fahd Afwallah,
+with permission to publish. The private email field is omitted.
+The indicated path if published is `/submission/ame9zv`.
+We requested reassessment of the exact cube value separately from
+the other claims in [sxx72z](https://erdosproblemaday.com/submission/sxx72z).
+The public archive at the submitted revision matched the local
+`orbit/` directory and the standalone search ran from that copy.
+
+### Submitted text
+
+Verification supplement to sxx72z (commit 5fc44bdb0a321db90abf4afc3f0bb5e4362b13ac). Please reassess only the exact value f(7) = 24 and link this to that review. The unrestricted Erdős problem 827 remains open. This update leaves the chords and general weighted estimates outside its scope.
+
+The claim is that a Sidon subset of the binary seven-cube, with ordinary integer vector sums including doubles, has maximum size 24. The 24 lower bound was known (Sievers, OEIS A309370). The contribution under review is exclusion of 25. This gives the finite example for n_25 >= 129 in the original submission.
+
+orbit/symmetry.md proves the requested orbit-representative step for both original programs. Each program needs its own representative. Combining the filters can actually lose an orbit.
+
+orbit/README.md also gives two ways to verify the result without the original nearest-pair or cost reductions. From orbit/ run
+
+    c++ -O3 -std=c++17 quartets.cpp -o check && ./check
+
+The least image of a set begins with the least image of any of its four-subsets. This gives a short exhaustive search starting from 94 Sidon quartet orbits. A run here took about five seconds.
+
+For a separate coverage check run
+
+    python3 verify.py --jobs 6
+
+This counts every Sidon subset of the six-cube containing zero at sizes 13 through 16. The totals are 1807489866, 205517340, 4730850 and 0. The checker recomputes rooted images under all permutations and choices of origin. The 216254 distinct orbits account for the full counts. A fresh partner search by disjoint translates and internal sums finds no extension to 25. No completeness assumption on the producer is needed. The optional --original flag repeats the check using the first original filter with its cost cap removed.
+
+### Links supplied
+
+* [Symmetry lemmas](https://github.com/srfahd/erdos-827/blob/26eb64af66bcb345dbe43ab95e4dcda76ee87dc7/orbit/symmetry.md)
+* [Proof and reproduction](https://github.com/srfahd/erdos-827/blob/26eb64af66bcb345dbe43ab95e4dcda76ee87dc7/orbit/README.md)
+* [Code and logs](https://github.com/srfahd/erdos-827/tree/26eb64af66bcb345dbe43ab95e4dcda76ee87dc7/orbit)
+* [Pinned revision](https://github.com/srfahd/erdos-827/tree/26eb64af66bcb345dbe43ab95e4dcda76ee87dc7)
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its subagents developed the arguments, wrote the supplement and programs, reran both original searches, checked the planar witness, and carried out adversarial reviews and independent computational checks. Fahd Afwallah directed the work. No separate human mathematical verification is claimed.
+
 ## Pairs within triples and an improved threshold · 8nyeek
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged

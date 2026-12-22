@@ -37,8 +37,12 @@ the input domain of the completion table and the attribution of the
 lower bound are incorporated. The finite argument has no outstanding
 internal objection. External assessment is still required.
 
-Next step is to request a separate reassessment of the finite claim
-only, keeping the previous chord results out of scope.
+The form and confirmation email acknowledged [ame9zv](SUBMISSION.md)
+for this single finite claim on 22 December 2026. The submitted
+[public revision](https://github.com/srfahd/erdos-827/tree/26eb64af66bcb345dbe43ab95e4dcda76ee87dc7/orbit)
+was downloaded and rechecked. The next step is to compare the external
+verdict with the scope of sxx72z and reproduce any reported discrepancy
+against that pinned revision. No external verification is claimed yet.
 
 ## Current status
 
