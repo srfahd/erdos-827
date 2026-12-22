@@ -8,6 +8,23 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Repeated circumradii · [Review guide and tests](harmonic-review.md) · 22 December 2026**
+
+For all sets in general position the [new proposed bounds](harmonic-threshold.md)
+are
+$$
+       n_k\le k^{8747/1877+o(1)},\qquad h(n)\ge n^{9385/8747-o(1)},
+$$
+where $h(n)$ is the guaranteed count of distinct radii in
+[831](https://erdosproblemaday.com/problem/831). The first exponent
+is approximately $4.66010$. A shorter proof gives $968/207$.
+Both use [shared marks](marked-jets.md), a [harmonic-number
+incidence estimate](harmonic-incidence.md) and [interpolation
+at four anchors](proper-factors.md). A [separate rank estimate](star-rank.md)
+limits the joint transcendence degree near exponent four. These
+are partial results awaiting external review. The general
+threshold remains open.
+
 **Sparse samples and two fixed points · [58mf63](SUBMISSION.md) · [Review guide and tests](sparse-review.md) · 22 December 2026**
 
 If $n\ge k^{4-\delta}$ and there is no rainbow $k$-subset, a

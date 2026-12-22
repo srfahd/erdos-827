@@ -1,5 +1,91 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Shared marks, harmonic numbers and elimination of a vertex
+
+**Status.** [Erdős 827](https://erdosproblemaday.com/problem/827)
+asks for the least size $n_k$ that guarantees a rainbow $k$-subset
+in the real plane with no three collinear and no four concyclic.
+It remains open. The [new proof for review](harmonic-review.md)
+gives the proposed unrestricted upper exponent $8747/1877$
+instead of the [earlier](seven-jet-threshold.md) $2785/593$.
+It also gives $h(n)\ge n^{9385/8747-o(1)}$ for
+[831](https://erdosproblemaday.com/problem/831). These arguments
+do not assume any extension of the $f(7)=24$ computation.
+
+**Geometry.** Earlier work compared derivatives on entire arcs.
+At high orders the use of two unrelated near centers led to
+a difficult transition between scales. Restrict attention to
+the finite set of marked abscissae, including them in a binary
+tree with the gaps. A depth together with a shared mark identifies
+one common separator. Repeating this construction for the nearest
+candidates after adjoining preceding separators produces
+[comparison at every fixed order](marked-jets.md). A single
+color per path controls even the wall outcomes of all polynomial
+partitions on that path. With the Wronskian argument for the last
+order, the [consecutive-order recursion](harmonic-incidence.md)
+now gives $r^{280/761}w^{726/761}$ up to subpower factors in
+the range used for the sextics.
+
+**Failed shortcuts and repairs.** A first treatment of proper
+factors miscounted the bidegree of the comparison as $(3,3)$.
+It can be $(4,4)$, so one must treat a pair of $(2,2)$ factors.
+The [corrected argument](proper-factors.md) uses Hermitian
+interpolation on the four-by-four grid of anchor coordinates
+and separates two zero patterns. One of them allows unequal
+base lengths. The symbolic examples test both patterns. For
+the upper bound on the number of lifts per chamber we use the
+algebraic closures of the rational jets and
+[Guth, Theorem 0.3](https://arxiv.org/pdf/1410.8871#page=2).
+For the coefficient dimension we use the universal parameter
+family, since the finite input alone offers no uniform bound
+on degree of its own closure.
+
+**Two routes.** A single position partition in
+[§5](harmonic-threshold.md#5-a-shorter-route-to-a-slightly-weaker-exponent)
+already gives $968/207$. The stronger route also uses the position
+and motion estimates in [N §§2–5](nested.md), before the old
+incidence estimate. Its losses are absorbed by the positive
+exponents $328/761$ and $86/761$.
+
+**Another direction.** In a single radius class, a heavy vertex
+can dominate the overlap count. [Eliminating that vertex](star-rank.md)
+with four triangles and choosing different thresholds at different
+vertices gives a motion dimension bound $n^{1/8+\epsilon}$ on
+almost all labels near exponent four. This bounds transcendence
+degree but still allows algebraic configurations of unrestricted
+height. In particular it cannot by itself supply two distance
+lists with bounded additive doubling.
+
+**Literature check.** The current catalogue, [community database](https://github.com/teorth/erdosproblems)
+and GitHub searches for 827 and 831 did not produce a solution
+of the full problem. The [hyperbola case](https://github.com/google-deepmind/formal-conjectures/issues/9178)
+has extra hypotheses. [Chan and Zheng](https://arxiv.org/abs/2612.08300)
+obtain stronger cutting estimates for circles and parabolas.
+Their hypotheses do not cover the sextics. The
+[reported quantitative bound on three-rich unit circles](https://erdosproblems.ai/wiki/library/discrete_geometry/heugh_2026_quantitative_bound_three_rich_unit_circles)
+for 104 does not supply a fixed power saving. No claim about its
+verification is needed for either proof.
+
+**Checks.** The [reproduction commands](harmonic-review.md#reproduction)
+test finite instances by exact arithmetic, including 676,700
+separator choices, two possible patterns of factorization and
+35 cancellations with nonzero surviving endpoint blocks. The
+experiments do not certify the analytic or asymptotic arguments.
+Only local CPU checks were needed.
+
+**Next step.** For a partition of degree $D=n^d$ the sweep costs
+$D^3$ per pivot and radius. With the present selection step,
+crossing four needs $d<1/4$. At that scale the available upper
+budget $W=n^4/D^4$ for matched quadruples already exceeds $n^3$.
+A bound carrying an additive $W$ cannot suffice on its own.
+Separate the comparisons with **exactly one** admissible pivot
+from those with many, and try to sum the former across distinct
+pivot choices using equality of the original radii. The first
+test is to bound the number of matched quadruples with any
+admissible pivot at $D=n^{1/4}$, excluding the four anchor
+singularities. This is a limitation of the estimate. The true
+number of incidences might be much smaller.
+
 ## 22 December 2026 · Sparse reconstruction and two fixed points
 
 **Submitted.** The form and email confirmed entry of
