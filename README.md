@@ -143,7 +143,7 @@ submitted as a partial amendment to az6gvw. We requested a
 single review and publication decision.
 The form and email acknowledged receipt.
 
-[**Lower bound**](output/pdf/projection.pdf) · [**Proposed upper bound**](seven-jet-threshold.md) · [**Four common points**](four-meetings.md) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
+[**Lower bound**](output/pdf/projection.pdf) · [**Proposed upper bound**](harmonic-threshold.md) · [**Four common points**](four-meetings.md) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
 For natural logarithms the current estimates proposed here are
 
@@ -154,14 +154,17 @@ $$
 $$
 
 $$
- n_k\le k^{2785/593+o(1)},\qquad h(n)\ge n^{593/557-o(1)}.
+ n_k\le k^{8747/1877+o(1)},\qquad h(n)\ge n^{9385/8747-o(1)}.
 $$
 
 Here $h(n)$ is the least number of distinct circumradii on
 $n$ points in general position, [problem 831](https://www.erdosproblems.com/831).
-The proposed upper exponent for $n_k$ drops from the four-mark estimate $395/84$ to about **4.69646**. The sharp order
+The proposed upper exponent for $n_k$ drops from the seven-mark estimate $2785/593$ to about **4.66010**. The sharp order
 and the exact general values remain open.
 
+* [Shared marks and harmonic numbers](harmonic-threshold.md) gives
+  the proposed energy bound $\sum_R m_R^2\le n^{43097/8747+o(1)}$.
+  See [the exact powers](experiments/harmonic_threshold.py).
 * [Seven marks and fourth derivatives](seven-jet-threshold.md) gives
   the proposed energy bound $\sum_R m_R^2\le n^{2749/557+o(1)}$.
   See [the exact powers](experiments/seven_jet_threshold.py).

@@ -53,8 +53,8 @@ with four triangles and choosing different thresholds at different
 vertices gives a motion dimension bound $n^{1/8+\epsilon}$ on
 almost all labels near exponent four. This bounds transcendence
 degree but still allows algebraic configurations of unrestricted
-height. In particular it cannot by itself supply two distance
-lists with bounded additive doubling.
+height. We have not deduced the existence of two distance
+lists with bounded additive doubling from the motion bound.
 
 **Literature check.** The current catalogue, [community database](https://github.com/teorth/erdosproblems)
 and GitHub searches for 827 and 831 did not produce a solution
@@ -71,7 +71,14 @@ test finite instances by exact arithmetic, including 676,700
 separator choices, two possible patterns of factorization and
 35 cancellations with nonzero surviving endpoint blocks. The
 experiments do not certify the analytic or asymptotic arguments.
-Only local CPU checks were needed.
+Only local CPU checks were needed. Separate adversarial reviews
+covered the comparison, the induction on orders, the proper
+factors, both routes to the exponent and the elimination lemma.
+We adjusted the palette bound at an empty mark list, clarified
+the allowable index range and the treatment of discarded anchors,
+and updated the scope of the rank conclusion. No internal
+mathematical objection remains open. External review of the
+compactness argument is especially desirable.
 
 **Next step.** For a partition of degree $D=n^d$ the sweep costs
 $D^3$ per pivot and radius. With the present selection step,

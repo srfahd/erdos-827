@@ -75,8 +75,9 @@ radius equalities on the whole configuration, projected onto
 the retained points. Four triangles through a common vertex
 allow elimination of its two velocity coordinates and the common
 radius derivative in one linear combination. This result is
-independent of the new incidence estimate. It does not force the
-arithmetic hypotheses of [the two-distance theorem](two-pins.md).
+independent of the new incidence estimate. It remains open here
+whether this rank bound implies the arithmetic hypotheses of
+[the two-distance theorem](two-pins.md).
 
 ## Reproduction
 
