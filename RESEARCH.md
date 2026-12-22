@@ -1,5 +1,68 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Sparse reconstruction and two fixed points
+
+**Status.** The sharp threshold in [problem 827](https://erdosproblemaday.com/problem/827)
+remains open. The unrestricted exponent proposed in [vuetra](SUBMISSION.md)
+is unchanged at $2785/593$. The new results describe hypothetical
+obstructions to crossing four and prove a bound below four with
+an additional assumption. No RunPod resources were used for this work.
+
+**New reductions.** For $\alpha(P)\le n^{1/4+\delta}$, almost all
+points can be [reconstructed](sample-trees.md) by fixed rational
+functions of boundedly many points from a single sample of size
+$n^{1/6+\epsilon}$. The sample does not include radius values.
+This uses the [center sweep](center-sweep.md), [many-radii.md §1](many-radii.md)
+and [weighted incidences](incidences.md), independent of the
+proposed fourth derivative estimate. We had to handle partner lists
+with large indegrees and false intermediate circle intersections
+over the complex numbers. Counting only actual input points in a
+child tree would not justify rational reconstruction. The inverse
+sampling exponent approaches $2(15/4)/9=5/6$ in the overlap recurrence.
+
+[Small algebraic models](small-models.md) transfer this to all
+$n\ge k^{4-\delta}$ via a uniform sample inside a random subset of
+size $\min(n,k^4)$. A rainbow sample of size at most $k^{2/3+\epsilon}$
+suffices to recover all but a power-saving fraction of a bad set.
+The recovered labels have a realization with identical radius ties and
+algebraic integer coordinates. The common field degree and logarithmic
+heights are bounded by $\exp(k^{2/3+\epsilon})$. We use critical
+point equations to bound the joint field degree even at a nonisolated
+zero. These bounds are far too large to substitute in the
+[divisor estimate](number-field-angles.md).
+
+**A tractable class.** [The two-pin theorem](two-pins.md) uses
+bounded-rank generalized arithmetic progressions of polynomial
+width for the two squared-distance sets. Bounded doubling of both
+sets implies this by [Green and Ruzsa, Theorem 1.1](https://arxiv.org/pdf/math/0505198#page=2).
+A sign-preserving specialization reduces the problem to many
+quadratic extensions of one field. An initial count of reflections
+on rectangular hyperbolas by Bézout gave $O(n^{5/2})$ exceptional
+triangles. Factoring the same conic over a field fixed by two
+vertices improves it to $n^{2+o(1)}$. This gives $E'\le n^{3+o(1)}$
+and the restricted threshold $O(k^3/\log(2k))$.
+
+**Routes that stalled.** In the three-dimensional space of
+circle centers and squared radius minus squared center norm,
+an input point specifies a plane. Using $O(s^3)$ cells crossed
+by $O(n/s)$ planes each and charging a fixed radius to $O(s^2)$
+cells gives $s^2s^3(n/s)^5=n^5$ by Cauchy–Schwarz. This does
+not save a power. A different approach was to remove dependencies
+coming from comparison cycles and shared side lengths. The
+[rigid product](rigid-product.md) still has 720 extra dependencies.
+It does not refute an asymptotic rank bound with larger losses.
+
+**References checked again.** The earlier [survey of prior work](PRIOR-ART.md)
+lists the starting bounds. The [hyperbola submission](https://github.com/google-deepmind/formal-conjectures/issues/9178)
+addresses a special case, and the [related radius-count discussion](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7871)
+is for problem 831. We found no verified general solution there.
+
+**Next step.** Check whether the inference from sparse rational
+formulas to the two-distance assumption fails even when most
+samples of that size recover all labels. If it does, isolate the
+extra constraints imposed by many distinct descriptions of the
+same point via actual radius equations.
+
 ## 22 December 2026 · Fourth derivatives and first-order motions
 
 **Submitted.** The form and confirmation email placed
