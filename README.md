@@ -8,7 +8,7 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-**Sparse samples and two fixed points · [Review guide and tests](sparse-review.md) · 22 December 2026**
+**Sparse samples and two fixed points · [58mf63](SUBMISSION.md) · [Review guide and tests](sparse-review.md) · 22 December 2026**
 
 If $n\ge k^{4-\delta}$ and there is no rainbow $k$-subset, a
 [rainbow sample](small-models.md) of size at most $k^{2/3+\epsilon}$

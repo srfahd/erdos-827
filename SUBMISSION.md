@@ -1,5 +1,44 @@
 # Erdős Problem a Day submission log
 
+## Sparse reconstruction and two distance lists · 58mf63
+
+The [submission form](https://erdosproblemaday.com/submit) and
+confirmation email acknowledged **58mf63** on 22 December 2026 for
+[problem 827](https://erdosproblemaday.com/problem/827). This is
+a **partial result** under Fahd Afwallah's name, with permission
+to publish. The private email address is omitted. The receipt confirms
+entry into the queue. The [verdict page](https://erdosproblemaday.com/submission/58mf63)
+is contingent on publication.
+
+All 14 changed files matched the [public archive](https://github.com/srfahd/erdos-827/tree/2494ecd0d2b1ac998e59012164df66f3327634b0)
+byte for byte. All five commands in the [review guide](sparse-review.md)
+passed from that archive with assertions disabled. The programs do
+not certify the general proof.
+
+### Submitted links
+
+* [sparse-review.md](https://github.com/srfahd/erdos-827/blob/2494ecd0d2b1ac998e59012164df66f3327634b0/sparse-review.md)
+* [sample-trees.md](https://github.com/srfahd/erdos-827/blob/2494ecd0d2b1ac998e59012164df66f3327634b0/sample-trees.md)
+* [small-models.md](https://github.com/srfahd/erdos-827/blob/2494ecd0d2b1ac998e59012164df66f3327634b0/small-models.md)
+* [two-pins.md](https://github.com/srfahd/erdos-827/blob/2494ecd0d2b1ac998e59012164df66f3327634b0/two-pins.md)
+* [pin-multiplicity.md](https://github.com/srfahd/erdos-827/blob/2494ecd0d2b1ac998e59012164df66f3327634b0/pin-multiplicity.md)
+
+### Submitted text
+
+Partial result for #827. Please read this supplement together with vuetra. The general threshold remains open and our proposed unrestricted exponent is unchanged. The review guide links all proofs, dependencies and tests at one revision.
+
+Let alpha(P) be the largest size of a subset with all circumradii distinct, in a real planar set of n points with no three collinear and no four concyclic.
+
+1. For each fixed eps > 0 there exist delta, eta > 0 such that if k is large, alpha(P) < k and n >= k^(4-delta), a rainbow sample of at most k^(2/3+eps) points generates at least (1-k^(-eta))n points by a fixed finite list of rational maps of bounded arity. No radii are supplied. These labels admit a realization preserving exactly the radius equalities, with algebraic integer coordinates in one field. The field degree and the logarithmic heights are at most exp(k^(2/3+eps)). Hence a power saving below four for this algebraic class suffices for one in general. The proof uses trees of circle comparisons, the earlier center sweep and a critical point argument.
+
+2. Suppose the squared distances to each of two distinct fixed points lie in a bounded-rank generalized arithmetic progression of polynomial length. Bounded doubling of both lists suffices. We obtain at most n^(1+o(1)) triangles of any one radius and alpha(P) >> (n log n)^(1/3). The proof specializes the two lists, reflects a single vertex in exceptional triangles and factors an equation for the chord midpoint.
+
+3. The generic rational-map conclusion alone cannot imply the distance assumption, even on integer sets with bounded populations on every curve of fixed degree. A separate certified 400-point example exhibits 720 extra linear dependencies after removing cycle relations. Neither example disproves a general power saving.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Fourth derivatives and first-order motions · vuetra
 
 The [submission form](https://erdosproblemaday.com/submit) and

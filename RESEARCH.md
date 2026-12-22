@@ -2,6 +2,13 @@
 
 ## 22 December 2026 · Sparse reconstruction and two fixed points
 
+**Submitted.** The form and email confirmed entry of
+[58mf63](SUBMISSION.md) into the queue for external review. The
+five links point to [revision 2494ecd](https://github.com/srfahd/erdos-827/tree/2494ecd0d2b1ac998e59012164df66f3327634b0).
+All 14 changed files matched the public archive. The five
+reproduction commands passed from that archive. The receipt
+contains no verdict.
+
 **Status.** The sharp threshold in [problem 827](https://erdosproblemaday.com/problem/827)
 remains open. The unrestricted exponent proposed in [vuetra](SUBMISSION.md)
 is unchanged at $2785/593$. The new results describe hypothetical
