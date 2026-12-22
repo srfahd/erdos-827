@@ -13,13 +13,17 @@ means no three collinear and no four concyclic.
 The finite claim in [sxx72z](https://erdosproblemaday.com/submission/sxx72z)
 is $f(7)=24$. This supplement documents both original filters and gives
 a short new computation plus an independent check of coverage.
-The supplement is in the review queue. The general problem remains open.
+The [external review](https://erdosproblemaday.com/submission/ame9zv)
+reports **VERIFIED** for the cube value using its own exhaustive search.
+The general problem remains open.
 
 **Earlier submission [8nyeek](SUBMISSION.md)** · [Threshold](output/pdf/thresholds.pdf) · [Pairs within triples](output/pdf/neighbors.pdf)
 
 The form and confirmation email placed both notes in the review
 queue on 21 December 2026. We requested one review with cpnmvn.
-The new estimates await an external verdict.
+The [review of 8nyeek](https://erdosproblemaday.com/submission/8nyeek)
+reports **UNVERIFIED**. The exponent calculations were checked, while
+the underlying incidence argument was outside the review.
 
 **Earlier submission [cpnmvn](SUBMISSION.md)** · [Second derivatives](output/pdf/curvature.pdf) · [Comparison](output/pdf/triples.pdf) · [Cutting](output/pdf/cutting.pdf)
 

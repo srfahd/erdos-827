@@ -7,7 +7,9 @@ The [submission form](https://erdosproblemaday.com/submit) acknowledged
 22 December 2026. A confirmation email gave the same reference.
 It was submitted as a partial result under the name Fahd Afwallah,
 with permission to publish. The private email field is omitted.
-The indicated path if published is `/submission/ame9zv`.
+The [public review](https://erdosproblemaday.com/submission/ame9zv)
+reports **VERIFIED** for $f(7)=24$ only. The reviewer used a separate
+exhaustive search based on five-cube orbit lists.
 We requested reassessment of the exact cube value separately from
 the other claims in [sxx72z](https://erdosproblemaday.com/submission/sxx72z).
 The public archive at the submitted revision matched the local

@@ -1,5 +1,22 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Return to the general threshold
+
+The [catalogue](https://erdosproblemaday.com/problem/827) asks for the
+least size forcing a rainbow $k$-set for every $k$. The
+[upper-bound report](https://erdosproblemaday.com/submission/8nyeek)
+is **UNVERIFIED**. The reviewer checked the exponent arithmetic, leaving
+the incidence argument unread. See also the [internal audit](audit/AUDITORIA.md).
+Fresh GitHub searches for erdos-827 and distinct-circumradii found
+several small cases and lower bounds but no verified general solution.
+
+The verified seven-cube result gives at most 24 selected points per
+fiber. Summing that bound over many copies gives only a linear bound
+on their total population for a prescribed cutoff. We are testing how
+much can be gained by coordinating labels on pairs across such copies.
+The first target is a structural description of label classes all of
+whose disjoint edge pairs force some four-point radius collision.
+
 ## 22 December 2026 · Binary seven-cube verification
 
 The [review of sxx72z](https://erdosproblemaday.com/submission/sxx72z)
@@ -40,9 +57,10 @@ internal objection. External assessment is still required.
 The form and confirmation email acknowledged [ame9zv](SUBMISSION.md)
 for this single finite claim on 22 December 2026. The submitted
 [public revision](https://github.com/srfahd/erdos-827/tree/26eb64af66bcb345dbe43ab95e4dcda76ee87dc7/orbit)
-was downloaded and rechecked. The next step is to compare the external
-verdict with the scope of sxx72z and reproduce any reported discrepancy
-against that pinned revision. No external verification is claimed yet.
+was downloaded and rechecked. The [external review](https://erdosproblemaday.com/submission/ame9zv)
+on the same date reports **VERIFIED** for $f(7)=24$. The independent
+search starts from five-cube orbit lists. There is no discrepancy in
+the reported counts. Other claims in sxx72z are outside its scope.
 
 ## Current status
 
