@@ -1,5 +1,79 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · What changes with five pivots
+
+**Status.** The [new local bounds and conditional application](lists-review.md)
+are ready for external review. They postdate the email about
+curves. They do not establish the rank hypothesis for all point
+sets. The unrestricted exponent in this project remains
+$8747/1877$. No new RunPod resource was used.
+
+**Why four pivots stop short.** The proposed short-cycle test
+with one radius fixed and repeated entries at two other pivots
+can occur even in a full grid. [Four columns](notes/four-columns.md)
+realizes any finite pattern of distinct rows on disjoint bases,
+including all $m^4$ rows, in general position and inside a single
+consecutive block of the ordered global radius list.
+The divided-difference check uses unequal limiting parameters
+and tests two distinct complete bases as well.
+
+**The fifth pivot.** For arbitrary pivots and lists of size at
+most $m$, [five columns](five-columns.md) bounds the number of
+admissible bases by $m^{39/11+o(1)}$. Along a rational fiber,
+the signed Jacobian minors for three entries give independent
+functions, even for the worst choice of pivots. On the regular
+part a point, slope and second derivative determine boundedly
+many bases. This gives bounded repetition in the incidence
+theorem of [Sharir and Zahl](https://arxiv.org/pdf/1604.07877#page=5).
+[Two fixed entries](notes/three-levels.md) give the complementary
+$O(m^{12/7})$ estimate on three lists. The degrees four and
+three of two restrictions to the center parameters are coprime.
+This lets one use two different limits to exclude a local
+additive identity.
+
+**Internal review.** Reviewers checked the two transformations,
+the sign and pole calculations, the singular cases and the
+incidence hypotheses. An objection to the unequal-list estimate
+was valid. The [published Solymosi–Zahl theorem](https://www.sciencedirect.com/science/article/abs/pii/S009731652300081X)
+has a linear term in the longest list that is absent in the
+[preprint](https://arxiv.org/pdf/2211.13294#page=2).
+We now count actual bases directly by four-entry finiteness
+when that list is long. This correction was checked again.
+The [coordinatewise formulation](https://arxiv.org/pdf/1504.05012#page=8)
+of the additive alternative has been specified.
+A separate review of [parameter degree](notes/parameter-degree.md)
+checked the singular-parameter argument. The rank-seven test
+there is restricted to marks on one piece after cutting.
+
+**Rank widths.** [The conditional result](rank-width.md) now
+uses four and five pivots. The first calculation using three
+and five gave $63/16$. Four and five improve it to $59/15$ for
+subpower widths. The older combination still wins for
+$V>n^{2/57}$. Both and the costs of overlaps were checked
+independently. The normalized sums in the full-list example
+with 108 signed hyperbola points were $15581567/53782704$
+in numerical order and $463/26891352$ using separate orders.
+This illustrates the allowed reordering only. These finite
+values give no general variation bound.
+
+**Next test.** Write $u=n^{-c}$ for the class density in the
+rank proof. If $\mathcal E\ge n^{19/4-o(1)}$, a dyadic class
+has $L\le n^{5/4-2c+o(1)}$ with $0\le c\le1/4+o(1)$.
+Equations (5) and (6) there force, under every allowed pivot
+partition and choice of permutations,
+$$
+ \log_n V\ge \max\{c/3,(5/4-5c)/28\}-o(1).
+$$
+The minimum occurs at $c=15/172$. For each cell with these
+pivots form the hypergraph on pivot and radius labels in which
+each base links all its records in that cell. Condition (1)
+is exactly an ordering cost for these hyperedges with a
+separate permutation in each pivot part. Test whether high
+minimum cost forces expansion of the bipartite graphs obtained
+from pairs of parts, and whether such expansion is compatible
+with the large agreement classes in the next log entry.
+The general polynomial partition bound on $V$ is too large.
+
 ## 22 December 2026 · A sharp obstruction for one close pair
 
 The [curve and pivot amendment](curve-pivots-review.md) was
