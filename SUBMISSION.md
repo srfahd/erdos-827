@@ -1,20 +1,21 @@
 # Erdős Problem a Day submission log
 
-## Several pivots · prepared, pending delivery
+## Several pivots · hg6sqa
 
 On 22 December 2026 the [submission form](https://erdosproblemaday.com/submit)
-returned Cloudflare error 1027, reporting that the site owner
-had reached the plan limit. The request to **open** the form
-failed before entry of any data. There is no receipt for this
-result. The earlier reference 96cmmz belongs to a different
-submission.
+and confirmation email acknowledged **hg6sqa** on problem 827.
+The form recovered after an initial Cloudflare 1027 error.
+This is a partial result in the review queue. The
+[verdict page](https://erdosproblemaday.com/submission/hg6sqa)
+depends on publication. The earlier reference 96cmmz belongs
+to the separate general exponent estimate.
 
 The eight changed files at the [public commit](https://github.com/srfahd/erdos-827/tree/ccd66b6a6533bb16caa742920da46d3dc67a2e30)
 matched the downloaded GitHub archive byte for byte. Both
 programs in the [guide](pivots-review.md) passed on that copy
 with assertions disabled.
 
-### Prepared fields
+### Submitted fields
 
 * Problem 827
 * Partial result
@@ -26,7 +27,7 @@ with assertions disabled.
 * [three-pivot-refinement.md](https://github.com/srfahd/erdos-827/blob/ccd66b6a6533bb16caa742920da46d3dc67a2e30/three-pivot-refinement.md)
 * [pivot-signatures.md](https://github.com/srfahd/erdos-827/blob/ccd66b6a6533bb16caa742920da46d3dc67a2e30/pivot-signatures.md)
 
-### Prepared text
+### Submitted text
 
 Partial result on 827. For a pivot x and a base ab, tabulate the circumradius of xab. For each ordered pivot pair x,y and each pair of different radii, count bases giving those two entries. If the total excess over a constant cutoff per count is O(n^3), I obtain a rainbow subset of size Omega(n^(1/4)) by partitioning pivots and bounding rank differences. This condition is unproved in general.
 

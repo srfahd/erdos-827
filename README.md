@@ -8,7 +8,7 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-**Agreement at several pivots · [Review guide and tests](pivots-review.md) · 22 December 2026**
+**Agreement at several pivots · [hg6sqa](SUBMISSION.md) · [Review guide and tests](pivots-review.md) · 22 December 2026**
 
 A [two-pivot criterion](paired-pivots.md) suffices for a
 rainbow subset of size $\Omega(n^{1/4})$. We also obtain a

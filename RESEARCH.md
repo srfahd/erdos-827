@@ -1,21 +1,78 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · A test using four close pivots
+
+**Scope.** This diagnostic concerns a dense list of radii. It
+does not assume that a near-extremal energy is witnessed by
+such a list. This note was written after the [hg6sqa submission](SUBMISSION.md).
+The submitted results do not depend on this test.
+
+Suppose a list of $L=n^{\gamma+o(1)}$ radii with
+$\gamma=9385/8747$ accounts for $u n^3$ incidences of a pivot
+and an unordered base, where $u=n^{-o(1)}$. There are four
+distinct pivots, a fixed first radius and at least
+$n^{2-\gamma-o(1)}$ bases giving this radius at the first pivot
+and giving three more radii in a single interval of at most
+$n^{\gamma-1/2+o(1)}$ consecutive list positions at the others.
+
+Indeed use [the partition in §1](paired-pivots.md) with
+$h=\lceil C/u\rceil$. For each base remove cells with fewer
+than four incidences on the list, losing $O(n^3/h)$ incidences
+overall. For the others the sum of rank widths (last rank minus
+first rank) over cells and bases is $O(n^2 L\sqrt{n/h})$ by
+summing over the separators. Cells of width exceeding
+$C'L\sqrt{h/n}/u$ therefore cost $O(n^3u/C')$ incidences by
+capacity. Take $C,C'$ large in this order. For each surviving
+incidence choose three other eligible list pivots in the same
+cell. Pigeonhole the ordered four pivots and first radius among
+$O(nh^3L)$ choices. The first pivot and base determine the
+incidence. The fixed rank of the first radius, enlarged in
+both directions by the width threshold, supplies the common
+interval.
+
+By [four-entry finiteness](pivot-signatures.md), there are at
+least $n^{2-\gamma-o(1)}$ distinct triples in the resulting
+product of three lists of size $N\le n^{\gamma-1/2+o(1)}$.
+A potential shortcut would be to use the
+[proximity estimate for Elekes–Szabó](https://arxiv.org/abs/2211.13294).
+There are two problems with this. Even a hypothetical
+$O(N^{12/7})$ upper bound would have exponent about $0.98218$
+here, above $2-\gamma\approx0.92706$. A contradiction by this
+route would need an exponent below $5406/3341$ in $N$.
+More fundamentally the
+three remaining entries need not lie on a surface. Drop
+membership of the endpoints in $P$ but keep general position
+with the four pivots. For fixed first radius this real family
+of ordered bases, if nonempty, has dimension three. Choose
+the center on a circle about the first pivot and the two
+endpoints independently on the resulting circle, subject only
+to open exclusions. The center is recovered uniquely. The map
+to the other three radii has finite fibers by the same four-entry
+lemma. By the semialgebraic dimension theorem the image has
+interior. A surface constraint would therefore have to exploit
+additional information from the finite input.
+
+**Next step.** Try to use the common pool of endpoints across
+the rank intervals. At any one pivot and radius each endpoint
+occurs at most twice, a restriction lost by treating the
+three-dimensional images separately. The [two-pivot criterion](paired-pivots.md)
+remains a sufficient target for exponent four.
+
 ## 22 December 2026 · Simultaneous equalities at two or more pivots
 
 **Status.** See the [proof guide](pivots-review.md).
 The general question remains open. A sufficient condition for
 the fourth power and unconditional results on a weaker selection
-problem are ready for external review. The previous general
+problem were submitted as [hg6sqa](SUBMISSION.md). The previous general
 proposal $8747/1877$ in [96cmmz](SUBMISSION.md) is unchanged.
 The latest relevant email check found confirmation of receipt,
 with no external verdict for that submission.
 
 **Publication.** The eight changed files at [ccd66b6](https://github.com/srfahd/erdos-827/tree/ccd66b6a6533bb16caa742920da46d3dc67a2e30)
 were verified against the public archive. Both tests passed on
-that copy. The form returned Cloudflare error 1027 before entry
-of any data at 21:24 UTC. See [the prepared text](SUBMISSION.md).
-Retry the official form when it is available and record its actual
-receipt before treating this result as delivered.
+that copy. The form recovered after the initial quota error.
+The website and the confirmation email acknowledged [hg6sqa](SUBMISSION.md).
+The external verdict is pending.
 
 **Approaches that did not close the gap.** We tried to extend
 the parameter-space idea of [Chan and Zheng, §3](https://arxiv.org/pdf/2612.08300#page=7).
