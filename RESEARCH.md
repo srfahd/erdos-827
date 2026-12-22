@@ -2,6 +2,12 @@
 
 ## 22 December 2026 · Four meetings and three layers
 
+**Submission.** The site and email confirmed [6vzcxv](SUBMISSION.md)
+in the review queue. We requested separate assessment of the general
+estimate and the finite construction. On the [public revision](https://github.com/srfahd/erdos-827/tree/96661b8cdcef0a53c96d3331d44a99c1550048ce)
+all six parts of the exclusion of 32 reproduced the archived logs
+byte for byte. The receipt gives no verdict.
+
 **Current status.** The problem of determining $n_k$ is open.
 The new [general upper bound](four-threshold.md) proposed for
 review is $n_k\le k^{395/84+o(1)}$. This gives

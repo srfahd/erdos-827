@@ -8,7 +8,7 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-**General threshold · 22 December 2026** · [Proposed bound](four-threshold.md) · [Four common points](four-meetings.md) · [Scope of the cube method](matching-labels.md)
+**General threshold · [6vzcxv](SUBMISSION.md) · 22 December 2026** · [Proposed bound](four-threshold.md) · [Four common points](four-meetings.md) · [Scope of the cube method](matching-labels.md)
 
 We propose $n_k\le k^{395/84+o(1)}$ for arbitrary point sets in
 general position. This is a partial result awaiting external review.

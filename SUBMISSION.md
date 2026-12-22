@@ -1,5 +1,50 @@
 # Erdős Problem a Day submission log
 
+## Four meetings and three layers · 6vzcxv
+
+The [submission form](https://erdosproblemaday.com/submit) and the
+confirmation email acknowledged **6vzcxv** for
+[problem 827](https://erdosproblemaday.com/problem/827) on 22 December
+2026. The site placed the partial result in its review queue. If
+published, the [review page](https://erdosproblemaday.com/submission/6vzcxv)
+will show its verdict. Submitted under Fahd Afwallah's name with
+permission to publish. The private email field is omitted.
+
+The [submitted revision](https://github.com/srfahd/erdos-827/tree/96661b8cdcef0a53c96d3331d44a99c1550048ce)
+was downloaded from the public GitHub archive. All 25 changed files
+matched. The six runs for size 32 reproduced the archived logs byte
+for byte. The planar example, the matching example, the rational
+checks for four, five and seven meetings and the regression scripts
+listed in [the research log](RESEARCH.md) passed from that copy.
+
+### Submitted text
+
+Partial update to 8nyeek (commit 24fa5f07db7bd5513108485e98fcbe7063153bac), also related to phr8fb for 831. Please assess the following claims separately. The general threshold in 827 remains open.
+
+1. For arbitrary general position sets we propose sum_R m_R^2 <= n^(390/79+o(1)), at least n^(84/79-o(1)) distinct radii and n_k <= k^(395/84+o(1)). The earlier unverified energy bound in phr8fb would imply 1145/242 by sampling. The new argument uses a uniform third-jet comparison at four common positions. For the geometric proof read seven-meetings.md, five-meetings.md, then four-meetings.md. The key steps for review are growth between the two center scales and the finite derivative estimate in four-meetings.md sections 2-5. The application is in four-threshold.md with the partition details in five-threshold.md. Exact arithmetic checks do not certify these lemmas.
+
+2. Independently, using f(7)=24 from ame9zv, the maximum Sidon size in {0,1}^6 times {(0,0),(1,0),(0,1)} is 31. The projected 192-point example has maximum rainbow size 31, giving n_32 >= 193 and more generally n_(10m+2) >= 64m+1 for m >= 3. See orbit/three.md. A direct 31-point certificate and an exhaustive exclusion of 32 are included. Please record a separate assessment of this finite claim if the general bound is beyond review capacity.
+
+3. The companion matching-labels.md proves a limitation of fractional covers of pairs by matchings forcing four-point radius ties. This concerns a particular way of making lower-bound examples.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its subagents developed the proofs, wrote the programs and ran internal adversarial checks under Fahd Afwallah's direction. Codex checked the rational exponents and reran the exhaustive search and planar tests from the public revision. No separate human verification is claimed.
+
+### Links supplied
+
+* [four-threshold.md](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/four-threshold.md)
+* [four-meetings.md](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/four-meetings.md)
+* [five-threshold.md](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/five-threshold.md)
+* [five-meetings.md](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/five-meetings.md)
+* [seven-meetings.md](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/seven-meetings.md)
+* [orbit/three.md](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/orbit/three.md)
+* [matching-labels.md](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/matching-labels.md)
+* [experiments/four_threshold.py](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/experiments/four_threshold.py)
+* [orbit/three.cpp](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/orbit/three.cpp)
+* [orbit/three.py](https://github.com/srfahd/erdos-827/blob/96661b8cdcef0a53c96d3331d44a99c1550048ce/orbit/three.py)
+
+
 ## Binary seven-cube verification · ame9zv
 
 The [submission form](https://erdosproblemaday.com/submit) acknowledged
