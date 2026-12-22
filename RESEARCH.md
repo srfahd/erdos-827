@@ -2,6 +2,12 @@
 
 ## 22 December 2026 · Shared marks, harmonic numbers and elimination of a vertex
 
+**Submitted.** The form and email confirmed receipt of
+[96cmmz](SUBMISSION.md) for review. The five links point to
+[revision 4bb2956](https://github.com/srfahd/erdos-827/tree/4bb2956e47a2eb025d1e595a96f832fe51fec1f1).
+All 11 changed files matched the public archive and all three
+commands passed from that copy. The receipt gives no verdict.
+
 **Status.** [Erdős 827](https://erdosproblemaday.com/problem/827)
 asks for the least size $n_k$ that guarantees a rainbow $k$-subset
 in the real plane with no three collinear and no four concyclic.

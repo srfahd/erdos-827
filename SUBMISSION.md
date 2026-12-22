@@ -1,5 +1,44 @@
 # Erdős Problem a Day submission log
 
+## Shared marks and harmonic numbers · 96cmmz
+
+The [submission form](https://erdosproblemaday.com/submit) and
+confirmation email acknowledged **96cmmz** for
+[problem 827](https://erdosproblemaday.com/problem/827) on
+22 December 2026. The submission is a **partial result** under
+Fahd Afwallah's name with permission to publish. The private
+contact address is omitted. The receipt confirms entry into
+the queue. The [verdict page](https://erdosproblemaday.com/submission/96cmmz)
+depends on publication.
+
+All 11 files changed relative to f38f947 matched the
+[public archive](https://github.com/srfahd/erdos-827/tree/4bb2956e47a2eb025d1e595a96f832fe51fec1f1)
+byte for byte. All three commands in the [review guide](harmonic-review.md)
+passed on that archive with assertions disabled. They check
+finite statements and exponent arithmetic.
+
+### Submitted links
+
+* [harmonic-review.md](https://github.com/srfahd/erdos-827/blob/4bb2956e47a2eb025d1e595a96f832fe51fec1f1/harmonic-review.md)
+* [harmonic-threshold.md](https://github.com/srfahd/erdos-827/blob/4bb2956e47a2eb025d1e595a96f832fe51fec1f1/harmonic-threshold.md)
+* [harmonic-incidence.md](https://github.com/srfahd/erdos-827/blob/4bb2956e47a2eb025d1e595a96f832fe51fec1f1/harmonic-incidence.md)
+* [marked-jets.md](https://github.com/srfahd/erdos-827/blob/4bb2956e47a2eb025d1e595a96f832fe51fec1f1/marked-jets.md)
+* [proper-factors.md](https://github.com/srfahd/erdos-827/blob/4bb2956e47a2eb025d1e595a96f832fe51fec1f1/proper-factors.md)
+
+### Submitted text
+
+Partial result for #827. This improves the unrestricted exponent proposed in vuetra. Please use the linked guide as the entry point. The sharp order is still open.
+
+For n points in the real plane with no three collinear and no four concyclic, we obtain n_k <= k^(8747/1877+o(1)), with 8747/1877 about 4.66010. A shorter proof gives 968/207, also below the previous 2785/593. The stronger proof gives at least n^(9385/8747-o(1)) distinct circumradii for #831.
+
+The main new input is an incidence estimate for plane curves of bounded coefficient dimension. Encoding separators from the ordered list of marked abscissae lets us compare derivatives at every fixed order. Consecutive orders give harmonic numbers in the exponents. In the relevant range the bound for r points and w distinct absolutely irreducible comparison sextics is r^(280/761) w^(726/761) up to subpower factors. Interpolation on the four anchor coordinates controls reducible comparisons.
+
+The guide includes a separate rank restriction near exponent four. It also links the earlier mathematical dependencies and three reproducible programs. These check finite examples and exponent calculations. The analytic and asymptotic arguments require external review.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Sparse reconstruction and two distance lists · 58mf63
 
 The [submission form](https://erdosproblemaday.com/submit) and

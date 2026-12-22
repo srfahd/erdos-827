@@ -8,7 +8,7 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-**Repeated circumradii · [Review guide and tests](harmonic-review.md) · 22 December 2026**
+**Repeated circumradii · [96cmmz](SUBMISSION.md) · [Review guide and tests](harmonic-review.md) · 22 December 2026**
 
 For all sets in general position the [new proposed bounds](harmonic-threshold.md)
 are
