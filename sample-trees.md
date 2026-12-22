@@ -209,6 +209,13 @@ Here are two uniform avoidance properties for the actual lists.
   of the first row coincides with a circle of the second. The
   common zero set contains $x$ and has at most eight points.
 
+We impose one further condition on good pairs of actual rows. None of the four possible
+pairs of circles may have coincident centers. For either real
+center of the first row the possible second bases then excluded
+have endpoints equidistant from that center. There are $O(n)$
+such bases by general position and at most $O(n^3)=o(D)$ rows,
+so the proportion of good pairs stays $1-o(1)$.
+
 For induction we need the second property to hold when the ten
 slots of these two rows are themselves reconstructed with several
 possible answers. We give the precise algebraic justification.
@@ -226,14 +233,6 @@ tuple.
 To see this, for each row introduce the two signs of the square
 root of $s/Q(u-v)-1$. For any pair of signs the corresponding
 two circle equations have difference an affine linear polynomial.
-We impose one further
-condition on good pairs of actual rows. None of the four possible
-pairs of circles may have coincident centers. For either real
-center of the first row the possible second bases then excluded
-have endpoints equidistant from that center. There are $O(n)$
-such bases by general position and at most $O(n^3)=o(D)$ rows,
-so the proportion of good pairs stays $1-o(1)$.
-
 At the original tuple each difference line thus has a nonzero
 real normal. Choose a nonzero coefficient in each line to solve
 for one coordinate. Substitute in the first circle. The resulting
@@ -337,8 +336,8 @@ set contains a dense open set, and the same elimination applies
 over that algebraic closure. By separability both coordinates
 lie in the function field. They are rational functions over
 $\mathbb Q$ on that component.
-The locus where that formula has a
-pole or fails the constructible test has closure of smaller
+The locus where a chosen denominator vanishes or the formula
+fails the constructible test has closure of smaller
 dimension inside the component. Induction on dimension gives
 the promised finite list.
 
