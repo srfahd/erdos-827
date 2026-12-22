@@ -1,5 +1,37 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Binary seven-cube verification
+
+The [review of sxx72z](https://erdosproblemaday.com/submission/sxx72z)
+reports that both original programs excluded 25. It left the orbit
+argument unchecked. The question here is solely the exact value
+$f(7)=24$, with ordinary integer sums. The unrestricted Erdős question
+remains open. [OEIS A309370](https://oeis.org/A309370) credits the lower
+bound to Christian Sievers. See also [Wilder's repository](https://github.com/jaredwilder/binary-sidon-f7)
+and the [prior finite audit](audit/unidades/finite.md). No priority claim.
+
+* [Symmetry proof](orbit/symmetry.md). The primary key is a pair of
+  disagreement counts followed by an equivariant sort within blocks.
+  The alternative uses endpoint histograms and minimizes the increasing
+  list within the two blocks. Combining these rules fails on the
+  15-point witness, whose minimizing pairs differ. We prove existence
+  separately in each program. Both source files still match 5fc44bd.
+* [New computation](orbit/README.md). A least set starts with the least
+  image of any of its four-subsets. This gives a short search with no
+  costs or nearest-pair choices. The direct rooted census dispenses
+  even with the four-point argument. It covers 1,807,489,866,
+  205,517,340 and 4,730,850 sets at sizes 13, 14 and 15 and none at 16.
+  On the 216,254 disjoint orbits a second search by disjoint translates
+  finds no partner extending to 25.
+* [Runs](orbit/runs/). Recompiled the two original programs and repeated
+  the integer planar test. The new checker passed with both the quartet
+  list and the uncapped original filter. Removing the first orbit gave a
+  deficit of 1,560 rooted sets. A repeated mask, a non-Sidon mask and a
+  truncated line were rejected. The work ran locally without GPU time.
+
+Next step is to request a separate reassessment of the finite claim
+only, keeping the previous chord results out of scope.
+
 ## Current status
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)

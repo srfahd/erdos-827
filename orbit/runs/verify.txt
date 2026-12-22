@@ -1,0 +1,6 @@
+24 vertices, 300 different sums.
+216254 candidate masks
+t=13   rooted=1807489866   orbits=194832   partners=0
+t=14   rooted=205517340   orbits=20943   partners=0
+t=15   rooted=4730850   orbits=479   partners=0
+No rooted set of size 16. All counts agree. f(7) = 24.

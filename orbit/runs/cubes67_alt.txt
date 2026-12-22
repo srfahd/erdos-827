@@ -1,0 +1,8 @@
+size 9 cap 2 leaves 0 trials 0
+size 10 cap 6 leaves 0 trials 0
+size 11 cap 9 leaves 0 trials 0
+size 12 cap 12 leaves 0 trials 0
+size 16 cap 1000 leaves 0 trials 0
+size 15 cap 1000 leaves 200994 trials 21763
+size 14 cap 1000 leaves 7846306 trials 908336
+size 13 cap 35 leaves 54172166 trials 6906929

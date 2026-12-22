@@ -1,0 +1,8 @@
+size 9 cap 2 emitted 0 checked 0
+size 10 cap 6 emitted 0 checked 0
+size 11 cap 9 emitted 0 checked 0
+size 12 cap 12 emitted 0 checked 0
+size 16 cap 1000 emitted 0 checked 0
+size 15 cap 1000 emitted 579900 checked 1019
+size 14 cap 1000 emitted 24938160 checked 38405
+size 13 cap 35 emitted 195927276 checked 281220

@@ -1,0 +1,3 @@
+Q6 difference vectors 729 triples with completions 19264
+Q 6 points 64 triangles 41664 radii 9622 witness pair sums 120 witness radii 455
+Q 7 points 128 triangles 341376 radii 68082 witness pair sums 300 witness radii 2024

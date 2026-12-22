@@ -1,0 +1,5 @@
+24 points, 300 sums. Four-point orbits: 94
+13 orbits 194832 all 8898411648 rooted 1807489866 partners 0
+14 orbits 20943 all 939507840 rooted 205517340 partners 0
+15 orbits 479 all 20184960 rooted 4730850 partners 0
+No size 16. f(7) = 24.

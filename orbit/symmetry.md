@@ -133,6 +133,21 @@ indices greater than $a$, including the case $a=63$ when none remain.
 Its intersection with a fixed pool only shrinks as $a$ increases,
 justifying the early size break.
 
+## Why the two choices are separate
+
+For the [15-point witness](../experiments/cubes67.cpp#L110) there are 12 oriented
+pairs of distance one. Evaluating the two keys on these pairs gives
+
+| Criterion | Minimum key | Unique minimizing pair |
+|---|---|---|
+| $(d(p,q),h(p))$ | $(7,43)$ | $(49,48)$ |
+| $(H(p),H(q))$ | $(418065,2315025)$ | $(44,36)$ |
+
+Both minimizers move equivariantly with the set. They cannot both be
+sent to $(0,1)$ by a single bijection. Combining the filters on one
+image would actually lose this orbit. Each program uses only its own
+criterion.
+
 ## From the chosen image to a visited leaf
 
 In both programs insert the selected image in increasing order. The
