@@ -175,8 +175,11 @@ that bit zero, using the corresponding opposite triple. It stops
 once all 22 columns have pivots. It succeeds for each of the
 $\binom74=35$ four-column restrictions of the seven-column map.
 Thus it succeeds also for the six-column map. The calculation
-uses only rational operations. This finite check is independent
-of the proof in §§1–2.
+uses only rational operations. Every four-dimensional face is
+a translate of one of these restrictions. Thus the velocities
+are affine on each such face. Every square is contained in some
+four-dimensional face, so all mixed second differences vanish.
+This gives (1) independently of the proof in §§1–2.
 
 The tests give the following counts. General position is checked
 separately by the original script.
