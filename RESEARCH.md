@@ -3,7 +3,9 @@
 ## 22 December 2026 · Joint three-pivot tail and the limits of counting agreements
 
 **Status.** The [new proofs and checks](triples-review.md) are
-partial results. The general upper exponent in this project is
+partial results. The [form](SUBMISSION.md) reported the daily
+intake cap on 22 December, with no new receipt. All three
+checks passed on the public archive. The upper exponent in this project is
 still $8747/1877$. RunPod was not used. We checked the
 [catalogue](https://erdosproblemaday.com/problem/827) and looked
 for related GitHub work on pivots, distinct circumradii and

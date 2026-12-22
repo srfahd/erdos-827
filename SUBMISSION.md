@@ -1,5 +1,37 @@
 # Erdős Problem a Day submission log
 
+## Three-pivot signatures and the block model · form at capacity
+
+On 22 December 2026 the [form](https://erdosproblemaday.com/submit)
+rejected this partial result on #827 at the daily intake cap.
+There was no new receipt or reference number. The submission
+requested joint review with **ubny7t** and **hg6sqa**.
+
+All eleven files changed since `183f940` at the
+[public commit](https://github.com/srfahd/erdos-827/tree/735964b8487543094ddc7f1e840d81ebc9487f3b)
+matched the downloaded GitHub archive byte for byte. All three
+programs in the guide passed on the archive under Python 3.13
+and SymPy 1.14.0 with `python -B -O`.
+
+### Links entered in the form
+
+* [Review guide and checks](https://github.com/srfahd/erdos-827/blob/735964b8487543094ddc7f1e840d81ebc9487f3b/triples-review.md)
+* [Joint tail over all triples](https://github.com/srfahd/erdos-827/blob/735964b8487543094ddc7f1e840d81ebc9487f3b/notes/three-exceptions.md)
+* [Two-cycle lemma](https://github.com/srfahd/erdos-827/blob/735964b8487543094ddc7f1e840d81ebc9487f3b/notes/two-cycle.md)
+* [Excluding additional pivots](https://github.com/srfahd/erdos-827/blob/735964b8487543094ddc7f1e840d81ebc9487f3b/robust-pairs.md)
+* [Largest entries of each row](https://github.com/srfahd/erdos-827/blob/735964b8487543094ddc7f1e840d81ebc9487f3b/row-masses.md)
+* [Abstract obstruction](https://github.com/srfahd/erdos-827/blob/735964b8487543094ddc7f1e840d81ebc9487f3b/block-colors.md)
+
+### Text entered in the form
+
+Partial result on 827, suitable for joint review with ubny7t and hg6sqa. Count a signature by the three circumradii of a base at an ordered triple of pivots. For T at least a fixed positive power of n, the number of (pivot triple, signature) pairs on at least T bases, summed over ALL triples, is at most n^o(1) times the sum over j=1,...,9 of n^j/T^(j H_j). This includes repeated levels. One can retain n^(125/149-epsilon) points with bounded multiplicity at every triple. The key is that one endpoint curve permits only boundedly many pivot triples. The two-cycle lemma treats a remaining symmetry for repeated levels.
+
+The guide includes consequences for pairs and a weaker sufficient condition for an exponent below four. A random coloring of unordered triples shows why these counting tests alone cannot improve the unrestricted exponent. We prove that the coloring cannot be realized by circumradii. It gives no planar lower bound. The general threshold remains open.
+
+### Disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Four and five lists · ubny7t
 
 On 22 December 2026 the [form](https://erdosproblemaday.com/submit)
