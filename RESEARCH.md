@@ -2,6 +2,13 @@
 
 ## 22 December 2026 · A moving center and the obstruction at four
 
+**Submitted.** The site and email confirmed [gn4ed9](SUBMISSION.md)
+in the review queue. The five links in the form point to the
+[public revision](https://github.com/srfahd/erdos-827/blob/b605f840e461cc7be29ea75136bfee8b1ce72b6b/geometry-review.md).
+All 11 changed files matched the extracted public archive. Both
+new programs and the earlier exponent checks passed on that copy.
+The receipt carries no mathematical verdict.
+
 **Status.** The unrestricted threshold is still open. The proposal in
 [6vzcxv](https://erdosproblemaday.com/submission/6vzcxv) has no new
 verdict in the last mail check. The new results here do not lower

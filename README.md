@@ -8,7 +8,7 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-**New geometric results · [Review guide and tests](geometry-review.md) · 22 December 2026**
+**New geometric results · [gn4ed9](SUBMISSION.md) · [Review guide and tests](geometry-review.md) · 22 December 2026**
 
 A [center sweep](center-sweep.md) gives an exponent below four for
 sets with a bound on disk splits. The [general reduction](many-radii.md)

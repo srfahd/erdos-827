@@ -1,5 +1,49 @@
 # Erdős Problem a Day submission log
 
+## Center sweep and simultaneous families · gn4ed9
+
+The [submission form](https://erdosproblemaday.com/submit) and
+confirmation email acknowledged **gn4ed9** on 22 December 2026
+for [problem 827](https://erdosproblemaday.com/problem/827).
+The supplement was submitted as a **partial result** under Fahd
+Afwallah's name, with permission to publish. The private email
+field is omitted. The receipt confirms entry into the review
+queue. The [verdict page](https://erdosproblemaday.com/submission/gn4ed9)
+is contingent on publication.
+
+All 11 files changed since the preceding branch tip matched the
+[public archive](https://github.com/srfahd/erdos-827/tree/b605f840e461cc7be29ea75136bfee8b1ce72b6b).
+We reran both new scripts from the extracted archive with assertions
+disabled and SymPy 1.14.0. All explicit checks passed, as did
+the earlier exponent script. Internal review does not certify
+the external references or the complete earlier incidence chain.
+
+### Submitted links
+
+* [geometry-review.md](https://github.com/srfahd/erdos-827/blob/b605f840e461cc7be29ea75136bfee8b1ce72b6b/geometry-review.md)
+* [four-conflicts.md](https://github.com/srfahd/erdos-827/blob/b605f840e461cc7be29ea75136bfee8b1ce72b6b/four-conflicts.md)
+* [many-radii.md](https://github.com/srfahd/erdos-827/blob/b605f840e461cc7be29ea75136bfee8b1ce72b6b/many-radii.md)
+* [center-sweep.md](https://github.com/srfahd/erdos-827/blob/b605f840e461cc7be29ea75136bfee8b1ce72b6b/center-sweep.md)
+* [convex-obstruction.md](https://github.com/srfahd/erdos-827/blob/b605f840e461cc7be29ea75136bfee8b1ce72b6b/convex-obstruction.md)
+
+### Submitted text
+
+Partial supplement to 6vzcxv. The unrestricted threshold in #827 remains open. This does not improve the earlier proposed general exponent 395/84. The new results below can be read without the earlier four-mark argument. All files are pinned at b605f840e461cc7be29ea75136bfee8b1ce72b6b.
+
+For n points in the real plane, no three collinear and no four concyclic, let alpha(P) be the largest size of a subset with all circumradii distinct on unordered triples.
+
+1. Short standalone result for review. In four-conflicts.md, Theorem 1 gives Omega((n log n)^(1/3)) vertices avoiding every radius tie between triangles with a common side. The proof removes opposite pairs on very rich rectangular hyperbolas, estimates two squared codegrees and applies Duke–Lefmann–Rödl. Ties sharing one or zero vertices are still possible.
+
+2. New reduction at exponent four. In many-radii.md, if alpha(P) <= n^(1/4+o(1)), then for any subpolynomial list of balanced partitions into ceil(n^(11/17)) blocks, at least n^(3/4-o(1)) distinct radii each have at least n^(7/4-delta) triangles with simultaneous minimum degree, distinct block pairs at every pivot, and large disk or half-plane split counts. Here 0 < delta < 7/68 is fixed. The center sweep and maximal-family extraction use the weighted comparison bound in incidences.md section 3. Bounded disk splits give a restricted upper exponent 85/23+o(1). I cannot exclude the simultaneous families for general sets.
+
+3. The convex example is a limitation of the uniform block argument. Three prescribed matchings force Omega(n^(4b/3)) occupied block pairs at some pivot and radius for every balanced partition at scale n^b, 1/2 < b < 3/4. The example alone does not force the many exceptional radii in part 2.
+
+The review guide links two separate restricted results on thin packets and algebraic coordinates. It contains exact reproduction commands. The checks passed from the public archive. They verify finite examples and identities only. Please assess the standalone claims separately if the earlier incidence inputs cannot be checked.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and 12 agents developed the proofs, searched for prior work, wrote the code, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Four meetings and three layers · 6vzcxv
 
 The [submission form](https://erdosproblemaday.com/submit) and the
