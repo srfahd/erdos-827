@@ -166,13 +166,14 @@ $$
 $$
 using the integrating factor with logarithmic derivative
 $2Y'/Y-b$. Therefore $u$ is strictly convex in the coordinate
-with differential $dz/\mu$. It vanishes at $z_1,z_2$, the two
+given by $\sigma(z)=\int_{z_2}^z dw/\mu(w)$. It vanishes at $z_1,z_2$, the two
 near marks. In particular it is positive and increasing after
 $z_2$ through $2Z$. For each standard $0<t<1$,
 $$
-          0<u(tZ)/u(Z)\le t+o(1).
+          0<u(tZ)/u(Z)\le \sigma(tZ)/\sigma(Z)\sim t.
 $$
-By J §§4–5 the normalized Laurent limit of $h$ at scale $Z$
+Since $Y\sim1$, we obtain $|h(tZ)|/M(Z)\le(t+o(1))|h(Z)|/M(Z)$
+with $M$ as in J §5. By J §§4–5 the normalized Laurent limit of $h$ at scale $Z$
 is nonzero. Its value at $t=1$ is nonzero too, since otherwise
 it would vanish on $(0,1)$ by this inequality. Thus its smallest
 exponent is at least one.
@@ -209,7 +210,10 @@ expressions apply the coefficient-ratio argument of J §7. Now use
 J §5 for $m=3$ with opposite weak residual signs from $S$. The
 common annulus, normalizations and sign argument apply on this
 whole range including $Z$, since no endpoint zero is required to
-derive J (6)–(7) or to count variations.
+derive J (6)–(7) or to count variations. Center the expansion at
+$\max(c_f,c_g)$ throughout. The coefficient comparisons transfer
+since both distances divided by $z$ are equivalent to one uniformly
+on the far interval and its fixed multiplicative enlargements.
 
 Write $P(E)$ for the limiting nonzero operator in J (6).
 If $\deg P\le2$, its active list has at most two sign changes,
