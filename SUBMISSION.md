@@ -1,5 +1,36 @@
 # Erdős Problem a Day submission log
 
+## Four and five lists · ubny7t
+
+On 22 December 2026 the [form](https://erdosproblemaday.com/submit)
+accepted a partial submission on #827 under Fahd Afwallah's
+name with permission to publish. The confirmation email gave the
+same reference **ubny7t**. We have no verdict yet.
+
+All twelve files changed since `cbd5fb4` at the
+[public commit](https://github.com/srfahd/erdos-827/tree/820967c5a53c4a3ae6d9eadf3e4c4945705b204c)
+matched the downloaded GitHub archive byte for byte. All four
+checks in the guide passed on the archive under Python 3.13
+and SymPy 1.14.0 with `python -B -O`.
+
+### Submitted links
+
+* [Review guide and checks](https://github.com/srfahd/erdos-827/blob/820967c5a53c4a3ae6d9eadf3e4c4945705b204c/lists-review.md)
+* [Five lists](https://github.com/srfahd/erdos-827/blob/820967c5a53c4a3ae6d9eadf3e4c4945705b204c/five-columns.md)
+* [Four lists](https://github.com/srfahd/erdos-827/blob/820967c5a53c4a3ae6d9eadf3e4c4945705b204c/notes/four-columns.md)
+* [Three lists with two fixed entries](https://github.com/srfahd/erdos-827/blob/820967c5a53c4a3ae6d9eadf3e4c4945705b204c/notes/three-levels.md)
+* [Conditional threshold](https://github.com/srfahd/erdos-827/blob/820967c5a53c4a3ae6d9eadf3e4c4945705b204c/rank-width.md)
+
+### Submitted text
+
+Partial result on 827, suitable for joint review with hg6sqa. An entry at pivot x for a base ab is R(xab). With m allowed values per pivot, four pivots can realize all m^4 rows on disjoint bases in general position, even inside a consecutive block of radii. For any five pivots and lists I obtain at most m^(39/11+o(1)) bases in the whole plane. Two complex specializations prove a nonzero Jacobian for the point, slope and second derivative of an output curve, bounding repetition in the Sharir-Zahl estimate. When two entries are prescribed the remaining three lists allow O(m^(12/7)) bases by excluding local additive structure.
+
+A rank-width condition combining the four- and five-pivot estimates gives a conditional threshold k^(59/15+o(1)). The required width bound is unproved on arbitrary inputs. The general threshold remains open. See lists-review.md for dependencies, exact checks and scope.
+
+### Disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Curves and simultaneous agreements · amendment by email
 
 On 22 December 2026 the [form](https://erdosproblemaday.com/submit)

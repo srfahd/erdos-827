@@ -3,9 +3,10 @@
 ## 22 December 2026 · What changes with five pivots
 
 **Status.** The [new local bounds and conditional application](lists-review.md)
-are ready for external review. They postdate the email about
-curves. They do not establish the rank hypothesis for all point
-sets. The unrestricted exponent in this project remains
+were submitted as [ubny7t](SUBMISSION.md) on 22 December 2026.
+The form and confirmation email agree. No verdict yet. These
+results postdate the email about curves. The rank hypothesis
+remains unproved for arbitrary point sets. The unrestricted exponent in this project remains
 $8747/1877$. No new RunPod resource was used.
 
 **Why four pivots stop short.** The proposed short-cycle test

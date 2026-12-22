@@ -8,7 +8,7 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-**Four and five pivots · [Review guide and checks](lists-review.md) · 22 December 2026**
+**Four and five pivots · [ubny7t](SUBMISSION.md) · [Review guide and checks](lists-review.md) · 22 December 2026**
 
 Given $m$ allowed radii at each pivot, [four pivots](notes/four-columns.md)
 can realize all $m^4$ rows on disjoint bases in general position.
