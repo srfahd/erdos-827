@@ -139,9 +139,8 @@ The same sampling calculation gives the second assertion.
 
 The [convex construction](convex-obstruction.md) rules out a
 uniform $O(n^{3/4})$ bound on the number of block pairs for one
-partition at every
-individual pivot and radius. Its three prescribed matchings
-provide only $O(n)$ triangles. These prescribed incidences alone do not force
+partition at every pivot and radius. Its three prescribed matchings
+provide only $O(n)$ triangles. Those incidences alone do not force
 families of the above size across many radii. We have no general
 estimate excluding these simultaneous families, even allowing a
 choice of partitions depending on the set. This is the gap in
