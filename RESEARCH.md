@@ -1,5 +1,55 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · A moving center and the obstruction at four
+
+**Status.** The unrestricted threshold is still open. The proposal in
+[6vzcxv](https://erdosproblemaday.com/submission/6vzcxv) has no new
+verdict in the last mail check. The new results here do not lower
+$395/84$ for general sets. They do cross four under additional
+hypotheses and give a [necessary condition](many-radii.md) for a
+failure to cross four in general.
+
+**Route and dead ends.** Inversion at a pivot replaces reciprocal
+radii by distances from a single origin to spanned lines, but does
+not control how the repetitions line up at different pivots. The
+[spanned-line distance bound](https://arxiv.org/abs/1512.09006)
+uses multiple query points. Charging every possible matched
+quadruple in position cells still encounters the [old barrier](four-threshold.md).
+Instead [sweep the center](center-sweep.md) on its actual circle.
+Split the two possible endpoint times before taking spans. Local
+depth is then controlled by a disk and two half-planes. This gives
+$k^{85/23+o(1)}$ for bounded splits with the weighted incidence
+estimate of [incidences.md](incidences.md), or $k^{295/81+o(1)}$
+using the additional four-mark input.
+
+**Attempt to remove the hypothesis.** Even on a strictly convex
+set, the radial and angular orders can force many splits in any
+partition. Restricting attention to actual equalities still cannot
+give a uniform bound. The [three-matchings example](convex-obstruction.md)
+forces $\Omega(n^{4b/3})$ occupied block pairs for some pivot and
+radius, despite convexity. Its examples include a fixed pivot or
+a fixed radius. The obstruction only supplies a few exceptional
+classes. It does not refute the problem or the averaged approach.
+
+**Parallel results.** The [packet proof](packet-velocities.md)
+uses two derivatives with different pivots to allow arbitrary
+prescribed directions. It needs sufficiently thin packets. The
+[hyperbola argument](four-conflicts.md) gives an unconditional
+$\Omega((n\log n)^{1/3})$ set free of conflicts on four vertices.
+The [conjugation argument](number-field-angles.md) gives the same
+size for all conflicts under explicit integrality, field and
+height assumptions. Its §7 requires composita of just two fields.
+
+**Next step.** For the convex case, take consecutive blocks and
+one diameter-based partition of the lifted points. Bound the number
+of radii with at least $n^{7/4-\delta}$ surviving triangles that
+satisfy all three conditions in [many-radii.md](many-radii.md).
+In particular every circumdisk must alternate across more than
+$n^{7/68-\delta}$ of the consecutive blocks. A bound of
+$n^{3/4-\kappa}$ for any fixed positive $\delta<7/68$ and $\kappa$
+would cross four in this class. For unrestricted sets the
+half-plane exceptions must be controlled as well.
+
 ## 22 December 2026 · Four meetings and three layers
 
 **Submission.** The site and email confirmed [6vzcxv](SUBMISSION.md)
