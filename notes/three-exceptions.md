@@ -47,7 +47,7 @@ of ordered pairs $(a,b)$ has the following properties.
 * On $\Xi$ the three functions $G_i$, $i=x,y,z$, are defined
   generically and have positive constant values $\rho_i$.
 
-The count is over all choices of the constants and $\Xi$ together.
+Count an ordered triple once if any such constants and curve exist.
 We prove the lemma in §§2–4.
 
 The equation of $C$ has equal degrees in $Z$ and $W$ by real
@@ -231,8 +231,8 @@ $|x+y|^2=K$. We already know $x\in C$, so Bézout gives only
 $O_D(1)$ choices for $x$.
 
 If $y$ is good we have a two-cycle. In particular $\rho_x=\rho_y$
-by the middle identity of (5). For each fixed $K$, write $w_x,w_y$ for the other roots above
-$x,y$. The translated curve has bidegree $(2,2)$, and (4)–(5)
+by the middle identity of (5). For each fixed $K$, write
+$w_x,w_y$ for the other roots above $x,y$. The translated curve has bidegree $(2,2)$, and (4)–(5)
 give
 $$
    |x+y|^2=K,\qquad
@@ -316,7 +316,7 @@ solve for $W$. Summing over the boundedly many degrees proves
 
 Set $T=n^{48/149}$. Then (6) gives $N(T)\lesssim n^{197/149}$.
 Indeed $j-(48/149)jH_j$ is largest at $j=5$, since its
-successive differences from index $j-1$ to $j$ are
+successive differences from index $j$ to $j+1$ are
 $1-(48/149)(H_j+1)$.
 
 Take $0<\epsilon<1/10$ and retain points independently with
