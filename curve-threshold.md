@@ -94,7 +94,8 @@ tuples $(a,b,c,d)$. On $\Gamma^2$ retain the irreducible curve
 components $C_0$ of the displayed equality meeting the eligible
 open set. Their weights count contributing tuples, and their
 incidence counts $r(C_0)$ count matched pairs on them. Work with
-a generic planar projection as in C §4. Nonreal projected curves
+a generic planar projection as in C §4, grouping projected curves
+by exact degree before applying H. Nonreal projected curves
 cost $O_D(M^2)$ by Bézout. The stratum index $j$ is the complex
 dimension of the family of tuples giving $C_0$ before restricting
 to matched input pairs. The following uses of C are independent
