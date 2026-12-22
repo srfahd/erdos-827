@@ -13,7 +13,8 @@ On each remaining piece the fourth jet stays on $H=0$ or in one
 connected component of $H\ne0$. Pieces on distinct curves sharing
 seven distinct points have the same component or are both on the wall.
 
-Consequently $N$ distinct such curves admit cuts of total cost
+Consequently, after a generic rotation of the coordinate axes,
+$N$ distinct such curves admit cuts of total cost
 $O_{D,\epsilon}(N^{6/5+\epsilon})$ into open graph pieces having at most
 six meetings per pair from different curves. We use the result in
 [the threshold application](seven-jet-threshold.md) to Erdős 827 and 831.
@@ -464,9 +465,10 @@ For this normalization take the fundamental solution of index $i$
 on the unit interval multiplied by $L^i$ before undoing the
 change of variable. The three zeros of $v_0$ up to $z_3^*$ give
 two zeros of $v_1$ with a zero of $v_2$ between them. Hence after
-the second zero $\xi$ of $v_1$, it is positive, increasing and
+the second zero $\xi$ of $v_1$ and up to $2Z$, $v_1$ is positive,
+increasing and
 convex as a function of $s=\int_\xi^z a_2$. In particular $v_0$
-is positive increasing after $z_3^*$.
+is positive and increasing for $z_3^*<z\le 2Z$.
 
 For $0<t<1$ standard,
 $$
