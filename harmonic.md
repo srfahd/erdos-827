@@ -335,5 +335,97 @@ The variance and padding arguments are unchanged. For subsets,
 the sums of $k+1$ labels take at most $(k+1)^2n$ values, so
 the Cauchy–Schwarz argument gives the same bound on $|F|$.
 
+## 6. Bounded populations on every curve of fixed degree
+
+We can in fact bound the population on **every** curve of degree
+$D$ by a constant depending only on $D$, while retaining the
+sampling conclusion for the full input set. Let $n=2^d$ and
+use the labels $j\in\{0,1\}^d$. Take two affine forms $L,K$ in
+these labels with $2(d+1)$ free parameters and put
+$P_j=(1/L(j),1/K(j))$. Both examples of the theorem, with the
+same rank and height bounds, now admit the further conclusion
+$$
+          |P\cap\{G=0\}|\le 2^{\binom{D+2}{2}-2}
+                    \quad(0\ne G\in\mathbb C[X,Y],\ D=\deg G\ge1).
+$$
+The sampling assertion also extends to large subsets as below.
+
+**Extra tests.** As in §5, first restrict the two forms to affine
+functions of $1+\sum_{i=1}^d2^{i-1}j_i$. This proves that the
+previous determinant, noncollinearity and rainbow tests remain
+nonzero. For each $D$ with $w=\binom{D+2}2\le d+1$ and each
+affinely independent list of $w$ labels, require the square
+evaluation matrix of the monomials of degree at most $D$ at
+their image points to be invertible. This determinant is not
+identically zero. The two forms can take arbitrary prescribed
+nonzero values on these labels. There exist $w$ independent
+evaluation vectors on points with both coordinates nonzero,
+since otherwise a nonzero polynomial would vanish on the
+entire positive quadrant. Clearing denominators by multiplying
+each row by $(L(j)K(j))^D$ gives a polynomial of degree at most
+$2Dw$. All these extra tests together add at most
+$\exp(O((\log n)^2))$ to the product degree. Thus both the
+algebraically independent specialization and the integer grid
+argument of §3 go through, including the $O(n^4)$ bound on the
+logarithmic size. Common dilation preserves the new tests by
+column scaling.
+
+The labels on the inverse image of a degree-$D$ curve have affine
+dimension at most $w-2$, since otherwise a forbidden list exists.
+This holds trivially if $w>d+1$. An affine flat of dimension $r$
+meets the binary cube in at most $2^r$ points since it projects
+injectively onto some $r$ coordinate axes, proving the bound.
+
+**Sampling.** Fix $0<\theta<1$ and put $\gamma=\theta/2$.
+Use the same signed reciprocal map as in §4 with a sufficiently
+large fixed odd arity $h=2k+1$. For any target label the number
+of representations (4) is exactly $B_h^d$ with
+$B_j=\binom{j}{\lfloor j/2\rfloor}$. Indeed, in each coordinate
+complement the bits in the $k$ negative slots. The required
+ordinary sum of $h$ bits is now $k$ or $k+1$. Prescribing any
+$i$ slots leaves at most $B_{h-i}^d$ representations.
+For all $1\le i\le h$ we have
+$$
+             B_{h-i}/B_h\le 2^{-(1-\gamma/2)i}.
+$$
+For $i\le h/2$ use $B_{j-1}/B_j\le(1+1/j)/2$ on the successive
+ratios with $j>h/2$. For $i>h/2$ use $B_h\ge2^h/(h+1)$ and
+$B_{h-i}\le2^{h-i}$. Both suffice for all large $h$.
+
+Taking $p=n^{-1+\gamma}$, the variance calculation of §4
+for the full set gives
+$$
+ \frac{\operatorname{Var}Z}{(\mathbb E Z)^2}
+ \le\sum_{i=1}^h\binom hi p^{-i}(B_{h-i}/B_h)^d
+ \le\sum_{i=1}^h\binom hi n^{-\gamma i/2}=o(1).
+$$
+Repetition, the union bound and uniform padding apply as before
+because $n^\gamma\log n=o(n^\theta)$. Thus for every fixed
+$\theta>0$ below one, the same sequence of configurations admits
+recovery from a uniform sample of size $\lceil n^\theta\rceil$
+with probability tending to one.
+
+**Large subsets in the binary example.** Put $C=\{0,1\}^d$
+and $A\subseteq C$. Use $r_A(j)$ for the number of ordered
+representations of a label and
+$E(F)=\sum_{j\in F}r_F(j)$. On the unit torus with normalized
+measure put $f_F(t)=\sum_{j\in F}\exp(2\pi i j\cdot t)$.
+By orthogonality $E(F)=\int |f_F|^{h+1}$, since both sides
+count equal sums of two ordered $(k+1)$-tuples in $F$. Thus
+for any $F\subseteq A$, Hölder gives
+$$
+ |F| B_h^d=\sum_{j\in F}r_C(j)
+ =\int \overline{f_F} f_C^{k+1}\overline{f_C}^{\,k}
+ \le E(F)^{1/(h+1)}(n B_h^d)^{h/(h+1)}.
+$$
+In particular $E(F)\ge |F|^{h+1}B_h^d/n^h$. For $0<\tau<\gamma/2$
+take $F=\{j\in A:r_A(j)< n^{-\tau}B_h^d\}$. Summing this
+inequality for the counts over $F$ and using $r_F\le r_A$ gives
+$|F|\le n^{1-\tau/h}$. For the other targets in $A$ the same
+relative variance bound loses at most a factor $n^\tau$ since
+the number of completions with fixed slots can only decrease.
+It is still $o(1)$. Thus the large-subset conclusion of §4
+holds here as well with $\eta<\min(1-\theta,\tau/h)$.
+
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed these
 arguments under Fahd Afwallah's direction. They await external review.
