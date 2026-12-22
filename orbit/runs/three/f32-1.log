@@ -1,0 +1,15 @@
+size 11 orbits 781287
+triple 11 11 10 searches 130215
+size 12 orbits 599634
+triple 12 10 10 searches 99939
+triple 12 11 9 searches 99939
+triple 12 12 8 searches 99939
+size 13 orbits 194832
+triple 13 10 9 searches 32472
+triple 13 11 8 searches 32472
+size 14 orbits 20943
+triple 14 9 9 searches 3491
+triple 14 10 8 searches 3491
+size 15 orbits 479
+triple 15 9 8 searches 80
+excluded 32, shard 1/6
