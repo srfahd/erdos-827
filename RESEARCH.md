@@ -1,5 +1,89 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Fourth derivatives and first-order motions
+
+**Status.** The problem of determining $n_k$ remains open. See
+[the review guide](motion-review.md) for all proofs, dependencies
+and reproduction commands. For sets in general position we propose
+$n_k\le k^{2785/593+o(1)}$, improving $395/84$ in
+[6vzcxv](SUBMISSION.md). No independent human verification is
+claimed. The findings for the cube below are additional to the
+[external review](https://erdosproblemaday.com/submission/ame9zv)
+of the Sidon number.
+
+**Geometry.** Directly interpolating the previous third-derivative
+and eight-mark counts returned the old $A_8=62/3$. With seven final
+marks instead, the recursion $2,3,4,7$ gives $\rho=271/84$ and
+$A_8=437/21$. The missing input was an independent
+[cut on fourth derivatives](fourth-jets.md), with seven meetings
+sufficient to put both fourth jets in the same partition cell.
+When a third derivative dominates, two linear weights on adjacent
+triples of knots control a quadratic weight on all four. This also
+works for coalescing marks. Other cases use local limits and a
+transition between near and far marks. The ambient dimension of the
+lift is six, as required in the polynomial partition estimate of
+[Agarwal et al., Theorem 3.6](https://arxiv.org/pdf/1812.10269#page=13).
+The [application](seven-jet-threshold.md) still uses the earlier
+comparison and motion estimates.
+
+**The bottleneck.** Paying for all $n^4/D^4$ potential matched
+quadruples by a constant per quadruple already forces $D\ge n^{1/4}$
+to stay at cost $n^3$. Substitution in the resulting upper estimate
+$n^4D^3$ for energy cannot beat the exponent $19/4$ this way.
+This is a limitation of that estimate. It is not a lower bound for
+the actual energy. Crossing four itself would still leave a gap
+to the lower construction.
+
+**Two approaches to simultaneous ties.** Trying to generate a dense
+family over the field of the radii using logarithmically many anchors
+failed. In a count weighted by the number of partners, the contribution
+from a reused endpoint had lost a factor of the side degree. The
+[corrected proof](radius-field.md) samples two endpoints and bounds
+both overlap terms. It gives exponent $1/8$ with the radii and $1/4$
+without them. Its hypotheses do not exclude rational configurations.
+The [denominator criterion](denominator.md) works even at unbounded
+height, subject to a condition on prime factors.
+
+A different route differentiates *pairs* of equal radii. Adapting
+[block matrix scaling](https://arxiv.org/abs/1610.08923) with a
+separate charge at each vertex gives [a rank bound](motion-rank.md).
+The corollary at exponent four forces a large subset with nullity
+at most $n^{413/2228+o(1)}$ using the new incidence estimate.
+All 35 four-direction tests on the seven-cube give rank 22.
+A [direct cube proof](cube-motion.md) uses the Gram matrices of
+triples of columns. It extends local rigidity for translation
+comparisons to every general-position projection in dimension
+at least four. A separate [cubic pencil](matched-sides.md)
+bounds ties at one vertex when the triangles share a side length.
+
+**Priority and review.** Rechecked GitHub. The
+[five-point hyperbola proposal](https://github.com/google-deepmind/formal-conjectures/issues/9178)
+is restricted to a curve, and a
+[reported counterexample](https://github.com/lefttosolve2/open-math-agents/issues/245877)
+concerns an intermediate five-point count. The
+[proposal for 831](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7871)
+states a linear lower bound and a box projection upper bound.
+These scopes do not settle the present question. None of those
+assertions is an input.
+
+Internal adversarial passes checked the cutting argument, the
+incidence transfer and the new structural estimates. They caught
+the sampling issue above, and led to explicit limits on the interval
+of monotonicity in the fourth-jet proof and clarification of the
+generic rotation. The exact scripts check finite examples, ranks
+and exponents. The chain of analytic and incidence proofs remains
+subject to external review.
+
+**Next step.** Take a maximal independent list of rows of the
+radius Jacobian. Compare the remaining equations using dependencies
+on small supports. Investigate whether a kernel generated only by
+similarities on a large set implies a bound on the number of
+disjoint ties *without* a common side length. For a test case,
+compare the four-face argument to unions of affine cubes with
+shared triples. One must handle isolated algebraic realizations
+as well. The rank estimate alone gives no upper bound for the
+number of constraints on such realizations.
+
 ## 22 December 2026 · A moving center and the obstruction at four
 
 **Submitted.** The site and email confirmed [gn4ed9](SUBMISSION.md)

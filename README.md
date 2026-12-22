@@ -8,6 +8,16 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Fourth derivatives and motions · [Review guide and tests](motion-review.md) · 22 December 2026**
+
+We propose $n_k\le k^{2785/593+o(1)}$ for arbitrary sets in general
+position. See [the calculation](seven-jet-threshold.md) and its
+[geometric input](fourth-jets.md). The sharp threshold is open.
+[The rank argument](motion-rank.md) gives a necessary condition
+at exponent four. The [seven-cube projection](cube-motion.md) has
+exactly 16 independent motions preserving the radius equalities
+to first order. These results await external review.
+
 **New geometric results · [gn4ed9](SUBMISSION.md) · [Review guide and tests](geometry-review.md) · 22 December 2026**
 
 A [center sweep](center-sweep.md) gives an exponent below four for
@@ -103,7 +113,7 @@ submitted as a partial amendment to az6gvw. We requested a
 single review and publication decision.
 The form and email acknowledged receipt.
 
-[**Lower bound**](output/pdf/projection.pdf) · [**Proposed upper bound**](four-threshold.md) · [**Four common points**](four-meetings.md) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
+[**Lower bound**](output/pdf/projection.pdf) · [**Proposed upper bound**](seven-jet-threshold.md) · [**Four common points**](four-meetings.md) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
 For natural logarithms the current estimates proposed here are
 
@@ -114,14 +124,17 @@ $$
 $$
 
 $$
- n_k\le k^{395/84+o(1)},\qquad h(n)\ge n^{84/79-o(1)}.
+ n_k\le k^{2785/593+o(1)},\qquad h(n)\ge n^{593/557-o(1)}.
 $$
 
 Here $h(n)$ is the least number of distinct circumradii on
 $n$ points in general position, [problem 831](https://www.erdosproblems.com/831).
-The proposed upper exponent for $n_k$ drops from the six-point estimate $1145/242$ to about **4.70238**. The sharp order
+The proposed upper exponent for $n_k$ drops from the four-mark estimate $395/84$ to about **4.69646**. The sharp order
 and the exact general values remain open.
 
+* [Seven marks and fourth derivatives](seven-jet-threshold.md) gives
+  the proposed energy bound $\sum_R m_R^2\le n^{2749/557+o(1)}$.
+  See [the exact powers](experiments/seven_jet_threshold.py).
 * [Four common points](four-threshold.md) uses the [comparison
   theorem](four-meetings.md) on third derivatives and establishes
   the proposed energy bound $\sum_R m_R^2\le n^{390/79+o(1)}$.
