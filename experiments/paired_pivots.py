@@ -32,8 +32,10 @@ def powers():
     H, out = F(0), []
     for j in range(1, 5):
         H += F(1, j)
-        out.append(F(4, 5)+1/H+F(4, 5)*(1-1/(j*H)))
-    check(out == [F(9, 5), F(2), F(2), F(248, 125)], "weighted terms")
+        out.append(F(7, 11)+1/H+(1-1/(j*H)))
+    check(out == [F(18, 11), F(65, 33), F(2), F(549, 275)], "weighted terms")
+    energy = max(out)+F(2, 11)
+    check(energy == F(24, 11) and 4-energy == F(20, 11), "signature counts")
     print("Three-pivot exponents", *out)
 
 

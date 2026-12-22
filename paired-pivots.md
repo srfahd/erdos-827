@@ -260,7 +260,9 @@ $$
 $$
 where $Q_a(x)=|x-a|^2$ and $\ell_{ab}$ is signed distance
 to the base line. Call the absolutely irreducible sextics
-ordinary. The remaining comparisons cost $O(n^3)$ by
+ordinary. For the proper-factor count restore the discarded endpoints in
+singleton parts so that all pivots remain available.
+The remaining comparisons cost $O(n^3)$ by
 [proper factors](proper-factors.md) with $M=O(n^{1-2d})$
 since $d>1/4$. The $O(n^{4-4d})$ ordinary comparisons have
 bounded multiplicity since the four endpoints are singular,

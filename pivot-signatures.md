@@ -1,6 +1,6 @@
 # Distinguishing bases by circumradii at several pivots
 
-**Fahd Afwallah · 22 December 2026 · Research draft**
+**Fahd Afwallah · 22 December 2026 · Research proof for review**
 
 Let $P$ be $n$ points of the real plane with no three collinear and
 no four concyclic. For an ordered tuple of distinct pivots
@@ -337,6 +337,22 @@ $j=4$. These statements remain true when only compatible
 disk traces are counted on the left. The sums on the right can
 also be restricted to a prescribed collection of pivot sets,
 paying the corresponding per-set estimates.
+
+The local estimate for three pivots is useful for restricted
+collections of pivot sets. The [second count](three-pivot-refinement.md)
+sharpens the per-triple exponent to $24/11$. For the unrestricted
+sum there is a separate, sharp $O(n^5)$ bound at $j=3$.
+Indeed $\sum d(e,f)=O(n^4)$ by fixing one triangle and using
+the two-circle rule at a pivot. Thus $d\le60\sqrt n$ fits the
+bound on the sum of cubes. For overlapping bases the first
+moment is $O(n^3)$, so all of them fit by $d\le n$. For the
+remaining comparisons use [proper factors, §§1–4](proper-factors.md).
+The $O(n^2)$ real line cases fit directly. For $d>60\sqrt n$
+one component contains at least $d/6>10\sqrt n$ input points.
+Among such components the sum of populations $u$ over distinct
+curves is $O(n)$ and each has multiplicity $O(u^2)$, so the cost
+is $O(\sum u^5)=O(n^5)$. On the [signed hyperbola](paired-pivots.md#7-a-sharp-test-of-the-two-pivot-condition)
+there are $\gg n^2$ pairs $e,-e$ with $d=n-4$, proving sharpness.
 
 In [the disk trace reduction](trace-candidates.md), a comparison
 can contribute at just one pivot. Both factorial moments then
