@@ -40,6 +40,11 @@ length in common. This gives a restricted threshold
 $O_{r,C}(k^3/\log(2k))$ in [Erdős 827](https://www.erdosproblems.com/827)
 for sets satisfying (1) at their own size.
 
+[The fixed-radius supplement](pin-multiplicity.md) improves the
+individual multiplicity bound to $n^{1+o(1)}$ under exactly these
+hypotheses. The proof below also gives the two energy estimates
+independently of that supplement.
+
 **Corollary.** For fixed $M$, it suffices that
 $|D_a+D_a|\le M|D_a|$ and $|D_b+D_b|\le M|D_b|$.
 Indeed [Green and Ruzsa, Theorem 1.1](https://arxiv.org/pdf/math/0505198#page=2)
