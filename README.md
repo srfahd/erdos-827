@@ -2,11 +2,18 @@
 
 [**Reconstruction**](output/pdf/reconstruction.pdf) · [**Incidence bound**](output/pdf/circumradii.pdf) · [**Curve supplement**](output/pdf/curves.pdf) · [Problem 827](https://www.erdosproblems.com/827) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md)
 
-**Fahd Afwallah · 21 December 2026 · Partial results for external review**
+**Fahd Afwallah · 22 December 2026 · Partial results for external review**
 
 Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
+
+**General threshold · 22 December 2026** · [Proposed bound](seven-threshold.md) · [Proof of the seven-meeting lemma](seven-meetings.md) · [Scope of the cube method](matching-labels.md)
+
+We propose $n_k\le k^{2645/558+o(1)}$ for arbitrary point sets in
+general position. This is a partial result awaiting external review.
+The general threshold remains undetermined. The finite cube and the
+argument for the general upper bound are logically independent.
 
 **Binary seven-cube supplement [ame9zv](SUBMISSION.md) · 22 December 2026** · [Proof and reproduction](orbit/README.md) · [Symmetry lemmas](orbit/symmetry.md)
 
@@ -80,7 +87,7 @@ submitted as a partial amendment to az6gvw. We requested a
 single review and publication decision.
 The form and email acknowledged receipt.
 
-[**Lower bound**](output/pdf/projection.pdf) · [**New upper bound**](output/pdf/thresholds.pdf) · [**Comparison theorem**](output/pdf/triples.pdf) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
+[**Lower bound**](output/pdf/projection.pdf) · [**Proposed upper bound**](seven-threshold.md) · [**Seven common points**](seven-meetings.md) · [**Cutting theorem**](output/pdf/cutting.pdf) · [**Previous results and reviews**](SUBMISSION.md)
 
 For natural logarithms the current estimates proposed here are
 
@@ -91,15 +98,25 @@ $$
 $$
 
 $$
- n_k\le k^{375/79+o(1)},\qquad h(n)\ge n^{79/75-o(1)}.
+ n_k\le k^{2645/558+o(1)},\qquad h(n)\ge n^{558/529-o(1)}.
 $$
 
 Here $h(n)$ is the least number of distinct circumradii on
 $n$ points in general position, [problem 831](https://www.erdosproblems.com/831).
-The upper exponent for $n_k$ drops from $1045/217$ to about **4.74684**. The sharp order
+The proposed upper exponent for $n_k$ drops from $375/79$ to about **4.74014**. The sharp order
 and the exact general values remain open.
 
-* [Tangent labels and the new upper bound](thresholds.md) · [PDF](output/pdf/thresholds.pdf).
+* [Seven positions and two stages of labeling](seven-threshold.md)
+  uses pairs, triples, and [cuts at seven meetings](seven-meetings.md)
+  on the same curves. This gives the proposed energy bound
+  $\sum_R m_R^2\le n^{6-558/529+o(1)}$.
+  [Rational checks](experiments/seven_threshold.py) cover the exponents.
+* [Matching classes on pairs](matching-labels.md) gives a limitation
+  on extending the cube by counting labels alone. Any fractional
+  cover of this kind has cost at least $n\exp(c(\log n)^{1/9})$.
+  The [tangent example](experiments/matching_labels.py) shows why
+  midpoints and translations alone do not describe the classes.
+* [Tangent labels and the previous upper bound](thresholds.md) · [PDF](output/pdf/thresholds.pdf).
   Counting lower-degree components separately now gives
   $\sum_R m_R^2\le n^{6-79/75+o(1)}$. This uses the motion
   assignments of [nested partitions](nested.md) without a

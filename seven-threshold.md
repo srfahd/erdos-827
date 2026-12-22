@@ -46,7 +46,7 @@ The last two counts are used afresh after retaining points of large
 degree in the preceding count.
 
 Write $\lesssim$ for a bound allowing arbitrary fixed positive
-power losses. Take at most $r$ distinct plane points and $w$ distinct absolutely
+power losses. Take at most $r$ distinct plane points and at most $w$ distinct absolutely
 irreducible real plane curves of a fixed degree. Assume that their
 projective coefficient points lie in a bounded-degree complex variety
 of dimension at most eight, counting the degrees of all components.
@@ -204,7 +204,11 @@ $$
 $$
 For the smaller components use the same rich-curve inequality
 and the three pairs $(s,j)=(7,0),(6,1),(5,2)$ as in
-[thresholds.md §2](thresholds.md#L79). For richness $u\ge u_0$ the
+[thresholds.md §2](thresholds.md#L79). Measure richness in the full
+point set before restricting pivots. For the bounded-multiplicity
+family it is essential that a proper divisor forces reducibility,
+giving dimension at most seven by [the dimension argument](incidences.md#L124).
+For richness $u\ge u_0$ the
 number of curves is bounded up to power losses by
 $n/u+n^2/u^3+n^3/u^{11/2}+n^s/u^{(17s-18)/6}$. The first
 three terms after multiplying by $u^{1+j}$ are $O(n^3)$ for
@@ -228,8 +232,14 @@ is at least $W/S^7$, whose exponent $4-19d/3$ exceeds two.
 The pivot bound lies between $n/S$ and $n^{1+o(1)}$, so the
 range of (1) holds for padded weights and also for the horizontal
 overlap bounds. Apply (1), with the same bounded-multiplicity
-and fractional-weight convention as in thresholds.md. Hölder
-gives cost
+and fractional-weight convention as in thresholds.md. In detail,
+at a label of padded mass $w_i$ each curve has weight at most
+a fixed $C\ge1$. The sum of weighted incidences is bounded by $C$
+times the unweighted count on up to $\lceil w_i\rceil$ curves
+with largest incidence counts. This follows by moving the weight
+to the highest counts first. Padded masses still sum to at most
+$C_1^J WE$ and each has exponent at most $4-4d+o(1)<3$.
+Hölder gives cost
 $$
  \begin{aligned}
  &\lesssim n^{168/416} W^{395/416} H^{-21/416} E^{395/416}\\

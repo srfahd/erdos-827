@@ -1,5 +1,64 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Seven meetings and a barrier for the cube method
+
+**Problem.** Determine $n_k$, the least size forcing a $k$-set with
+all $\binom k3$ circumradii different in every planar configuration with
+no three collinear and no four concyclic. The
+[catalogue](https://erdosproblemaday.com/problem/827) and related
+[GitHub data](https://github.com/teorth/erdosproblems) were checked.
+A relevant earlier [shell lower bound](https://github.com/Ranbaixin/distinct-circumradii-lower-bound/blob/5fe4bea576d09f87afb7f7a8319f263b048c546f/PAPER.md)
+has order $k^2\log\log k/\log k$. No determination of the threshold
+was found. We have two new partial arguments.
+
+* [Upper bound](seven-threshold.md). Third derivatives and seven
+  shared positions give the [new cutting lemma](seven-meetings.md).
+  The previous two-meeting cut would cost $wT^{4/3}$ on the enlarged
+  leaves. Instead use the first and second derivative labels separately
+  on the same surviving blocks, and count seven-sets via triples via
+  pairs. This proposes $n_k\le k^{2645/558+o(1)}$, improving the
+  earlier unverified $375/79$. It does not depend on the cube.
+* [Limitation on extending the cube](matching-labels.md). Counting
+  pair labels misses the simultaneous incompatibilities that forced
+  $f(7)=24$. Allowing any four-point tie and arbitrary fractional
+  weights still yields a lower cost $n\exp(c(\log n)^{1/9})$ when
+  all pairs require unit coverage. The tempting classification by
+  sums and differences alone fails. Ten rational tangent pairs on
+  a hyperbola exhibit a third type. Even this broader covering test
+  cannot reach the order of the shell lower bound.
+
+**Internal checks.** Separate adversarial readers checked the
+single-curve comparison and the application, including the second
+derivative input and the motion schedules. Corrections made the
+algebraic independence assumptions in the linearization precise,
+specified one Laurent expansion and one ultrafilter for all scales,
+and weakened a claim about distances to the needed center estimate.
+The application now explicitly omits the expensive two-meeting cut,
+counts only triples of the chosen seven-sets and treats padded
+curve masses as upper bounds. The matching proof specifies a uniform
+Nash decomposition. No unresolved objection from these readings
+remains. Neither these checks nor the arithmetic tests confer an
+external verdict on the geometric arguments.
+
+From the root run the following for the new examples, exact powers
+and selected dependencies. All passed locally on CPU.
+
+```sh
+for f in matching_labels seven_threshold triples neighbors cutting curvature nested visits thresholds
+do
+  python3 -B "experiments/$f.py" || exit 1
+done
+```
+
+**Obstacle and next step.** The present grouping pays a linear
+$n^4/D^4$ term. Even a perfect nonlinear incidence estimate leaves
+the sampling exponent at least four in this argument. Improving
+the cuts alone cannot close a polynomial gap to the lower bound.
+A concrete next target is to bound the number of sextics hit by
+a *first* eligible pivot for distinct comparison quadruples when
+$D<n^{1/4}$, using their common four endpoints and the ordering
+of radii. Charging every curve once loses precisely this information.
+
 ## 22 December 2026 · Return to the general threshold
 
 The [catalogue](https://erdosproblemaday.com/problem/827) asks for the
