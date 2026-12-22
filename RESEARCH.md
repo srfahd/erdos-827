@@ -1,5 +1,65 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Testing nearby circumdisks after 96cmmz
+
+**Status.** The new [test by disk traces](trace-candidates.md)
+explains a limitation of a possible improvement. It does not
+change the estimate submitted in [96cmmz](SUBMISSION.md).
+The external review of that estimate is pending. The diagnostic
+and two programs were added after the pinned submission.
+
+**Attempt.** For a fixed pivot and radius, order the times at which
+other points touch the rotating disk, then group consecutive
+times. In the same group the two disks agree on almost the whole
+input. First count the ordered choices of the two bases that
+permit such disks with **any** crossing, and only afterwards
+try to impose an input pivot. Two edges of an arrangement of
+planes are on a common cell after sampling. The
+[sum of squared cell complexities in dimension three](https://www.csun.edu/~ctoth/Handbook/chap28.pdf#page=11)
+bounds the candidate count by $O(n^3(h+1))$ for up to $h$
+exceptional points outside the bases.
+
+**Why this fails.** This estimate is sharp for every input. An
+initial rotation argument assumed distinct encounter times.
+Changing the radius slightly before starting the rotation avoids
+simultaneous events and gives the lower bound even at $h=0$.
+There are already this many candidates on a set with no ties.
+Conversely a single comparison can have all $n-4$ possible
+pivots, each the only exceptional point for its own pair of
+disks. Multiplicity alone or closeness of traces alone therefore
+fails to single out the configurations with many repeated radii.
+The necessary common feature is that the very same labels must
+work for many different comparisons.
+
+**Checks.** With assertions disabled, the twelve-point example
+certifies 1,623 ordered candidates even at zero exceptions.
+A rational example gives four prescribed repetitions among
+1,140 triples. An independent interval calculation gives twenty
+pivots for one pair of bases and exactly twenty repeated
+radius classes among 2,024 triples. The first example provides
+lower certificates for the finite counts. None of the scripts
+proves an asymptotic estimate. Two adversarial readers checked
+the arguments, including the final smoothness condition in §3,
+with no open objections.
+
+```sh
+python3 -B -O experiments/trace_candidates.py
+python3 -B -O experiments/all_pivots.py
+```
+
+**Next step.** Count $r_Q(h)$ only on the common input as in
+[§4](trace-candidates.md#4-what-the-test-loses). With
+$h=\lceil n^{1/4+\epsilon}\rceil$, a sufficient target is
+$\sum_Q r_Q(h)\ll n^{3+\epsilon-\delta}$ for some fixed
+$0<\delta<\epsilon<1/4$. The group bound would then give
+$\sum_{x,R}m_{x,R}^2\ll n^{15/4-\delta}$, enough for an upper
+exponent below four. A test to try first is to count the
+coincidences **between different base comparisons through the
+same pivot and radius**. For several disjoint bases at such a
+pivot, all pairwise comparisons hold. A bound for these simultaneous
+equalities must use the original set of pivots. Allowing a different
+external point per comparison loses precisely that constraint.
+
 ## 22 December 2026 · Shared marks, harmonic numbers and elimination of a vertex
 
 **Submitted.** The form and email confirmed receipt of

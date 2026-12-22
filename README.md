@@ -25,6 +25,11 @@ limits the joint transcendence degree near exponent four. These
 are partial results awaiting external review. The general
 threshold remains open.
 
+**Follow-up on a possible obstruction.** The [disk trace count](trace-candidates.md)
+and [example with all pivots](experiments/all_pivots.py) test
+a possible way to cross four. They explain why the test loses
+information and leave the submitted exponent unchanged.
+
 **Sparse samples and two fixed points · [58mf63](SUBMISSION.md) · [Review guide and tests](sparse-review.md) · 22 December 2026**
 
 If $n\ge k^{4-\delta}$ and there is no rainbow $k$-subset, a
