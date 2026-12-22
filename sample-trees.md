@@ -359,8 +359,9 @@ $$
 In particular $C_j>jc$ for $1\le j\le4$. The last case $j=5$
 may have $C_5<5c$.
 
-Independently for each of the $2\cdot10^h$ leaf positions, include
-each member of $P$ with probability $p$. Let $Z_x$ count the
+For each of the $2\cdot10^h$ leaf positions and each point of
+$P$, include that point in the sample for that position with
+probability $p$, independently over all position–point pairs. Let $Z_x$ count the
 successful pairs of trees at $x$ with every leaf present in its
 respective sample. If $r$ denotes the total number of row choices,
 there are $(1-o(1))D^r$ successful descriptions and
