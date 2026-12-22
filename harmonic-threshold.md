@@ -118,10 +118,13 @@ $$
 $$
 since $d>1/4$. The sextics have bounded multiplicity, since all
 four endpoints are singular and Bézout bounds the number of
-singular points on an irreducible curve of fixed degree. Their
-projective coefficient closure has dimension at most eight
-and bounded degree by (4), clearing the two constant squared
-base lengths and using the eight anchor coordinates.
+singular points on an irreducible curve of fixed degree. Use
+the Zariski closure of the **universal** family in projective
+coefficient space. Clear the two constant squared base lengths
+in (4), allow all eight complex anchor coordinates as parameters
+and take the image where the coefficient vector is nonzero.
+The maps have bounded degree, so this fixed closure has bounded
+degree and dimension at most eight.
 
 ## 3. Applying the motion estimates
 
