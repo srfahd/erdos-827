@@ -8,6 +8,18 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Agreement at several pivots · [Review guide and tests](pivots-review.md) · 22 December 2026**
+
+A [two-pivot criterion](paired-pivots.md) suffices for a
+rainbow subset of size $\Omega(n^{1/4})$. We also obtain a
+subset of size at least $n^{8429/21780-o(1)}$ on which two
+different bases can give the same radius at at most one pivot.
+For three fixed pivots we get at least
+[$n^{20/11-o(1)}$ distinct vectors of radii](three-pivot-refinement.md).
+[Four prescribed entries](pivot-signatures.md) determine at
+most 648 bases. These partial results leave the general
+threshold below unchanged.
+
 **Repeated circumradii · [96cmmz](SUBMISSION.md) · [Review guide and tests](harmonic-review.md) · 22 December 2026**
 
 For all sets in general position the [new proposed bounds](harmonic-threshold.md)

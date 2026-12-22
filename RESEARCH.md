@@ -1,5 +1,78 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Simultaneous equalities at two or more pivots
+
+**Status.** See the [proof guide](pivots-review.md).
+The general question remains open. A sufficient condition for
+the fourth power and unconditional results on a weaker selection
+problem are ready for external review. The previous general
+proposal $8747/1877$ in [96cmmz](SUBMISSION.md) is unchanged.
+The latest relevant email check found confirmation of receipt,
+with no external verdict for that submission.
+
+**Approaches that did not close the gap.** We tried to extend
+the parameter-space idea of [Chan and Zheng, §3](https://arxiv.org/pdf/2612.08300#page=7).
+A curve sweeping tangencies over a moving position visits too
+many parameter cells in the proposed extension to sextics.
+The attempted saving in the last jet order is lost to duplicate
+visits. Concatenating motions in the earlier one-sided failure
+argument runs into the [order obstruction](notes/packets.md).
+For the [disk test](trace-candidates.md), a comparison with one
+pivot contributes nothing to higher factorial moments. These
+are limitations of the arguments tested here.
+
+**New method.** Use two columns of the triangle table, indexed
+by bases, and count pivots where the columns agree. In the
+[first proof](paired-pivots.md) group nearby pivots and bound
+changes of rank on each column. Every excess occurrence beyond
+$U$ for an ordered pair of different radii is charged at most
+once in a given list. If the total excess is $O(n^3)$ for some
+constant $U$, this gives $\alpha(P)\gg n^{1/4}$.
+
+For the unconditional selection bound we first obtained an
+exponent about $0.3753$ by interpolating incidence bounds.
+Partitioning endpoints increased it to about $0.3822$. The
+final iteration alternates two uses of Cauchy–Schwarz, first
+on pivots and then on endpoint pairs. It gives a subset of size
+at least $n^{8429/21780-o(1)}$ with no repeat on two rows.
+The terminal estimate uses the eight-mark cut of
+[harmonic incidence, §2](harmonic-incidence.md).
+The two-row conclusion permits agreements on a single row.
+
+For three fixed rows an initial endpoint-curve argument gave
+a second moment exponent $20/9$. One claimed cancellation
+test was incomplete when just two radicands varied. With the
+third class trivial the product term forces the two other
+classes to agree. The [corrected proof](pivot-signatures.md)
+also exhibits unbounded multiplicity for a single triple by a
+Taylor certificate. A [second incidence count](three-pivot-refinement.md)
+using two conics in the dual plane gave $11/5$. Separating
+bases with both endpoints on populated curves from the rest
+then gave $24/11$. The result holds for every fixed triple.
+
+**Checks.** Internal adversarial readers checked the wall cuts,
+the terminal bound, the tangent argument, the two moving classes
+after correction and the final exponents. No open objections
+remain from these checks. This is AI review. The programs in
+the guide use exact rational arithmetic and do not establish
+the asymptotic incidence estimates. No RunPod resources were
+used in this stage. We found no matching solution in the
+catalogue and GitHub checks. The [special case on a rectangular
+hyperbola](https://github.com/google-deepmind/formal-conjectures/issues/9178)
+does not address the full question.
+
+**Next step.** For each base consider the graph on its eligible
+pivots joining two when their entries differ and the base was
+omitted at that row pair in the proof of Theorem 1. Only omitted
+edges inside the pivot cells used for the current radius list
+enter the loss. Prove a bound for the sum of those local
+omissions at the needed scales, or find a configuration forcing
+them after every choice of representatives. The second moment
+bound on the entire input cannot give this directly. Even the
+desired $O(n^3)$ aggregate for the full input would yield the
+fourth power, leaving a separate problem to determine the sharp
+order of $n_k$.
+
 ## 22 December 2026 · Testing nearby circumdisks after 96cmmz
 
 **Status.** The new [test by disk traces](trace-candidates.md)
