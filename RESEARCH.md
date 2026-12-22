@@ -1,5 +1,118 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Joint three-pivot tail and the limits of counting agreements
+
+**Status.** The [new proofs and checks](triples-review.md) are
+partial results. The general upper exponent in this project is
+still $8747/1877$. RunPod was not used. We checked the
+[catalogue](https://erdosproblemaday.com/problem/827) and looked
+for related GitHub work on pivots, distinct circumradii and
+rainbow sets. Hits included [Ranbaixin's construction](https://github.com/Ranbaixin/distinct-circumradii-lower-bound)
+and [a note on #831](https://github.com/CraigVG/erdos-831-general-position-circles),
+with no complete #827 argument located. This search cannot
+establish priority.
+
+**A single endpoint curve controls all three pivots.** The
+[exceptional triple lemma](notes/three-exceptions.md) uses the
+first endpoint only. At a simple complex point above a pivot,
+a square-class obstruction must be tested on that endpoint
+curve before any ramification in the curve of pairs. It forces
+the location of a pole at the other endpoint. One reflection
+can be counted by a circle after fixing a critical value.
+Mutual reflections require repeated levels. The
+[two-cycle calculation](notes/two-cycle.md) uses the involution
+$(v,t)\mapsto(-v,1-t)$ in the image of the second root over a
+pivot. An attempted short argument replaced $x(\bar x+\bar y)$
+by $\bar x(x+y)$, invalid for noncollinear points. A symmetry
+test alone also misses a possible quartic. In the last case
+the sum-of-roots identity gives two incompatible limits.
+The argument for a fixed pair of equal radii cannot assume a
+single rectangular hyperbola for all bases, since that hyperbola
+depends on one of the endpoints.
+
+[Joint tail (6)](notes/three-exceptions.md#5-a-joint-tail-over-all-pivot-triples)
+counts all combinations of an ordered pivot triple and a
+signature on at least $T$ bases at once. At $T=n^{48/149}$ the
+bound is $n^{197/149+o(1)}$. Sampling gives the exponent
+$125/149-\epsilon$ for bounded multiplicity, including repeated
+levels. It still allows equal radii between different triangles.
+
+**Pair consequences.** [Robust pairs](robust-pairs.md) replaces
+the earlier argument confined to a third pivot within one cell.
+At energy $n^{4.92-o(1)}$ one can take $n^{0.038}$ pivots,
+with more than $n^{0.243}$ disjoint witnesses per pair after
+arbitrary additional exclusions. The gain uses the second moment
+of just the large triple signatures, a width discard before
+counting light pairs, and the [Lovász local lemma](https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec10-14.pdf#page=3)
+to make all the witnesses in one group disjoint. The
+[row test](row-masses.md) needs only counts of the largest
+multiplicities in each row. It gives exponent $75/19$ at
+subpower cost. It loses a little compared with $59/15$ under
+the stronger width test. Fixing one of the first three values
+in the five-list proof can cause exceptional slices. We charge
+$O(B^3)$ total for these, using $B\le L$.
+
+**A failed implication.** Large families of pair agreements
+cannot imply small row cost using only the listed combinatorial
+constraints. The [block construction](block-colors.md) attains
+the present general exponents for both energies and the rainbow
+size with proper edge colors, bounded three-pivot signatures and
+the separator estimate. It forces row cost and rank width of
+order $\sqrt n$ in the normalizations of those tests. Uniform
+proper colorings make it possible to condition on the previous
+inequalities when testing a candidate rainbow subset. This
+construction cannot give a planar lower bound. Even its
+equality pattern on any sufficiently large subset is impossible
+by the polynomial count in §5.
+
+**Internal checks.** Reviews challenged the pole limits, the
+two-cycle exceptional cases, the use of fixed-pivot multiplicity
+in a joint count, the packing of the pair witnesses and
+independence in both probabilistic arguments. The harmonic
+difference in §6 needed an index correction. We fixed it and
+checked the maximum by exact fractions. The graph of constraints
+for the random coloring now explicitly uses pairs of triples
+that share a side **and** a bin. All three scripts in the guide
+passed with assertions disabled. The small signed hyperbola
+example gives $\Psi=22$ for both classes. Only the class
+with $u=39/98$ is above the cutoff at $n=28$.
+
+**Next geometric test.** On $N=\sqrt n$ equal blocks the model
+forces $\gg n^{9/2-g}$ equalities through a common pivot with
+both endpoint pairs matched. The plane allows at most
+$n^{2458/761+o(1)}$ by [§6](block-colors.md#6-a-quantitative-difference-from-the-plane).
+The abstract model concentrates these equalities into the same
+base pairs at many pivots. For a real set, try to force a
+violation at **some** scale under high energy. Specifically,
+refine a position partition through degree $n^{2703/8747}$
+and slightly beyond. Track off-diagonal coincidences surviving
+each refinement. Cauchy alone pays a diagonal of order $n^3$
+even when the predicted off-diagonal count is smaller.
+A useful lower bound here would need information on how the
+same pair of bases recurs across different pivots, beyond the
+moment and separator tests in the model.
+
+**Separate unreviewed route.** For a pivot $x$ and base $e$
+let $o_e(x)$ be the center, and attach a unit complex number
+$u_e$ to each base independently of the pivot. Consider the
+vectors $(o_e(x)-x)/u_e$. A candidate vector estimate came
+from the observation that any two bases give the same vector
+at boundedly many pivots. Write $L_e$ for affine interpolation
+of complex conjugation at $a,b$, $D_e(X)=(X-a)(X-b)$ and
+$\gamma_e$ for the slope of $L_e$. Then
+$(\bar x-L_e(x))/D_e(x)=\gamma_e/(o_e(x)-x)$.
+Vector equality gives an equation $\bar x=F(x)$ with $F$
+rational of degree at most three. Composing with its conjugate
+excludes more than ten solutions except in the Möbius case,
+where a line or circle is possible. Investigate partitioning
+$(a,b,u_e)$ in dimension five. The fiber at a prescribed
+$(x,z)$ is given by $|a-x-u_e z|^2=|b-x-u_e z|^2=|z|^2$.
+A potential bound for the vector energy is $n^{11/3+o(1)}$.
+It requires a dimension-drop argument on walls. Even a proof
+would still need a means of keeping the directional diversity
+small across many pivots with the same choices of $u_e$.
+No vector estimate is used in the proofs above.
+
 ## 22 December 2026 · What changes with five pivots
 
 **Status.** The [new local bounds and conditional application](lists-review.md)

@@ -99,4 +99,4 @@ def example(labels):
 
 if __name__ == "__main__":
     powers()
-    example([sign*i for i in range(2, 14) for sign in (-1, 1)])
+    example([sign*i for i in range(2, 16) for sign in (-1, 1)])

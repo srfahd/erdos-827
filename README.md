@@ -8,6 +8,18 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Three-pivot multiplicities · [Review guide and checks](triples-review.md) · 22 December 2026**
+
+On any input one can keep $\gg_\epsilon n^{125/149-\epsilon}$
+points with [bounded multiplicity for every three-pivot signature](notes/three-exceptions.md),
+including repeated levels. The proof bounds the number of frequent
+signatures summed over all pivot triples. At high energy it forces
+[large families of pair agreements](robust-pairs.md) even after
+forbidding extra agreements. An alternative [condition on rows](row-masses.md)
+suffices for a threshold $k^{75/19+o(1)}$ at subpower cost.
+The condition remains open. None of these conclusions gives a
+general rainbow threshold below the fourth power.
+
 **Four and five pivots · [ubny7t](SUBMISSION.md) · [Review guide and checks](lists-review.md) · 22 December 2026**
 
 Given $m$ allowed radii at each pivot, [four pivots](notes/four-columns.md)
