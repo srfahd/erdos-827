@@ -57,11 +57,32 @@ lists the starting bounds. The [hyperbola submission](https://github.com/google-
 addresses a special case, and the [related radius-count discussion](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7871)
 is for problem 831. We found no verified general solution there.
 
-**Next step.** Check whether the inference from sparse rational
-formulas to the two-distance assumption fails even when most
-samples of that size recover all labels. If it does, isolate the
-extra constraints imposed by many distinct descriptions of the
-same point via actual radius equations.
+**Additional results and checks.** A [second factorization](pin-multiplicity.md)
+at the chord midpoint gives $\max_R m_R\le n^{1+o(1)}$ in the
+two-pin class. A factor $d$ was missing when clearing the
+denominator in §4. The corrected identity is $Qu^2d/4=d(a-bd)$.
+It was checked by a separate reviewer and is covered in
+[the exact tests](experiments/two_pins.py). The review of the
+tree proof led to explicit nonvanishing domains, independence of
+all position–point indicators and clarification of the common
+coordinate choice for the four pairs of centers.
+
+**Separation.** The [reciprocal examples](harmonic.md) rule out
+the inference from rational reconstruction alone to the
+two-distance condition, even for one pin, integer points and
+bounded populations on each fixed-degree curve. The binary
+example uses central binomial coefficients to control overlaps.
+The examples are rainbow, so they leave open the effect of many
+actual radius equalities. See [the review guide](sparse-review.md)
+for dependencies and the five reproducible checks.
+
+**Next step.** For two successful descriptions with disjoint
+leaf labels, use the common reconstructed root to obtain
+equations in the leaf variables. Bound the number of such
+equations that can vanish simultaneously when the points
+avoid the two-pin condition. The binary example shows that
+counting the arity or the number of descriptions alone cannot
+be enough. The equations must use the geometry of the circles.
 
 ## 22 December 2026 · Fourth derivatives and first-order motions
 

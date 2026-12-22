@@ -8,6 +8,19 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Sparse samples and two fixed points · [Review guide and tests](sparse-review.md) · 22 December 2026**
+
+If $n\ge k^{4-\delta}$ and there is no rainbow $k$-subset, a
+[rainbow sample](small-models.md) of size at most $k^{2/3+\epsilon}$
+generates all but a power-saving fraction by rational maps.
+There is an effective algebraic realization preserving all radius
+ties on those labels. Here $\delta>0$ depends on $\epsilon>0$.
+Under a separate [two-distance assumption](two-pins.md) we obtain
+a threshold $O(k^3/\log(2k))$ and [at most $n^{1+o(1)}$ triangles
+of any one radius](pin-multiplicity.md). [Explicit obstructions](harmonic.md)
+show why rational generation alone cannot supply that assumption.
+The unrestricted threshold remains open.
+
 **Fourth derivatives and motions · [vuetra](SUBMISSION.md) · [Review guide and tests](motion-review.md) · 22 December 2026**
 
 We propose $n_k\le k^{2785/593+o(1)}$ for arbitrary sets in general
