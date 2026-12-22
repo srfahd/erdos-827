@@ -1,5 +1,41 @@
 # Erdős Problem a Day submission log
 
+## Several pivots · prepared, pending delivery
+
+On 22 December 2026 the [submission form](https://erdosproblemaday.com/submit)
+returned Cloudflare error 1027, reporting that the site owner
+had reached the plan limit. The request to **open** the form
+failed before entry of any data. There is no receipt for this
+result. The earlier reference 96cmmz belongs to a different
+submission.
+
+The eight changed files at the [public commit](https://github.com/srfahd/erdos-827/tree/ccd66b6a6533bb16caa742920da46d3dc67a2e30)
+matched the downloaded GitHub archive byte for byte. Both
+programs in the [guide](pivots-review.md) passed on that copy
+with assertions disabled.
+
+### Prepared fields
+
+* Problem 827
+* Partial result
+* Fahd Afwallah, with permission to publish
+* Contact address omitted from this public log
+
+* [pivots-review.md](https://github.com/srfahd/erdos-827/blob/ccd66b6a6533bb16caa742920da46d3dc67a2e30/pivots-review.md)
+* [paired-pivots.md](https://github.com/srfahd/erdos-827/blob/ccd66b6a6533bb16caa742920da46d3dc67a2e30/paired-pivots.md)
+* [three-pivot-refinement.md](https://github.com/srfahd/erdos-827/blob/ccd66b6a6533bb16caa742920da46d3dc67a2e30/three-pivot-refinement.md)
+* [pivot-signatures.md](https://github.com/srfahd/erdos-827/blob/ccd66b6a6533bb16caa742920da46d3dc67a2e30/pivot-signatures.md)
+
+### Prepared text
+
+Partial result on 827. For a pivot x and a base ab, tabulate the circumradius of xab. For each ordered pivot pair x,y and each pair of different radii, count bases giving those two entries. If the total excess over a constant cutoff per count is O(n^3), I obtain a rainbow subset of size Omega(n^(1/4)) by partitioning pivots and bounding rank differences. This condition is unproved in general.
+
+Unconditionally, one can retain n^(8429/21780-o(1)) points where two distinct bases agree at at most one retained pivot. The proof iterates separate partitions of pivots and endpoints. For any three fixed pivots there are at least n^(20/11-o(1)) distinct radius vectors. Four prescribed entries allow at most 648 bases, whereas three can allow linearly many. These results leave the general threshold in 96cmmz unchanged. The guide identifies the previous incidence inputs and the two reproducible checks.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Shared marks and harmonic numbers · 96cmmz
 
 The [submission form](https://erdosproblemaday.com/submit) and

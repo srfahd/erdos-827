@@ -10,6 +10,13 @@ proposal $8747/1877$ in [96cmmz](SUBMISSION.md) is unchanged.
 The latest relevant email check found confirmation of receipt,
 with no external verdict for that submission.
 
+**Publication.** The eight changed files at [ccd66b6](https://github.com/srfahd/erdos-827/tree/ccd66b6a6533bb16caa742920da46d3dc67a2e30)
+were verified against the public archive. Both tests passed on
+that copy. The form returned Cloudflare error 1027 before entry
+of any data at 21:24 UTC. See [the prepared text](SUBMISSION.md).
+Retry the official form when it is available and record its actual
+receipt before treating this result as delivered.
+
 **Approaches that did not close the gap.** We tried to extend
 the parameter-space idea of [Chan and Zheng, §3](https://arxiv.org/pdf/2612.08300#page=7).
 A curve sweeping tangencies over a moving position visits too
