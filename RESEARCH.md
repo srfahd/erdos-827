@@ -1,5 +1,135 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · A sharp obstruction for one close pair
+
+The [curve and pivot amendment](curve-pivots-review.md) was
+[emailed for joint review with hg6sqa](SUBMISSION.md) after the
+form reached its daily intake cap. The following diagnostic
+postdates that email.
+
+**Test of the proposed shortcut.** The [conic grid](notes/conic-grid.md)
+realizes $m^2$ isolated bases, on the products of just $m$
+nonsingular conics, at a single pair of consecutive radii with
+arbitrarily close pivots. It uses $2m^2+2$ points in general
+position. Thus even if we restrict to consecutive ranks,
+we cannot replace the quadratic allowance by a smaller order
+as a uniform bound on isolated bases for each signature.
+This example only gives order $n$ records at the specified
+pivot pair. It does not refute an aggregate excess bound.
+The [new check](experiments/curve_pivots.py) verifies the
+two partial Jacobians, transversality and the leading
+concyclicity determinant. Internal review checked the two
+complete bases case and the diagonal products.
+
+**What an obstruction at exponent four would require.** The
+following counting observation directs the next experiment
+toward many pivot pairs simultaneously. Assume along a sequence
+that for a fixed $\delta>0$ the energy is at least
+$n^{19/4+2\delta}$. A dyadic multiplicity class of $L$ radii
+accounts for $u n^3$ pivoted triangles and satisfies
+$$
+      L\ll u^2 n^{5/4-\delta},\qquad u\gg n^{-1/4+\delta}.
+$$
+Indeed the class has energy at least $n^{19/4+\delta}$ for
+large $n$, at most a constant times $u^2 n^6/L$, and also at
+most $O(u n^5)$ by the two-circle rule. Discard pivot and radius
+groups of size less than $u n^2/(10L)$, losing at most one tenth
+of the incidences.
+
+Use any [pivot partition as in P2 §1](paired-pivots.md) with
+$h=n^{\delta/4}/u$. For each base and cell let $p$ count retained
+pivots. Cells with $p<n^{\delta/6}$ cost $O(u n^{3-\delta/12})$
+incidences in all. For each of the others form all ordered pairs
+of distinct retained pivots with different radii. Call a pair
+light for its base when its two entries have multiplicity at most
+$U=\lceil n^\delta u^{-3/2}\rceil$ across bases. Weight each such
+pair by $1/p$. In a dyadic range of $p$ let $A$ be the resulting
+light weight. The last rank calculation of P2 §1 applies to any
+selected pairs with this cap and gives
+$$
+ A^2\ll n^{7/2}\sqrt h L^2 U,\qquad
+ A/(un^3)\ll n^{-7\delta/16}.
+$$
+In particular even after summing the logarithmically many ranges,
+all but $o(un^3)$ incidences belong to base and cell groups with
+light fraction at most $n^{-\delta/3}$ among their $p^2$
+ordered choices. There are at least $p/2$ distinct entries in
+each such group. Take one representative of each. The fraction
+of light pairs increases by at most a constant factor. A random
+subset of $\lfloor n^{\delta/8}\rfloor$ representatives has
+expected number of light pairs $O(n^{\delta/4-\delta/3})=o(1)$.
+
+Thus a positive fraction of the list incidences belong to groups
+in which one base admits a set of $\lfloor n^{\delta/8}\rfloor$
+pivots with **every** pair of entries distinct and repeated on
+more than $n^\delta u^{-3/2}$ bases. The other bases can change
+with the pivot pair. All the indicated pivot and radius groups
+are large by the first deletion. This argument assumes neither
+a dense list nor bounded multiplicity at a single pivot.
+
+**A test for near saturation of the current bound.** One can
+separate agreements at exactly two pivots from those at more
+pivots in the same cell if the energy is at least $n^{6-1.08}$.
+This tests a smaller improvement than exponent four. Repeat the
+argument above with the following parameters, allowing subpower
+losses from the dyadic range.
+$$
+ u\ge n^{-0.08-o(1)},\qquad L\le u^2n^{1.08+o(1)},\qquad
+ h=n^{0.0085}/u,\quad U=\lceil n^{0.319}u^{-3/2}\rceil .
+$$
+Keep the same pivot and radius deletion and restrict to $p\ge
+n^{0.0083}$. The small groups lose $o(un^3)$ incidences. In the
+last rank estimate $A/(un^3)\le n^{-0.008375+o(1)}$ for each
+range.
+
+For any pivot $x$ and base $e$ flag the incidence if there is
+some other pivot $y$ in the same cell such that at least $U/2$
+bases $f$ agree with $e$ at $x,y$ and also at some third pivot
+in that cell. The third pivot may depend on $f$. There are
+$O(nh^2)$ ordered triples of pivots in common cells. By the
+[three-pivot second moment](three-pivot-refinement.md) the
+number of flags, divided by $un^3$, is at most
+$$
+ \frac{n^{1+24/11+o(1)}h^2}{U u n^3}
+ \le n^{2/11+0.017-0.319+o(1)}u^{-3/2}
+ \le n^{-1/5500+o(1)}.
+$$
+Here $2/11+0.017-0.319+0.12=-1/5500$.
+
+By Markov, outside groups carrying $o(un^3)$ incidences, at
+most a tenth of the $p$ pivot choices are flagged and the
+light fraction among ordered choices is at most $n^{-0.0083}$.
+Choose one unflagged pivot per available distinct radius. This
+retains at least $0.45p$ choices. Their graph of light pairs
+has at most $p^2 n^{-0.0083}$ edges. A graph with $V$ vertices
+and $E$ edges has an independent set of size $V^2/(V+2E)$
+or more, by taking vertices preceding all their neighbors in
+a random order and applying Cauchy–Schwarz. Thus we can choose
+$r=\lfloor n^{0.0082}\rfloor$ representatives avoiding light
+pairs. Each pair has at least $U/2$ bases agreeing with $e$
+at precisely that pair within the whole cell. Indeed the pair
+is heavy and its first incidence is unflagged.
+
+One can take $\lfloor U/(100 r^2)\rfloor$ such bases per pair
+with **all endpoints distinct across all choices**, avoiding
+$e$ and the whole pivot cell. Choose greedily. At any step
+at most $2+O(h)+U/100$ points are forbidden, as we use
+unordered pivot pairs. Each point rules out at most two
+candidate bases at the first pivot and prescribed radius.
+This is sufficient since $h=o(U)$.
+
+**Next step.** The conclusion is weighted by the number of
+retained row incidences. Use it simultaneously for many different
+initial bases $e$ in the same cell. The disjointness argument for
+one $e$ does not pay for disjoint choices over many $e$.
+Study the graph on bases that joins $e$ to its witnesses on
+each pivot pair. Each such graph before exclusions is a union
+of complete graphs, and all graphs involving a fixed pivot
+refine its partition into radius classes. A useful next test is
+whether this reuse forces more than $n^{24/11+o(1)}$ agreements
+on some triple of rows or a dense family of equalities involving
+several different bases and fewer free endpoints.
+
 ## 22 December 2026 · Better selection on curves and at two pivots
 
 [Guide and dependencies](curve-pivots-review.md) · [Threshold on curves](curve-threshold.md) · [Pencil](algebraic-tail.md) · [Exterior pivots](exterior-tail.md) · [Simultaneous selection](two-pivot-refinement.md) · [Checks](experiments/curve_pivots.py)

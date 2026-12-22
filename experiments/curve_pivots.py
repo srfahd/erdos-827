@@ -105,7 +105,44 @@ def arcs():
     print("Chord tests before, inside, after the base interval", counts)
 
 
+
+def conic_seed():
+    from sympy import Matrix
+
+    u, v, p, q, t = symbols("u v p q t")
+    g = ((u-p)**2+(v-q)**2)*((u-t)**2+v**2)*((p-t)**2+q**2)/((u-t)*q-(p-t)*v)**2
+    jet = Matrix([g.subs(t, 0), g.diff(t).subs(t, 0)])
+    base = {u: 1, v: 1, p: 1, q: 2}
+    A = jet.jacobian([u, v]).subs(base)
+    B = jet.jacobian([p, q]).subs(base)
+    J = -B.inv()*A
+    check(jet.subs(base) == Matrix([10, 6]), "base levels")
+    check(A.det() == 100 and B.det() == -64, "projections")
+    check(Matrix.hstack(A*Matrix([-1, 1]), B*Matrix([1, 1])).det() == -768,
+          "transverse conics")
+    h = J*Matrix([1, 0])
+    rows = Matrix([[1, 1, 1, 2], [1, 1, 2, 5], [0, 1, 0, 2],
+                   [0, h[0], h[1], 2*h[0]+4*h[1]]])
+    check(rows.det() == F(27, 4), "two complete bases")
+    check({F((1+y*y)**2, y*y) for y in (1, 2)} == {4, F(25, 4)}, "pivots")
+    print("Conic fiber seed", A.det(), B.det(), "circle coefficient", rows.det())
+
+
+
+def private_pairs():
+    g, h, U = F("1.08"), F(".0085"), F(".319")
+    cut, r = F(".0083"), F(".0082")
+    flags = F(2, 11) + 2*h-U + 3*(g-1)/2
+    light = F(5, 4)-g-U/2-h/4
+    check(flags == -F(1, 5500), "third-pivot flags")
+    check(light == F(".008375"), "light pairs")
+    check(r < cut < min(h, light) and h+g-1 < U and 2*r < U, "greedy choice")
+    print("Light-pair and flag exponents", -light, flags)
+
+
 if __name__ == "__main__":
     exponents()
     branches()
     arcs()
+    conic_seed()
+    private_pairs()
