@@ -18,7 +18,7 @@ todas como teoremas incondicionales. Tras la auditoría quedan en cuatro niveles
 | A. Verificado | $n_k \ll k^{34/7+\eta}$, $\sum_R m_R^2 \ll n^{169/34+\varepsilon}$, $h(n) \gg n^{35/34-\varepsilon}$ (`incidences.md`) | Tres lecturas independientes sin objeción. Solo usa teoremas publicados. |
 | A. Verificado | $n_k \gg k^2\log\log k/\log k$ (`construction.md`) | Demostración completa comprobada; la misma cota está en el trabajo de Ranbaixin. |
 | A. Verificado | $n_{16}\ge 65$, $n_{25}\ge 129$, $n_{16}\ge 57$, cotas de la hipérbola ($n_5\ge 13$, …) | Replicado con código independiente en aritmética exacta. |
-| B. Probable | $n_k \lesssim k^{1025/212}$ (`nested.md`) | Dos árbitros lo reconstruyen sin fallo; argumento largo y esquemático en §§4–5; una estimación sin holgura. |
+| B. Verificado, con reservas | $n_k \lesssim k^{1025/212}$, $h(n)\gtrsim n^{212/205}$ (`nested.md`) | Tres lecturas completas sin fallo (dos árbitros y la mía). Solo usa teoremas publicados, pero el argumento es largo (particiones anidadas, lema de caminos, equilibrado de Borsuk–Ulam) y una estimación no tiene holgura. |
 | C. Condicional | $n_k \le k^{375/79+o(1)}$, $h(n)\ge n^{79/75-o(1)}$, $k^{1045/217}$, el caso $k=2$ de la Conjetura 5 de Zahl, $N^{15/11+o(1)}$ incidencias | Las deducciones están comprobadas, pero todas dependen del **teorema de comparación de `triples.md`**, una demostración no efectiva por ultraproductos que nadie ha certificado. |
 | D. Condicional a fuente externa | constante $0.3089\ldots$ de la cota inferior (`projection.md`) | Depende del capítulo 2 de «Ten Advances» (OpenAI, sin arbitrar). Incondicional dentro del repositorio: $0.30437$ (`angular.md`). |
 
@@ -26,8 +26,9 @@ El problema 827 («determinar $n_k$») **sigue abierto**: entre $k^{2-o(1)}$ y l
 cota superior hay un hueco polinómico que ningún argumento del repositorio cierra.
 
 Lo que cambia respecto al estado público (página del problema: $k^5$; foro: $k^5/\log k$)
-es, con certeza alta, el exponente $34/7 \approx 4.857$; con certeza media,
-$1025/212\approx 4.835$; y, si el teorema de comparación es correcto,
+es, con certeza alta, el exponente $34/7 \approx 4.857$; con certeza algo menor
+(tres lecturas sin fallo de un argumento bastante más largo), $1025/212\approx 4.835$;
+y, si el teorema de comparación es correcto,
 $375/79\approx 4.747$ junto con dos resultados de geometría de incidencias que tendrían
 interés propio.
 
@@ -41,10 +42,12 @@ interés propio.
    [`scripts/`](scripts/).
 2. **Informe de literatura** con todas las fuentes consultadas en vivo:
    [`literatura.md`](literatura.md).
-3. **Lectura propia** de `incidences.md` (completa) y de `triples.md` (completa), y
-   comprobaciones propias: el testigo irreducible de `incidences.md` §2, la cota de
-   energía anclada y el recuento exacto en la hipérbola (§7 de este informe).
-4. **Fase 3** (panel de escépticos sobre `triples.md`): ver §4.
+3. **Lectura propia** completa de `incidences.md`, de `nested.md` (con los dos
+   argumentos auxiliares que usa: `exchange.md` §1 y `filter.md` §1), de `triples.md` y
+   de `cutting.md` §§1–2, y comprobaciones propias: el testigo irreducible de
+   `incidences.md` §2, la cota de energía anclada y el recuento exacto en la hipérbola
+   (§7 de este informe).
+4. **Fase 3** (panel de escépticos sobre `triples.md`): ver §4 y [`fase3/`](fase3/).
 
 Límites: los árbitros son modelos de lenguaje, no una verificación formal; los
 teoremas citados (Sharir–Zahl, Guth, Barone–Basu, Hardt…) se comprobaron en su
@@ -92,6 +95,16 @@ Notas sobre cada escalón:
   multiplicidad fuera una potencia de $u$ peor, el exponente pasaría de 3. Depende por
   tanto de una frase de `incidences.md` §2 («dimensión a lo sumo siete para los grados
   2 a 5»), que es correcta.
+  En mi lectura (§§1–7) he rehecho todos los exponentes —la identidad (2), el recuento
+  de grupos $qLD^3$, la compatibilidad (5), el pago de fallos (6), la suma final
+  $S^{-1/18}\,2^{-5u/12}(P'/S)^{11/108}$, los rangos de validez de (3) y la tabla de
+  componentes menores (el corte $n^{0.287}$ frente a $n^{59/205}$)— y he comprobado la
+  lógica de cada pieza: la restricción de pivotes por bandas (a lo sumo 30 excepciones
+  por Bézout), la construcción de caminos por «disparo» de §4, el equilibrado con el
+  Teorema 1.2 de Guth (los sucesos son abiertos y las sumas equivariantes), que cada
+  ronda usa un movimiento nuevo sin romper el anidamiento de las listas, y los dos
+  argumentos auxiliares (una recta no contiene pivotes admisibles; no hay componente
+  circular de radio positivo). No he encontrado ningún paso incorrecto.
 - **`cutting.md`, `curvature.md`, `neighbors.md`, `thresholds.md`.** Son reducciones
   correctas. `thresholds.md` no añade geometría nueva: es contabilidad de exponentes
   sobre `neighbors.md` y `nested.md`. Usa el Teorema 1 de `neighbors.md` siempre en su
@@ -147,7 +160,38 @@ estimación tras reconstruirlo entero es bastante más alta (el mecanismo es coh
 cada paso que he rehecho cierra), pero un argumento de este tipo no debe darse por
 establecido sin que lo revise un especialista o se formalice.
 
-**Fase 3 (panel de escépticos).** _Pendiente de completar en este informe._
+**Fase 3 (panel de escépticos).** Cinco lecturas hostiles de `triples.md`, cada una
+con una lente distinta: lógica e higiene no estándar; linealización y casos de la misma
+escala (§§4–5); escalas y §6; cazador de contraejemplos (enunciados primero); y
+demostración estándar, sin ultraproductos, de casos modelo. Informes en
+[`fase3/`](fase3/).
+
+- *Demostración estándar de casos modelo* ([`fase3/estandar.md`](fase3/estandar.md)):
+  terminada, **sin fallo** (credencia 0.82 en el enunciado, 0.70 en la demostración
+  escrita). Demuestra el enunciado por análisis ordinario, con reglas de corte
+  explícitas, para todas las paredes lineales homogéneas (cortes en los ceros de $f$ y
+  de $H(j^2f)$; vale para funciones $C^2$ cualesquiera), coeficientes constantes,
+  paredes de Euler, paredes autónomas, paredes independientes de $y$ y paredes
+  $y''+\omega^2y=c(x)$ sin solución algebraica (cortes en $\operatorname{Re}\rho+j/\omega$).
+  Este último caso es el régimen «solución aproximada a todos los órdenes», el más
+  delicado, y la demostración estándar usa exactamente el mecanismo del Test 2 de la
+  nota. No completó las paredes no lineales no autónomas ni los coeficientes
+  polinómicos generales. Conclusión de la comparación: en ningún régimen hizo falta un
+  corte que no fuera definible a partir de una sola gráfica y de $H$. He comprobado a
+  mano sus lemas de Sturm y los Teoremas A, B y D, y he vuelto a ejecutar sus scripts.
+  Observaciones nuevas, todas menores: la demostración prueba algo más fuerte que el
+  enunciado (los 2-jets de dos trozos con tres puntos comunes tienen el mismo tipo
+  sobre el cuerpo de parámetros; $H$ solo sirve para definir etiquetas); y la constante
+  $C(D,k)$ que sale del mecanismo es al menos superexponencial en el grado (el umbral
+  cuantitativo del Test 2 es $\le 1/m!$), así que nada apoya una cota polinómica.
+- *Las otras cuatro lentes y los dos complementos* se interrumpieron por un corte de
+  red tras unos 45 minutos y se han relanzado partiendo de sus notas. Lo que dejaron
+  escrito antes del corte: la lente lógica había verificado sus cinco puntos
+  (argumento de compacidad escrito por completo, uso exclusivo de parámetros propios
+  de cada gráfica, objetos internos frente a externos, definibilidad de etiquetas,
+  coincidencia entre lo demostrado y lo usado en `cutting.md`) con el resultado «sin
+  fallo»; la de linealización había verificado el lema del camino, los dos tests y
+  toda la §5. _Sus informes finales, y los de escalas y del cazador, se añadirán aquí._
 
 **Recomendación.** Mientras no haya una verificación experta o formal de `triples.md`,
 enunciar como condicionales todos los resultados del nivel C y presentar $34/7$ (y,
@@ -188,7 +232,10 @@ Por orden de importancia:
    demostración completa; dar la definición interna de $a,b$; justificar la cota
    uniforme $c_p$ de §6 (el script solo comprueba una desigualdad más débil); añadir el
    caso $r=1$; citar una fuente para cuerpos reales cerrados (las notas de Coste solo
-   tratan $\mathbb R$) o decir que se trabaja en una ultrapotencia de $\mathbb R$.
+   tratan $\mathbb R$) o decir que se trabaja en una ultrapotencia de $\mathbb R$;
+   enunciar lo que realmente se demuestra (igualdad de tipos del 2-jet sobre $A$, con
+   $R$ una función definible cualquiera, no necesariamente raíz de $H$); y en el Test 2
+   usar una ventana unilateral dentro del lóbulo, que evita las ampliaciones de $I$.
 5. **`projection.md`:** enunciar la constante $0.3089$ como condicional a los
    enunciados concretos de «Ten Advances» (incluidos Prop. 6.1, Lema 7.1 y Lema A.1) o
    dar la constante por niveles: $0.30437$ (elemental), $0.30760$ (una fila), …
