@@ -42,9 +42,10 @@ interés propio.
    [`scripts/`](scripts/).
 2. **Informe de literatura** con todas las fuentes consultadas en vivo:
    [`literatura.md`](literatura.md).
-3. **Lectura propia** completa de `incidences.md`, de `nested.md` (con los dos
-   argumentos auxiliares que usa: `exchange.md` §1 y `filter.md` §1), de `triples.md` y
-   de `cutting.md` §§1–2, y comprobaciones propias: el testigo irreducible de
+3. **Lectura propia** de toda la cadena que lleva a la cota principal: completa de
+   `incidences.md`, `nested.md` (con los dos argumentos auxiliares que usa:
+   `exchange.md` §1 y `filter.md` §1), `triples.md`, `neighbors.md` y `thresholds.md`,
+   y de `cutting.md` §§1–2 y `visits.md` §1; y comprobaciones propias: el testigo irreducible de
    `incidences.md` §2, la cota de energía anclada y el recuento exacto en la hipérbola
    (§7 de este informe).
 4. **Fase 3** (panel de escépticos sobre `triples.md`): ver §4 y [`fase3/`](fase3/).
@@ -110,6 +111,16 @@ Notas sobre cada escalón:
   sobre `neighbors.md` y `nested.md`. Usa el Teorema 1 de `neighbors.md` siempre en su
   rama $K>1$ y también para familias de dimensión 7, 6 y 5 (cónicas, cúbicas,
   cuárticas y quínticas), no solo para séxticas.
+  En mi lectura de `neighbors.md` y `thresholds.md` he rehecho todos los pasos y
+  exponentes: bloques de tres marcas y pares usados; etiquetas tangentes (dos bloques
+  con un par común caen en el mismo sector, por la alternancia de signos en cruces
+  simples); el recuento local $O(q+pq^{2/3})$; el balance (4) en las ramas $K=1$ y
+  $K>1$; y en `thresholds.md` las dos identidades (2), los tres exponentes
+  $769/270$, $214/75$, $3859/1350$ de las componentes menores, los rangos de validez
+  y la suma de Hölder $S^{-3/59}2^{-25u/59}(P'/S)^{19/177}$. Todo cuadra. Para
+  familias que ya se cortan a lo sumo dos veces (círculos), el núcleo de
+  `neighbors.md` reproduce el exponente clásico $r^{6/11}w^{9/11}$ de Aronov–Sharir
+  con otra demostración, lo que da confianza en la reducción.
 - **Cota inferior.** El orden $k^2\log\log k/\log k$ está demostrado de forma completa
   en `construction.md`. La constante $0.3089$ necesita, además de «Ten Advances», una
   fórmula cerrada de factores isoescalares (Kravchuk/Gould) para un número arbitrario
