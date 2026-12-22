@@ -1,5 +1,85 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Better selection on curves and at two pivots
+
+[Guide and dependencies](curve-pivots-review.md) · [Threshold on curves](curve-threshold.md) · [Pencil](algebraic-tail.md) · [Exterior pivots](exterior-tail.md) · [Simultaneous selection](two-pivot-refinement.md) · [Checks](experiments/curve_pivots.py)
+
+**State.** For points on any real algebraic curve of fixed degree
+the proposed threshold exponent is now $140/47<3$. On arbitrary
+inputs the two-pivot selection exponent rises from $8429/21780$
+to $152527/393615$. The proposed unrestricted threshold bound
+$k^{8747/1877+o(1)}$ is unchanged. The earlier finite calculation
+at seven points does not give a recurrence for the general case.
+
+**Algebraic route.** Separating the two isotropic coordinates and
+using a pencil through the first pivot reduced dependent pairs
+to bounded exceptions and the opposite-pivot hyperbola case.
+A first count projected the exceptional fibers to algebraic
+curves in a plane. With arbitrary pivots and a single bounded
+degree support for endpoints, it gave $n^{30/11+o(1)}$ via
+the harmonic estimate. A stronger argument follows one endpoint
+to an isotropic zero. The apparent escape of the other endpoint
+to infinity constrains the pivot via the next term of a Laurent
+expansion. This leaves only $O_D(n)$ pivot pairs per component
+product with a dominant exceptional fiber. The two-circle rule
+then suffices. For a union of $m$ curves the resulting bound
+$B_A(C_D m^2)\ll_D n m |A|$ includes both pivots anywhere
+in $P$.
+
+**Changing the comparison scale.** In [close triples](close.md)
+the term for a four-dimensional family drops from $M^{9/4}$
+to $M^{56/25}$ by the [harmonic estimate](harmonic-incidence.md).
+The other terms still fit at $M=n^{75/56}$. The first obstacle
+to transferring this to selection was the $O(n^3)$ bound on
+conflicts along a common side. On a short graph arc the directed
+chord differences have consistent sign and magnitude below
+$\pi/2$, eliminating such conflicts. Comparisons at a single
+pivot over all pivot positions on the curve cost $O_D(n^{7/2})$
+by a coarser one-dimensional partition.
+
+**Arbitrary points.** Simply changing the first-moment input
+of [the recursion](paired-pivots.md) to the sharper motion bound
+would be unjustified. Its positions must be shared with the
+endpoint tree and that tree can have many points on its walls.
+We separate these cases. Consecutive pieces on a wall have small
+disk splitting counts, permitting subdivisions with $L^{4/3}$
+and $L^{8/3}$ parts in opposite roles. For the other cases
+we reuse the initial positions in the motion tree. Much smaller
+steps in the initial levels pay for the obstruction crossings
+in the remaining levels. The last step of the original motion
+argument by itself would miss this cost.
+
+**Checks and scope.** Internal adversarial review covered the
+monodromy input, the three conflict sizes, the pencil and pole
+cases, the wall count and the uniform motion steps. We grouped
+curves by exact degree and rounded the motion steps to powers
+of two. No objection remained in these checks. Exact computation
+gave margins $86249962561/2968140502800$ and $13111/472338$
+for the early and wall cases, and 6,840 chord tests passed.
+A GPU was unnecessary. The earlier [catalogue](https://erdosproblemaday.com/problem/827)
+and [community repository](https://github.com/teorth/erdosproblems)
+checks were supplemented by a GitHub search for circumradius
+submissions, including the [formal-conjectures discussion](https://github.com/google-deepmind/formal-conjectures/issues/9178).
+We did not identify a full proof. The external status is
+separate from the internal reviews.
+
+**Remaining obstruction and next experiment.** In a union of
+$m$ curves, the isolated solutions still cost a constant per
+component product per signature. Summing over $m^2$ products
+loses $m^{1/5}$ in rainbow selection via the two-pivot criterion.
+For arbitrary points, the new moment is also too large by itself.
+Its off-diagonal exponent $Z>4$ means even a unit charge per
+record can be cheaper. The close-pivot rank argument below
+suggests restricting the second moment to pairs of pivots in
+common small cells and unequal entries, measuring the excess
+above a fixed cutoff before introducing further endpoint cuts.
+The terms from identical bases in P2 (6) currently reintroduce
+the whole diagonal. A concrete next test is to count the loss
+of distinct-base pairs under a single endpoint subdivision,
+conditioning on the two prescribed radii, and compare it with
+the actual pivot-cell population. It must handle signatures
+supported on many isolated products.
+
 ## 22 December 2026 · A test using four close pivots
 
 **Scope.** This diagnostic concerns a dense list of radii. It

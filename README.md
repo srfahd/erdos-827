@@ -8,6 +8,16 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Curves and simultaneous agreements · [Review guide and checks](curve-pivots-review.md) · 22 December 2026**
+
+On any [algebraic curve of fixed degree](curve-threshold.md)
+we obtain a threshold at most $k^{140/47+o(1)}$.
+The [two-pivot excess](exterior-tail.md) above a constant
+cutoff is $O_D(n^2)$ when the endpoints lie on one such curve,
+even with arbitrary pivots. For general point sets we improve
+the [selection exponent for two pivots](two-pivot-refinement.md)
+to $152527/393615$. The full rainbow problem remains open.
+
 **Agreement at several pivots · [hg6sqa](SUBMISSION.md) · [Review guide and tests](pivots-review.md) · 22 December 2026**
 
 A [two-pivot criterion](paired-pivots.md) suffices for a
