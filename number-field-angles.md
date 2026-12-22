@@ -21,7 +21,7 @@ Suppose that, after one similarity, there are number fields
 $K_1,\ldots,K_L\subset\mathbb R$ such that both coordinates of each
 point are algebraic integers in one of these fields. The absolute
 **logarithmic** height of each coordinate is at most $H$, where
-$H\ge 2$. For $s=3,4$ let $D_s$ be the maximum degree over $\mathbb Q$
+$H\ge 2$. For $s=2,3,4$ let $D_s$ be the maximum degree over $\mathbb Q$
 of the compositum of at most $s$ fields from this list. Put
 
 $$
@@ -71,9 +71,21 @@ compositum of the entire list need not be bounded.
 
 **Improvement for many fields.** Section 6 uses conjugate points to
 replace $L^2$ by $L$ in the global bound for $m_R$, at the cost of
-a larger field degree in the exponential. In the last example this
-extends the rainbow conclusion to $L\le n^{1/3-\eta}$ for fixed
-$0<\eta<1/3$. The pinned bound in the theorem stays unchanged.
+a larger field degree in the exponential. Section 7 allows the
+squared radius to change under conjugation. This gives our strongest
+bounds, involving only composita of two fields,
+
+$$
+ m_{X,R}\le L^2M_2,\qquad m_R\le nL M_2,\qquad
+ h_P\gg\frac{n^2}{L M_2}.
+$$
+
+Together with [the four-point conflict theorem](four-conflicts.md),
+these bounds give $\alpha(P)\gg_\varepsilon(n\log n)^{1/3}$ whenever
+$L M_2\le n^{1/3-\varepsilon}$. For example, with $H=O(\log n)$
+and $L\le n^{1/3-\eta}$ for fixed $0<\eta<1/3$, this holds even
+for individual field degrees $b=o(\sqrt{\log\log n})$, since
+$D_2\le b^2$ and we may take $\varepsilon=\eta/2$ for large $n$.
 
 ## 2. A uniform divisor estimate
 
@@ -90,7 +102,7 @@ conjugate pair. The formula is unchanged on passing to a larger
 field. It gives $h(z w)\le h(z)+h(w)$,
 $h(z+w)\le h(z)+h(w)+\log 2$ and $h(z^2)=2h(z)$ for algebraic
 integers. For the ideal facts below see
-[MIT 18.785, lectures 3 and 6](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/pages/lecture-notes/).
+[MIT 18.785, lectures 3, 4 and 6](https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/pages/lecture-notes/).
 
 **Lemma.** Let $T\ge2$ and $a\in\mathcal O_F\setminus\{0\}$ have
 $h(a)\le T$. There are at most
@@ -145,6 +157,40 @@ fit in the ball of radius $4DT+D\log(3/2)$ in $\mathbb R^D$ for
 the same norm. Comparing volumes bounds the number per class by
 $(1+4T/\log(3/2))^D$. The logarithm of the cost for units is
 $O(D\log(2T))$, absorbed by $O(DT/\log(2T))$. This proves the lemma.
+
+**Corollary for multipliers in a larger field.** Let $E/F$ be a
+finite extension, $D=[F:\mathbb Q]$ and $T\ge2$. Fix nonzero
+$r,s\in\mathcal O_E$ of height at most $T$. There are at most
+$\exp(O(DT/\log(2T)))$ values $\lambda\in F^\times$ such that
+$r\lambda,s/\lambda\in\mathcal O_E$ and
+$\lambda=\alpha/\beta$ for some $\alpha,\beta\in\mathcal O_E$
+of height at most $T$. The constant is independent of $E$.
+
+**Proof.** Write $e=[E:F]$, $U=N_{E/F}(r)$ and $V=N_{E/F}(s)$.
+Taking norms gives $U\lambda^e,V/\lambda^e\in\mathcal O_F$.
+For every prime ideal $\mathfrak p$ of $F$, the exponent of
+$\mathfrak p$ in the fractional ideal $(\lambda)$ therefore satisfies
+
+$$
+ -\left\lfloor v_{\mathfrak p}(U)/e\right\rfloor
+ \le v_{\mathfrak p}(\lambda)
+ \le\left\lfloor v_{\mathfrak p}(V)/e\right\rfloor.
+$$
+
+If $w_{\mathfrak p}$ is the difference of these endpoints, then
+
+$$
+ \sum_{\mathfrak p} w_{\mathfrak p}\log N\mathfrak p
+ \le e^{-1}\log|N_{E/\mathbb Q}(rs)|\le 2DT.
+$$
+
+The ideal count in the lemma, applied with $2T$, bounds
+$\prod_{\mathfrak p}(1+w_{\mathfrak p})$ by the asserted estimate.
+For two values giving the same ideal, their ratio
+$\lambda/\lambda_0=\alpha\beta_0/(\beta\alpha_0)$ is a unit of $F$.
+Its height, computed in $E$, is at most $4T$ by the negative-part
+bound in the proof of the lemma. The unit count in $F$ completes
+the proof.
 
 ## 3. Chord lengths
 
@@ -398,10 +444,156 @@ $O(n^{-8\varepsilon/5}+n^{-\varepsilon/2})$. The rest of the
 selection proof in §5 applies unchanged.
 
 For fields of bounded individual degree and $H=O(\log n)$,
-$M_*=n^{o(1)}$. This proves the improvement stated in §1, taking
-$\varepsilon=\eta/2$. The bounds depend on integral coordinates
-of controlled height and the indicated field degrees. They leave
-the general threshold open.
+$M_*=n^{o(1)}$. Thus $L\le n^{1/3-\eta}$ with fixed
+$0<\eta<1/3$ suffices for the rainbow conclusion, taking
+$\varepsilon=\eta/2$ for large $n$.
+
+## 7. Conjugation that can change the squared radius
+
+**Theorem.** Under the coordinate assumptions in §1, with a
+sufficiently large absolute constant $C$ in $M_2$, we have
+
+$$
+ m_{X,R}\le L^2M_2,\qquad m_R\le nL M_2,\qquad
+ h_P\gg\frac{n^2}{L M_2}.
+$$
+
+If $L M_2\le n^{1/3-\varepsilon}$ for some fixed
+$0<\varepsilon<1/3$, then $\alpha(P)\gg_\varepsilon(n\log n)^{1/3}$.
+
+**Proof.** Write $K_V$ for the assigned field of a point $V$.
+Call a vertex $X$ of $XYZ$ free if at least one of its coordinates
+lies outside $\mathbb Q(Y,Z)$. The field here need not contain
+$u=4R^2$. We first bound the number of triangles of a fixed
+realized radius $R$ with a specified free vertex $X$.
+
+Choose a single witness triangle for $R$ and write $u=A/B$ as in
+§3. For each triangle under consideration choose an automorphism
+$\sigma$ of $\overline{\mathbb Q}$ fixing $\mathbb Q(Y,Z,i)$ and
+moving both $X_+$ and $X_-$, as in §6 with $F=\mathbb Q(Y,Z)$.
+Primes denote images under $\sigma$. The circumcenter $O$ maps to
+$O'$, and the squared radius of $X'YZ$ in the algebraic formula is
+$A'/(4B')$. The centers can now have different squared distances
+from $Y$. We will use the common chord $YZ$ to compare the triangles.
+
+Use the same scale $\ell=2BB'$ in both triangles. For $V=X,Y,Z$ put
+
+$$
+ a_V=\ell(O_+-V_+),\quad b_V=\ell(O_--V_-),\qquad
+ \widetilde a_V=\ell(O'_+-V'_+),\quad
+ \widetilde b_V=\ell(O'_--V'_-).
+$$
+
+In particular $Y'=Y$ and $Z'=Z$. The products are
+
+$$
+ a_V b_V=q=AB(B')^2,\qquad
+ \widetilde a_V\widetilde b_V=\widetilde q=A'B'B^2.
+$$
+
+Both $q$ and $\widetilde q$ are nonzero algebraic integers.
+Within each triangle, all products $a_V b_W$ or
+$\widetilde a_V\widetilde b_W$ are algebraic integers by the
+quadratic in §6, since all differences of the $a$ coordinates
+and of the $b$ coordinates within that triangle are integral.
+
+The common chord gives
+
+$$
+ \frac{Y_+-Z_+}{Y_--Z_-}
+ =-\frac{a_Ya_Z}{q}
+ =-\frac{\widetilde a_Y\widetilde a_Z}{\widetilde q}.
+$$
+
+Set $C_Y=a_Y\widetilde b_Y$, $C_Z=a_Z\widetilde b_Z$. Their product
+is $q\widetilde q$ by this identity. Their difference is
+
+$$
+ C_Y-C_Z
+ =(\widetilde a_Y-\widetilde a_Z)\widetilde b_Y
+   +a_Z(b_Y-b_Z),
+$$
+
+because the differences on $YZ$ agree in the two triangles.
+The right side is integral by the product calculation in each triangle.
+Thus $C_Y,-C_Z$ are roots of a monic quadratic with algebraic
+integer coefficients, so both are integral. For all $V,W$ we obtain
+
+$$
+ q\widetilde q\, a_V\widetilde b_W
+ =(a_V b_Y)C_Y(\widetilde a_Y\widetilde b_W).
+$$
+
+This is integral, and interchanging the triangles gives integrality
+of $q\widetilde q\,\widetilde a_V b_W$ as well.
+
+Now put $D_\pm=\ell(X_\pm-X'_\pm)\ne0$. We have
+
+$$
+ D_-=(b_Y-b_X)-(\widetilde b_Y-\widetilde b_X),
+$$
+
+and the same formula for $D_+$ with $a$ in place of $b$. It follows
+that $q\widetilde q\,a_V D_-$ and $q\widetilde q\,b_V D_+$ are
+integral. For the direction
+
+$$
+ \lambda=\frac{Y_+-X_+}{Y_--X_-}
+ =-\frac{a_Xa_Y}{q},\qquad
+ \frac1\lambda=-\frac{b_Xb_Y}{q},
+$$
+
+we conclude that $r\lambda$ and $s/\lambda$ are integral, where
+
+$$
+ r=q(q\widetilde q)^2 D_-^2,\qquad
+ s=q(q\widetilde q)^2 D_+^2.
+$$
+
+Fix the field index of $Y$ and the images $X',A',B'$. With $X,A,B$
+already fixed, the multipliers $r,s$ are fixed nonzero algebraic
+integers of height $O(H)$ by §2 and invariance under embeddings.
+The direction $\lambda$ belongs to $K_X K_Y(i)$, of degree at most
+$2D_2$, and the numerator and denominator in its definition are
+algebraic integers of height $O(H)$. Apply the corollary in §2
+with this field as the base and with $r,s$ adjoined in the extension.
+There are at most $\exp(O(D_2 H/\log(2H)))$ directions.
+Each gives at most one $Y$ and then at most two $Z$ as in §6.
+
+The number of possible $X'$ is at most $D_2$. The pair $A',B'$
+has at most $D_3$ possible images by the witness construction,
+and $D_3\le D_2^2$. These factors are absorbed in the exponential.
+Summing over the field index of $Y$ gives at most
+$L\exp(O(D_2H/\log(2H)))$ triangles with specified free $X$.
+
+For the pinned bound, if $X$ is not free, both coordinates of $X$
+lie in $K_Y K_Z$. Fixing the two indices of $Y,Z$ puts the entire
+triangle in one field of degree at most $D_2$. Apply §3 with a
+witness from this class, and sum over at most $L^2$ index pairs.
+This proves the asserted bound for $m_{X,R}$.
+
+For the global bound, first sum the estimate for a free vertex over
+the $n$ choices of that vertex. In every remaining triangle $Z$
+has both coordinates in $K_X K_Y$. Fix $X$ and just the field index
+of $Y$, and again apply §3 in this single field with a witness
+from the class. Summing over the $nL$ choices proves the bound for
+$m_R$ after enlarging $C$. The estimate for $h_P$ follows by summing
+over radii.
+
+Finally put $J=L M_2$. Since $\sum_R m_R=\binom n3$ and
+$\sum_{X,R}m_{X,R}=3\binom n3$, the two bounds give
+
+$$
+ \sum_R m_R^2\ll n^4 J,\qquad
+ \sum_{X,R}m_{X,R}^2\ll n^3 L^2 M_2\le n^3 J^2.
+$$
+
+When $J\le n^{1/3-\varepsilon}$ the respective exponents are at
+most $13/3-\varepsilon$ and $11/3-2\varepsilon$.
+[Theorem 2 on four-point conflicts](four-conflicts.md) gives the
+rainbow conclusion. This last step avoids any condition on $D_4$.
+The result still requires algebraic integer coordinates of controlled
+height and leaves the general threshold open.
 
 **Disclosure.** OpenAI Codex (GPT-6) and its agents developed these
 arguments at Fahd Afwallah's request. They await external review.
