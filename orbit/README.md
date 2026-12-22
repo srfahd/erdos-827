@@ -57,6 +57,10 @@ binary digits. Here is a witness of size 24.
 Direct addition gives 300 distinct sums. The Python check uses tuples
 of seven integers and the C++ check reads the digits in base three.
 
+Any nontrivial equality of pair sums involves
+four distinct vertices. A common summand cancels, and $2x=y+z$ with
+binary coordinates forces $x=y=z$.
+
 The property is hereditary, so it suffices to exclude a 25-set.
 Split it by the seventh bit into two sections $S,B\subset Q_6$,
 interchanging them if needed to have $|S|=t\ge13$. The seventh coordinate
@@ -130,9 +134,7 @@ and the rooted count identity below. The test only decides whether to
 check the current size. A nonminimal set can still have children in the
 recursion.
 
-**Detecting collisions.** Any nontrivial equality of pair sums involves
-four distinct vertices. A common summand cancels, and $2x=y+z$ with
-binary coordinates forces $x=y=z$. Put $T(x)=\sum_{j=0}^5 x_j 3^j$.
+**Detecting collisions.** Put $T(x)=\sum_{j=0}^5 x_j 3^j$.
 The 729 possible sum vectors encode without carries. For a triple
 $x,y,z$ try each pivot, for example $w$ with
 $T(w)=T(y)+T(z)-T(x)$. This tests exactly the desired sum equality.

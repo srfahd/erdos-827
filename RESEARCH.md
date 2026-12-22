@@ -29,6 +29,14 @@ and the [prior finite audit](audit/unidades/finite.md). No priority claim.
   deficit of 1,560 rooted sets. A repeated mask, a non-Sidon mask and a
   truncated line were rejected. The work ran locally without GPU time.
 
+Independent internal AI reviews checked the original filters, the
+quartet lemma and implementation, the text and the coverage calculation.
+The last review also ran the uncapped producer and census with four
+threads. The reviewers' clarifications on mixed sums, early return,
+the input domain of the completion table and the attribution of the
+lower bound are incorporated. The finite argument has no outstanding
+internal objection. External assessment is still required.
+
 Next step is to request a separate reassessment of the finite claim
 only, keeping the previous chord results out of scope.
 
