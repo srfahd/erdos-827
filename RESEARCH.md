@@ -40,6 +40,29 @@ The [conjugation argument](number-field-angles.md) gives the same
 size for all conflicts under explicit integrality, field and
 height assumptions. Its §7 requires composita of just two fields.
 
+**Checks and scope.** Twelve agents worked in successive groups.
+Independent readers tried to refute the sweep and the many-radii
+reduction, the matching construction, the two-vertex test, the
+hyperbola count and the number-field estimates. They reported no
+remaining gap in these notes, assuming the cited inputs. The
+reviews checked applicability of the earlier incidence bounds.
+They did not certify their entire proof chains. We specified the
+absolute irreducibility and dyadic ranges in the sweep, qualified
+the obstruction as a failure of a uniform bound, and distinguished
+prescribed edges from additional coincidences. A symbolic check
+also corrected a missing factor $1+t^2$ in an initial expected
+determinant in the test. The proof already excluded that factor's
+zeros. See [the review guide](geometry-review.md) for reproduction.
+Only local CPU checks were needed.
+
+**Prior work.** A repeat GitHub search for circumradius submissions
+turned up the [hyperbola case for five points](https://github.com/google-deepmind/formal-conjectures/issues/9178)
+and [a proposal for 831](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7871)
+whose stated bounds concern the number of radii. Neither provides
+a general solution to 827. We checked the scope against the
+[earlier priority log](PRIOR-ART.md). The search is not a priority
+guarantee.
+
 **Next step.** For the convex case, take consecutive blocks and
 one diameter-based partition of the lifted points. Bound the number
 of radii with at least $n^{7/4-\delta}$ surviving triangles that
