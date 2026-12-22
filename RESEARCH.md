@@ -1,5 +1,75 @@
 # Research log · Erdős 827
 
+## 22 December 2026 · Four meetings and three layers
+
+**Current status.** The problem of determining $n_k$ is open.
+The new [general upper bound](four-threshold.md) proposed for
+review is $n_k\le k^{395/84+o(1)}$. This gives
+$\sum_R m_R^2\le n^{390/79+o(1)}$ and at least
+$n^{84/79-o(1)}$ distinct radii. The geometry awaits external review.
+
+**Comparison with earlier work.** The seven-point argument recorded
+below was initially compared only with [8nyeek](https://erdosproblemaday.com/submission/8nyeek).
+The [six-point estimate for problem 831](https://github.com/srfahd/erdos-831/blob/1092aba7b0c9fafb96713b3b02df88429e8da0be/incidence.md)
+was stronger. Its energy gain of $242/229$ would imply an upper
+exponent $1145/242$ in 827. The [external review](https://erdosproblemaday.com/submission/phr8fb)
+checked arithmetic and left its geometric proof unverified. It
+informed the counting method. The proof here starts anew from the
+[seven-point lemma](seven-meetings.md), then compares the transition
+between two nearby centers at [five](five-meetings.md) and
+[four](four-meetings.md) common points. The resulting threshold
+exponents [387/82](five-threshold.md) and [395/84](four-threshold.md)
+are both below $1145/242$.
+
+**What changed.** Discarding all meetings on one side of the change
+of scale loses too much. We retain growth forced by the first
+meetings. It bounds the range of Laurent exponents available on
+larger scales. The last step translates the second derivative
+coordinate before linearization to handle very close algebraic roots.
+Keeping the previous small-component incidence inequality at four
+marks would overspend the $n^3$ budget. We instead apply the new
+incidence bound also in dimensions five through seven, and use
+Bézout directly above richness $10\sqrt n$.
+
+**Direct use of the cube.** The [three-layer proof](orbit/three.md)
+uses $f(7)=24$ on every two layers. The exact maximum for the three
+layers is 31, giving $n_{32}\ge193$ and $n_{10m+2}\ge64m+1$ for
+$m\ge3$. The binary eight-cube upper bound is 41. We first excluded
+35, 34 and 33. At 32 the unpartitioned C++ search and all six workers
+finished with no witness. The logs are in [runs](orbit/runs/three/).
+At 31 worker 1 found a witness, so the redundant searches were stopped.
+Direct integer tests give 496 distinct sums, 4,495 different radii
+on the selected vertices and general position on all 192 points.
+
+**Review and reproduction.** Adversarial readers checked the
+five- and four-point reductions, including the derivative estimates,
+the cases of zero limiting forcing and the change of last coordinate.
+We specified the common center for the Laurent coefficients, supplied
+the convexity ratio and analytic continuation details, and clarified
+the new incidence range. Other readers checked the applications,
+the orbit argument and the 31-set independently, including a Heron
+formula test. These are internal checks by agents. The external
+**VERIFIED** for [ame9zv](https://erdosproblemaday.com/submission/ame9zv)
+covers only $f(7)=24$. The checks below and the earlier regression
+set were run locally. No RunPod resources were needed.
+
+```sh
+python3 -B experiments/four_threshold.py
+python3 -B experiments/five_threshold.py
+python3 -B orbit/three.py
+c++ -O3 -std=c++17 orbit/three.cpp -o /tmp/three
+/tmp/three 32
+```
+
+**What remains.** Neither the fixed-size layers nor the general
+covering restriction below closes the gap to the shell lower
+bound. Counting more derivatives while still paying one per
+comparison curve has an exponent floor of four by
+[four-threshold.md §3](four-threshold.md). A next test is to
+bound how many matched quadruples have even one admissible pivot
+at partition scale $D<n^{1/4}$, before counting incidences with
+additional pivots.
+
 ## 22 December 2026 · Seven meetings and a barrier for the cube method
 
 **Problem.** Determine $n_k$, the least size forcing a $k$-set with
@@ -121,7 +191,7 @@ on the same date reports **VERIFIED** for $f(7)=24$. The independent
 search starts from five-cube orbit lists. There is no discrepancy in
 the reported counts. Other claims in sxx72z are outside its scope.
 
-## Current status
+## Earlier status before the 22 December updates
 
 The unrestricted threshold in [Erdős 827](https://erdosproblemaday.com/problem/827)
 remains open. For natural logarithms, the [projection construction](projection.md)
