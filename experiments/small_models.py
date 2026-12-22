@@ -54,4 +54,3 @@ if __name__ == "__main__":
     limiting_polynomial((X**2-2)**2 + (Y**2-3)**2, X+Y, Z**4-10*Z**2+1)
     # Strict nonvanishing x != 0 selects x=1 from x(x-1)=0.
     limiting_polynomial((X*(X-1))**2 + (Y*X-1)**2, X+Y, Z-2)
-
