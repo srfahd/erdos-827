@@ -14,7 +14,7 @@ for all graphs.
 $m$. Give each regular graph of degree at most $D$ a list of at
 most $l$ nonzero real polynomials $H$ of degree at most $b$ in
 $m+2$ variables. Copies of the same graph with different lists
-are allowed. Put $N=2+|X|$. There exists a constant $C=C(D,b,m)$
+are allowed. Put $N=3+|X|$. There exists a constant $C=C(D,b,m)$
 with the following properties.
 
 * Per graph with its list one may remove at most

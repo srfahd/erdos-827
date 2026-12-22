@@ -235,7 +235,7 @@ $$
      A_p=1,\qquad M_j=(B_j/A_{j+1})^{1/(j+1)},\qquad
      A_j=M_j A_{j+1}= B_j/M_j^j \quad (2\le j<p).
 $$
-All $M_j\ge1$ and $1\le A_j\le B_j$ by descending induction
+For $2\le j<p$ we have $M_j\ge1$ and $1\le A_j\le B_j$ by descending induction
 since $B_j$ is nonincreasing and $B_{p-1}\ge1$ when used.
 We claim that given any subcollection of the remaining blocks,
 selecting $\ell_j$ of their marks in each and letting $U_j$
