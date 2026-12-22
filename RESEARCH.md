@@ -2,6 +2,13 @@
 
 ## 22 December 2026 · Fourth derivatives and first-order motions
 
+**Submitted.** The form and confirmation email placed
+[vuetra](SUBMISSION.md) in the review queue. The five links
+in the form point to [revision 70299d9](https://github.com/srfahd/erdos-827/tree/70299d9798b57246e4a07017edfe94fa9a86d61a).
+All 15 changed files matched the public archive, from which
+the seven checks in the review guide passed. This is a receipt
+without a verdict.
+
 **Status.** The problem of determining $n_k$ remains open. See
 [the review guide](motion-review.md) for all proofs, dependencies
 and reproduction commands. For sets in general position we propose

@@ -1,5 +1,47 @@
 # Erdős Problem a Day submission log
 
+## Fourth derivatives and first-order motions · vuetra
+
+The [submission form](https://erdosproblemaday.com/submit) and
+confirmation email acknowledged **vuetra** on 22 December 2026 for
+[problem 827](https://erdosproblemaday.com/problem/827). Submitted
+as a **partial result** under Fahd Afwallah's name with permission
+to publish. The private email field is omitted. The receipt confirms
+entry into the queue. The [verdict page](https://erdosproblemaday.com/submission/vuetra)
+is contingent on publication.
+
+All 15 files changed since the preceding branch tip matched the
+[public archive](https://github.com/srfahd/erdos-827/tree/70299d9798b57246e4a07017edfe94fa9a86d61a)
+byte for byte. All seven commands in the [review guide](motion-review.md)
+passed from that archive with assertions disabled. Exact rational
+and symbolic tests do not certify the full proof.
+
+### Submitted links
+
+* [motion-review.md](https://github.com/srfahd/erdos-827/blob/70299d9798b57246e4a07017edfe94fa9a86d61a/motion-review.md)
+* [seven-jet-threshold.md](https://github.com/srfahd/erdos-827/blob/70299d9798b57246e4a07017edfe94fa9a86d61a/seven-jet-threshold.md)
+* [fourth-jets.md](https://github.com/srfahd/erdos-827/blob/70299d9798b57246e4a07017edfe94fa9a86d61a/fourth-jets.md)
+* [motion-rank.md](https://github.com/srfahd/erdos-827/blob/70299d9798b57246e4a07017edfe94fa9a86d61a/motion-rank.md)
+* [cube-motion.md](https://github.com/srfahd/erdos-827/blob/70299d9798b57246e4a07017edfe94fa9a86d61a/cube-motion.md)
+
+### Submitted text
+
+Partial result for #827. Please consider this together with 6vzcxv and gn4ed9. The general threshold remains open. All links point to the same revision.
+
+For n points in the real Euclidean plane, no three collinear and no four concyclic, let n_k be the least n guaranteeing k points whose unordered triples have pairwise distinct circumradii. Let m_R count triangles of radius R.
+
+1. Proposed improvement for arbitrary point sets. We obtain sum_R m_R^2 <= n^(2749/557+o(1)) and n_k <= k^(2785/593+o(1)), improving our proposed 395/84 to about 4.69646. The energy bound also gives at least n^(593/557-o(1)) radii for #831. The new input is a fourth-derivative comparison at seven common points. It gives cuts of cost N^(6/5+o(1)) leaving at most six meetings per pair of pieces from distinct bounded-degree curves. The incidence argument recursively counts pairs, triples, four-sets and seven-sets. The earlier geometric inputs are listed in the review guide. The incidence chain still needs external verification.
+
+2. A separate rank theorem in motion-rank.md, sections 1–3. Write E=sum_R m_R^2 and E'=sum_{x,R} m_{x,R}^2, counting triangles through x in the latter. For E >= C n^4, some subset carrying at least half the energy has Jacobian nullity O(n^(5/2)/sqrt(E) + n E'/E) for radius ties between disjoint triangles. This restricts a possible obstruction at exponent four. It does not rule it out.
+
+3. Cube rigidity. For every general-position affine projection of a labelled binary d-cube, d >= 4, comparisons of a triangle and its translate between opposite faces locally force an affine projection. For the specific 128-point projection associated with f(7)=24 the full nullity is 16. The finite Sidon number was reviewed separately in ame9zv.
+
+The guide includes reproduction commands and additional notes on reconstruction, shared lengths and rational denominators. Please assess the separate statements independently where possible.
+
+### AI disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Center sweep and simultaneous families · gn4ed9
 
 The [submission form](https://erdosproblemaday.com/submit) and

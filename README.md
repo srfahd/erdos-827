@@ -8,7 +8,7 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
-**Fourth derivatives and motions · [Review guide and tests](motion-review.md) · 22 December 2026**
+**Fourth derivatives and motions · [vuetra](SUBMISSION.md) · [Review guide and tests](motion-review.md) · 22 December 2026**
 
 We propose $n_k\le k^{2785/593+o(1)}$ for arbitrary sets in general
 position. See [the calculation](seven-jet-threshold.md) and its
