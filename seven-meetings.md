@@ -450,6 +450,7 @@ on the two graphs throughout $I$. The powers must agree by
 the ratio $b/a$ being bounded away from one, and that agreement
 persists on the enlargements. The same individual sign tests apply.
 
+Compare all scales with the same ultrafilter fixed in §1.
 For each $z_0\in[a,b]$ normalize $h$ by
 $M(z_0)=\sup_{1\le t\le2}|h(z_0 t)|$, writing $h$ as a
 function of $z$. In the covered variable the normalized functions
@@ -752,9 +753,9 @@ the supremum estimate gives
 $|b_0|\sup_{J_x}|h|=O(\max_i |k_i(x)|)$.
 At the zero of $h$ the derivative terms then give
 $|k_1-k_2|=o(\max_i|k_i|)$. If the ratio is equivalent to one
-throughout, equality of the profiles implies common nonzero
-exponents and equivalent signed distances throughout. Indeed
-the endpoint ratios exclude a single variable exponent. At
+throughout, the profiles imply common nonzero exponents
+and centers at distance $o(L)$. Indeed the endpoint ratios
+exclude a single variable exponent. At
 two interior distances comparable to $L$ on both graphs,
 equivalence on the entire intervening interval identifies the
 powers and centers after rescaling by $L$. Equivalently, on the
