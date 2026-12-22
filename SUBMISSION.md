@@ -1,5 +1,44 @@
 # Erdős Problem a Day submission log
 
+## Curves and simultaneous agreements · amendment by email
+
+On 22 December 2026 the [form](https://erdosproblemaday.com/submit)
+rejected this amendment at its daily intake cap. It offered
+email review. With Fahd's permission we sent the same results
+by that route under his name and requested joint review with
+**hg6sqa**. The message is in Sent. There is no separate
+submission number or verdict for this amendment so far.
+
+The eight changed files at the [public commit](https://github.com/srfahd/erdos-827/tree/92b047cd084bea264a9e82133c50b508024c9fd1)
+matched the downloaded GitHub archive byte for byte. All four
+programs in the guide passed on the archive under Python 3.13
+and SymPy 1.14.0. The new program also passed with assertions
+disabled.
+
+### Sent from Fahd Afwallah's account
+
+**Erdős #827 — partial amendment to hg6sqa on algebraic curves and two pivots**
+
+Dear Patrick,
+
+The form reported that the daily intake cap had been reached. Please review this partial amendment together with my submission **hg6sqa** on Erdős #827.
+
+For n points on any real algebraic curve of fixed degree D, I obtain a rainbow subset of size n^(47/140-o(1)), reducing the threshold exponent for this class from 3 to 140/47. A harmonic incidence estimate improves the count for disjoint triangles. On a short convex or concave arc, directed chord angles rule out every tie along a common side.
+
+For bases on m such curves and pivots anywhere in the input, the total excess over C_D m^2 bases per ordered pivot pair and pair of different radii is O_D(n^2 m). The proof specializes one endpoint on an isotropic line and follows the second at infinity. For arbitrary point sets, reusing the endpoint partitions raises the selection exponent for two-pivot agreement from 8429/21780 to 152527/393615. This weaker property still allows equal radii on disjoint triangles. The full problem and the unrestricted fourth-power criterion remain open.
+
+* [Review guide and reproducible checks](https://github.com/srfahd/erdos-827/blob/92b047cd084bea264a9e82133c50b508024c9fd1/curve-pivots-review.md)
+* [Below the cubic threshold on algebraic curves](https://github.com/srfahd/erdos-827/blob/92b047cd084bea264a9e82133c50b508024c9fd1/curve-threshold.md)
+* [Two-pivot excess with arbitrary pivots](https://github.com/srfahd/erdos-827/blob/92b047cd084bea264a9e82133c50b508024c9fd1/exterior-tail.md)
+* [Two-pivot selection in general position](https://github.com/srfahd/erdos-827/blob/92b047cd084bea264a9e82133c50b508024c9fd1/two-pivot-refinement.md)
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
+You may publish the amendment, my name and the verdict on erdosproblemaday.com. Please keep my contact address private.
+
+Thank you,
+Fahd Afwallah
+
 ## Several pivots · hg6sqa
 
 On 22 December 2026 the [submission form](https://erdosproblemaday.com/submit)
