@@ -130,13 +130,21 @@ def conic_seed():
 
 
 def private_pairs():
-    g, h, U = F("1.08"), F(".0085"), F(".319")
-    cut, r = F(".0083"), F(".0082")
-    flags = F(2, 11) + 2*h-U + 3*(g-1)/2
+    g, h, U = F("1.08"), F(".024"), F(".28")
+    cut, r = F(".0238"), F(".0237")
+    d = F(".3176")
+    w = 4-4*d
+    A, B = F(280, 761), F(726, 761)
+    main = 1+3*d+A+B*w-35*d/2283
+    check(6-g-main == F(103, 1426875), "restricted energy")
+    check(4-19*d/3 > F(980, 503) and w < 8*(1-d/3), "motion range")
+    check(max(4+2*d, 1+3*d+max(F(7, 2)-2*d, w), 4+3*d-F(".033")) < 6-g,
+          "remaining energy terms")
+    flags = F(2, 11) + 2*h-U + 3*F(".033")/2
     light = F(5, 4)-g-U/2-h/4
-    check(flags == -F(1, 5500), "third-pivot flags")
-    check(light == F(".008375"), "light pairs")
-    check(r < cut < min(h, light) and h+g-1 < U and 2*r < U, "greedy choice")
+    check(flags == -F(3, 4400), "third-pivot flags")
+    check(light == F(".024"), "light pairs")
+    check(r < cut < min(h, light) and h+F(".033") < U and 2*r < U, "greedy choice")
     print("Light-pair and flag exponents", -light, flags)
 
 

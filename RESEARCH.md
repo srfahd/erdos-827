@@ -74,12 +74,54 @@ This tests a smaller improvement than exponent four. Repeat the
 argument above with the following parameters, allowing subpower
 losses from the dyadic range.
 $$
- u\ge n^{-0.08-o(1)},\qquad L\le u^2n^{1.08+o(1)},\qquad
- h=n^{0.0085}/u,\quad U=\lceil n^{0.319}u^{-3/2}\rceil .
+ u\ge n^{-0.08-o(1)},\qquad L\le u^2n^{1.08+o(1)}.
+$$
+
+Before choosing the cell size we can improve the estimate of
+$u$ to $u\ge n^{-0.033}$. Use [the harmonic threshold proof](harmonic-threshold.md)
+§§2–3 restricted to the dyadic class, with $d=0.3176$,
+$A_0=280/761$, $B_0=726/761$ and $W=n^{4-4d}$. Its energy satisfies
+$$
+ E_{\rm class}\lesssim n^{4+2d}+n^{1+3d}
+ \left(u n^3+n^{7/2-2d}+W+n^{A_0} W^{B_0} n^{-35d/2283}\right).
+$$
+Indeed, the position-wall losses cost the first term. In
+the squared groups shared endpoints cost $O(u n^3)$ as each
+selected triangle gives boundedly many. The ordinary comparison
+count before balancing the parameters is the last term in
+parentheses. The motion argument is unchanged with $S=n^{d/3}$
+since $4-19d/3>980/503$ and $4-4d<8(1-d/3)$ in the padding
+test. Overlapping intervals already fit this term by
+$B_0>35/2283$.
+
+Here are the changes to [proper factors, §§1,4](proper-factors.md).
+In the line case, after relabeling as in §1 there, the base
+$ab$ fixes $c$ up to three choices since $|b-c|=|b-a|$.
+Then $d'$ is the reflection of $b$ in $ac$ (writing $d'$
+for the last endpoint). Charge the selected triangle $xab$.
+For components with more than $10\sqrt n$ points, the sum of
+populations is $O(n)$ by §4, so there are $O(\sqrt n)$ distinct
+such components. At a counted incidence such a component contains
+a whole base $ab$ and the pivot $x$. For each component and base, §4 allows $O(1)$ partner
+bases. The number of selected $xab$ on the rich components,
+counted with repetitions, is $O(u n^3+n)$ since each pair
+of components shares only $O(1)$ triples by Bézout. The
+remaining terms of §4 give $O(n^{7/2-2d}+W)$. All these charges
+use the symmetry between the two bases in the selected class.
+
+In the resulting energy bound every exponent other than the one
+with $u$ is strictly less than $4.92$. The ordinary term has
+margin $103/1426875$. Since $4+3d=4.9528$ and
+$E_{\rm class}\ge n^{4.92-o(1)}$, the improved estimate on
+$u$ follows.
+
+Now put
+$$
+ h=n^{0.024}/u,\quad U=\lceil n^{0.28}u^{-3/2}\rceil .
 $$
 Keep the same pivot and radius deletion and restrict to $p\ge
-n^{0.0083}$. The small groups lose $o(un^3)$ incidences. In the
-last rank estimate $A/(un^3)\le n^{-0.008375+o(1)}$ for each
+n^{0.0238}$. The small groups lose $o(un^3)$ incidences. In the
+last rank estimate $A/(un^3)\le n^{-0.024+o(1)}$ for each
 range.
 
 For any pivot $x$ and base $e$ flag the incidence if there is
@@ -91,21 +133,21 @@ $O(nh^2)$ ordered triples of pivots in common cells. By the
 number of flags, divided by $un^3$, is at most
 $$
  \frac{n^{1+24/11+o(1)}h^2}{U u n^3}
- \le n^{2/11+0.017-0.319+o(1)}u^{-3/2}
- \le n^{-1/5500+o(1)}.
+ \le n^{2/11+0.048-0.28+o(1)}u^{-3/2}
+ \le n^{-3/4400+o(1)}.
 $$
-Here $2/11+0.017-0.319+0.12=-1/5500$.
+Here $2/11+0.048-0.28+0.0495=-3/4400$.
 
 By Markov, outside groups carrying $o(un^3)$ incidences, at
 most a tenth of the $p$ pivot choices are flagged and the
-light fraction among ordered choices is at most $n^{-0.0083}$.
+light fraction among ordered choices is at most $n^{-0.0238}$.
 Choose one unflagged pivot per available distinct radius. This
 retains at least $0.45p$ choices. Their graph of light pairs
-has at most $p^2 n^{-0.0083}$ edges. A graph with $V$ vertices
+has at most $p^2 n^{-0.0238}$ edges. A graph with $V$ vertices
 and $E$ edges has an independent set of size $V^2/(V+2E)$
 or more, by taking vertices preceding all their neighbors in
 a random order and applying Cauchy–Schwarz. Thus we can choose
-$r=\lfloor n^{0.0082}\rfloor$ representatives avoiding light
+$r=\lfloor n^{0.0237}\rfloor$ representatives avoiding light
 pairs. Each pair has at least $U/2$ bases agreeing with $e$
 at precisely that pair within the whole cell. Indeed the pair
 is heavy and its first incidence is unflagged.
