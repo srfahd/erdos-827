@@ -41,7 +41,8 @@ $$
 $$
 where $P_0$ is the same subset of at least half the points as
 in [the pivot tail bound](pivot-tail.md). These exponents are
-approximately $8.291971$ and $8.198819$. There is no estimate
+approximately $8.291971$ and $8.198819$. Section 7 improves
+the first to $8.237745$. There is no estimate
 below eight here for the transverse count. The unrestricted
 rainbow exponent remains unchanged.
 
@@ -319,7 +320,8 @@ by §4. As a family they have coefficient dimension
 at most eight with bounded degree. Indeed separate the exact
 degrees of the comparison and its factors. In projective
 coefficient spaces the multiplication equations over the eight
-anchor coordinates are of bounded complexity, with finite fibers
+anchor coordinates, restricted to nonzero denominators and
+nonzero comparisons, are of bounded complexity with finite fibers
 by unique factorization. The closures of their projections have
 the stated bounds by the dimension theorem and elimination in
 fixed dimension. This argument also covers irreducible
@@ -375,6 +377,74 @@ Multiplying the total costs for right triangles and (3) by
 $\max T_x$ proves (2). For $P_0$ use
 $\max_{x\in P_0}T_x\lesssim n^{q-1}$ from the pivot tail
 proof, even with bases allowed in the original set.
+
+## 7. A further saving for the full input
+
+One can improve the first estimate in (2) to
+$$
+      W_{\rm tan}(P)\lesssim n^{8+\tau-a(1-\theta)}
+           = n^{3717929504/451328553},\qquad \theta=3691/4329. \tag{4}
+$$
+This exponent is approximately $8.237745$. We give the
+argument separately to make explicit which multiplicities
+use the full input and which use restricted pivots.
+
+Let $X\subseteq P$ have $r$ points, $n^\theta\le r\le n$.
+The refined form of (3) is
+$$
+           \sum_{x\in X,R} C_{x,R}\lesssim
+                   n^{4+\tau}(r/n)^a.                         \tag{5}
+$$
+For small lines use the same estimate per list. Since there
+are $O(rn^2)$ entries and $m\le n$, the contribution is
+$\lesssim rn^{2+32/25}$, which suffices since $a<1$.
+For large lines use the same partition and matched quadruples
+as in §5. For ordinary sextics the incidence bound with $r$
+pivots is still in range, since $8\theta>68/25$ and
+$980/503<2$. The conjugate intersections costing $O(n^4)$
+fit because $\tau>a(1-\theta)$.
+
+For the other components let $p_\Gamma$ be the number of
+matched quadruples giving $\Gamma$, after the exclusions
+of §4. In a dyadic class with $A\le p_\Gamma<2A$ write $w$
+for the number of such components. By §5,
+$$
+       wA\ll n^2 B,\qquad wA^2\lesssim n^{2+\tau} B ,
+$$
+where $B\asymp n/K$. Indeed for $A\le n^\tau$ the second
+bound follows from the first. Otherwise $p_\Gamma=O(u)$
+where $u=|P\cap\Gamma|$, and the estimate on $\sum u^2$
+in §5 applies down to any fixed positive multiple of
+$n^\tau$. Use the full $P$ here even though we are now
+counting only incidences on $X$.
+
+Separate the components by degree as in §5. Apply harmonic
+incidence to these $w$ distinct curves against
+$X$, multiplying by $2A$. The linear curve term and the $j=1$
+term cost $O(n^2B)$ before the subpower loss, using $A=O(n)$.
+For $2\le j\le8$ put $\lambda_j=1/(jH_j)$, so that
+$1-2\lambda_j\ge0$. The corresponding term is bounded by
+$$
+ \begin{aligned}
+ r^{1/H_j} A w^{1-\lambda_j}
+ &= r^{1/H_j}(wA)^{1-2\lambda_j}(wA^2)^{\lambda_j}\\
+ &\lesssim (r/n)^a B^{1-\lambda_j}
+              n^{2+(j-2+\tau)\lambda_j}
+ \le (r/n)^a B n^{2+\tau}.
+ \end{aligned}
+$$
+We used $1/H_j\ge a$ and $j-2\le(jH_j-1)\tau$ as verified
+in §5. Multiply by $O(K^2)$ and sum to get (5).
+
+Order the pivots by decreasing $T_x$. The first
+$\lceil n^\theta\rceil$ cost $\lesssim n^{8+\tau-a(1-\theta)}$
+by (5) and $T_x\le n^4$. On any subsequent dyadic block of
+ranks $r/2$ to $r$, apply (5) to the first $r$ pivots.
+The [pivot tail estimate (6)](pivot-tail.md) bounds $T_x$
+in the block by $\lesssim n^4(r/n^\theta)^{a-1}$.
+Thus the cost relative to the first bound decays as
+$(r/n^\theta)^{2a-1}$ since $2a<1$. The right triangles in
+§6 cost $O(n^8)$ on the whole input, proving (4).
 
 The [arithmetic and finite checks](../experiments/gradient_lines.py)
 are separate from the proof. In particular they construct a

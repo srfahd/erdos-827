@@ -27,6 +27,18 @@ def exponents():
         if cap == 2 + tau:
             active.append(j)
     check(active == [6], "extremizer")
+    theta = F(3691, 4329)
+    check(2*a < 1 and tau > a*(1-theta), "restricted summation")
+    check(8*theta > F(68, 25), "restricted range")
+    H = F(1)
+    for j in range(2, 9):
+        H += F(1, j)
+        lam = 1/(j*H)
+        check(1/H >= a and 1-2*lam >= 0, "weight interpolation")
+        check((j-2+tau)*lam <= tau, "weighted moment")
+    full = 8+tau-a*(1-theta)
+    check(full == F(3717929504, 451328553), "new full exponent")
+    print("full after summing ranks", full)
     print("max line exponent", h, "tangent exponents", 8+tau, q+3+tau)
 
 
