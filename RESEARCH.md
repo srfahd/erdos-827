@@ -1,5 +1,31 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Joint recovery up to the curve exponent
+
+[Proof](notes/joint-sides.md). For any fixed $1/3<g<47/140$
+the same sampling principle leaves $O_g(\alpha^{1/g})$ exceptions.
+The extra certificate has three unknowns at the ends of two
+incident sides. Four tests give a finite list for one side, and
+three on the other side remove false projections. When the common
+endpoint is known the other endpoint is unique by a separate
+application of the two-level argument. Both auxiliary points
+are thus recovered in the same seven tests, with up to 28 inputs.
+The sample size is $O_g(\alpha(1+\log^+(n/\alpha^{1/g})))$.
+
+The original one-point variance bounds failed at large side
+multiplicities. Marking both incident sides and sampling witnesses
+of frequent radii in a second independent step avoids this loss.
+Two independent reviews checked the projection argument,
+the five-point incidence costs and the sampling. A further pass
+checked joint uniqueness and the restricted-class reduction.
+The energy loss on curves prevents taking $g=47/140$ here.
+
+This improves the exceptional set in a structural reduction only.
+The size of the reconstructed class is open. We are testing whether
+ordering the inputs can force a rainbow set, through a local
+degree condition for successive extensions. The form attempt
+recorded below predates this note.
+
 ## 23 December 2026 · Reduction with cubic exceptional set
 
 [Guide and checks](unique-review.md) · [Global reconstruction](notes/global-pivots.md) · [Two-pivot energy](notes/two-pivot-energy.md)
