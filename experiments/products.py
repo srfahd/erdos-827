@@ -1,4 +1,4 @@
-"""Exact checks for cosets.md and products.md. No assertion flags required."""
+"""Exact checks for cosets.md, products.md and sums.md. No assertion flags required."""
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations, product
@@ -98,4 +98,24 @@ for B in [set(range(1,12)), set(sorted(R)[:13]), {Q(1,r) for r in sorted(R)[::13
              if rank[c*b]-rank[a*b] <= 2*cutoff}
     require(len(good)*len(B) <= 2*len(short) <= 4*len(rank)*cutoff, "gap count")
     print("B, product size, good ratios, short witnesses:",
+          len(B),len(rank),len(good),len(short))
+
+# Difference of unsquared radii, and the common-zero fiber test.
+z, w, u, v, k, i1, i2 = symbols("z w u v k i1 i2")
+x1, x2 = (z+w)/2, (z-w)/(2*I)
+norm = (x1-u)**2+(x2-v)**2
+det = (x1-i1)*(v-i2)-(x2-i2)*(u-i1)
+equal(norm.subs(z,u+I*v), 0, "common isotropic zero")
+equal(det.subs(z,u+I*v), (w-u+I*v)*(v-i2-I*(u-i1))/2,
+      "intersection with a real line")
+equal((4*s*s+4*t*t-4*(s-t)**2)**2-4*(4*s*s)*(4*t*t),0,"radius difference")
+for B in [{0}, set(range(-4,7)), {-r for r in sorted(R)[::13]}]:
+    rank = {v:i for i,v in enumerate(sorted({a+b for a in R for b in B}))}
+    gaps = [(sum(rank[c+b]-rank[a+b] for b in B), a,c) for a,c in pairs]
+    cutoff = Q(2*sum(w for w,a,c in gaps),len(gaps)*len(B))
+    good = {a-c:(a,c) for w,a,c in gaps if w <= cutoff*len(B)}
+    short = {(a+b,c+b) for a,c in good.values() for b in B
+             if rank[c+b]-rank[a+b] <= 2*cutoff}
+    require(len(good)*len(B) <= 2*len(short) <= 4*len(rank)*cutoff,"sum gaps")
+    print("B, sum size, good differences, short witnesses:",
           len(B),len(rank),len(good),len(short))
