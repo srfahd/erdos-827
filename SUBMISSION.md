@@ -1,5 +1,46 @@
 # Erdős Problem a Day submission log
 
+## Radius expansion and the three-pivot package · xu9kjq
+
+On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
+accepted a **partial result** on #827 under Fahd Afwallah's
+name with consent to publish. The receipt and confirmation
+email both gave **xu9kjq**. It is in the review queue. The site
+named [this URL](https://erdosproblemaday.com/submission/xu9kjq)
+for a future public page if published. No verdict yet.
+
+This submission includes the three-pivot work that reached
+the intake cap on 22 December. No separate email was sent
+for that work. The earlier email on curves is distinct.
+All 23 files changed from `183f940` through the
+[public commit](https://github.com/srfahd/erdos-827/tree/f5dc4ca2d37d45ea913ab0575935060595d3538c)
+matched the downloaded GitHub archive. All six programs in the
+guide passed on that copy under Python 3.13 and SymPy 1.14.0
+with `python -B -O`.
+
+### Links entered in the form
+
+* [Review guide and checks](https://github.com/srfahd/erdos-827/blob/f5dc4ca2d37d45ea913ab0575935060595d3538c/expansion-review.md)
+* [Products](https://github.com/srfahd/erdos-827/blob/f5dc4ca2d37d45ea913ab0575935060595d3538c/products.md)
+* [Sums](https://github.com/srfahd/erdos-827/blob/f5dc4ca2d37d45ea913ab0575935060595d3538c/sums.md)
+* [Multiplicative groups](https://github.com/srfahd/erdos-827/blob/f5dc4ca2d37d45ea913ab0575935060595d3538c/cosets.md)
+* [Three-pivot package](https://github.com/srfahd/erdos-827/blob/f5dc4ca2d37d45ea913ab0575935060595d3538c/triples-review.md)
+* [Grid coloring](https://github.com/srfahd/erdos-827/blob/f5dc4ca2d37d45ea913ab0575935060595d3538c/notes/grid-colors.md)
+
+### Text entered in the form
+
+Partial results for #827. Please review these together with ubny7t and hg6sqa. This includes the three-pivot note that reached the intake cap on 22 December and received no ID.
+
+Let A be a finite list capturing u n^3 triangles with a marked pivot. For any nonempty finite positive B we prove that both |AB|^2/|B| and |A+B|^2/|B| are at least n^(23/18-o(1)) u^(53/18). We count ratios or differences at two pivots and average gaps over all multipliers or translates. The two geometric arguments use published partition and incidence theorems.
+
+Independently, a multiplicative coset of rank r, even one chosen separately per base, captures at most exp(O(1+r)) n^(8/3) records. The key is a unit-equation argument at three disjoint bases. This gives a conditional threshold k^(15/4+o(1)) when the heavy radii admit a subpower cover of subpower multiplicative doubling. We have no such cover for general point sets.
+
+The guide includes the joint three-pivot tail, angular estimates and an abstract coloring that limits the partition argument. The coloring gives no planar lower bound. The general threshold remains open.
+
+### Disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Three-pivot signatures and the block model · form at capacity
 
 On 22 December 2026 the [form](https://erdosproblemaday.com/submit)

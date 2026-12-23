@@ -2,6 +2,13 @@
 
 ## 23 December 2026 · Adding and multiplying the radii
 
+**Submission.** The form and the confirmation email gave
+the same receipt [xu9kjq](SUBMISSION.md). The submission
+included the three-pivot package previously blocked by the
+daily cap. No duplicate email was needed. All 23 files
+changed since the earlier four- and five-list package matched
+the public archive, and all six scripts passed there.
+
 **Status.** [New proofs, scope and checks](expansion-review.md).
 The [catalogue](https://erdosproblemaday.com/problem/827) still
 lists the full question as open. We did not find an answer by
