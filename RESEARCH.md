@@ -9,6 +9,16 @@
 and ran the three checks on that copy. The form reached its
 daily intake cap. See [the record](SUBMISSION.md) for status.
 
+**Additional exact example.** [Three tests](experiments/three_tests.py)
+uses 15 rational inputs in three disjoint groups to recover the
+origin uniquely. It checks all triples and quadruples of the 16
+points for general position. Each equation factors into two
+circles. For each of the eight choices of circles the two linear
+differences are independent, and only the origin passes the
+remaining quadratic. This is a finite illustration of the first
+certificate type. Run `python3 -B -O experiments/three_tests.py`.
+This additional example postdates the archived form attempt.
+
 **Result.** For $P$ of size $n$ and rainbow number $\alpha$ we
 can reconstruct all but $O(\alpha^3)$ points from one sample of
 size $O(\alpha(1+\log^+(n/\alpha^3)))$. Each recovered point is
