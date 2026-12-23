@@ -1,5 +1,87 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · A geometric obstruction to counting outputs
+
+[Construction](notes/many-outputs.md) · [Exact Jacobian](experiments/many_outputs.py)
+
+We tried to bound the number of skipped points using the short
+lists alone. In general position $\Omega(s^4)$ points can be
+generated from $s$ retained points, using six inputs per output
+and two genuine radius comparisons. With eight inputs the count
+can reach $\Omega(s^{16/3})$. Each of its own inputs is essential
+to make an output algebraic over the remaining anchors.
+Two adversarial reviews checked the private input argument, the
+selection of supports, the transverse example and the scope.
+An independent symbolic computation confirmed $45660/96679$.
+
+**Blocker and next test.** Counting such outputs cannot give a
+subquartic bound. The construction imposes no small rainbow
+number among the outputs. A useful next test would force a large
+rainbow set among outputs with *many different* six-input
+representations, or prove that a configuration with no such
+rainbow set has too few representations. In the example, removing
+any one of the six specified anchors makes the output
+transcendental over the rest, so even a second representation
+missing one would fail. For general inputs, the one-pass bound
+alone gives no guarantee of a second representation. The
+[separate exploratory model](audit/disjoint-sums-draft.md) uses
+abstract colors with two additive coordinates. That draft is
+unreviewed and excluded from all claims about radii.
+
+The results above and below on two colors and joint sides postdate
+the form attempt recorded under the cubic exceptional set. They
+are public research notes with internal checks only.
+
+## 23 December 2026 · Sharp thresholds for two colors
+
+[Two colors](notes/online.md) · [Short lists](notes/fewer-anchors.md)
+· [Reproducible examples](experiments/online.py)
+
+**Status.** The problem of determining $n_k$ for unrestricted sets
+is open. We can now guarantee two rainbow classes by three local
+degree conditions in any chosen order. The degree of each new point
+over any at most eight predecessors must exceed 28, over any nine
+must exceed 16, and over any ten must exceed eight. Each threshold
+is separately necessary for the universal two-color conclusion.
+This holds even comparing adversarial lists of two colors in the
+upper bound with ordinary offline two-colorability in the examples.
+It does not assert that every colorable configuration needs these
+degrees.
+
+**How we got there.** The first intersection count gave 36.
+Removing the two circular points at infinity gives 28. A common
+component seemed to prevent recovery. Substituting anchors from
+one comparison into another recovers a different, earlier point.
+For sharpness a transverse example alone only forces a bad partial
+coloring. Four-point blocks and sparse hypergraphs with no short
+cycles force failure for every coloring. To keep the extension
+degree in the presence of earlier intersections, free two private
+anchors per relevant earlier edge.
+
+Two adversarial reviews checked the 384-line version and the code.
+A separate exact check via Sylvester determinants, interpolation
+and Sturm sequences reproduced the triples of degrees, gcd degrees
+and real counts $(28,0,14),(16,0,8),(8,0,6)$. We added the
+midpoint specialization to make the nonzero-polynomial test
+explicit. Two further checks covered the shorter tests and their
+selection probabilities. The substitution proof replaces the
+original orbit count of 12 by four in the six-anchor case.
+
+**Unconditional output.** A single pass in any order retains at
+most $2\alpha$ points with ten slots per list, or
+$O(\alpha^{5/4}),O(\alpha^{5/3}),O(\alpha^{5/2})$ with nine,
+eight or six slots respectively. Every skipped point is on a list
+of at most 28 candidates using only earlier retained inputs, with
+no exceptions. This follows by skipping just the finite geometric
+witnesses used in the proofs. No oracle for field degrees is needed.
+
+**Prior work checked.** The [catalog](https://www.erdosproblemaday.com/problem/827)
+and [archive](https://aixiv.online/problems/erdos-827) still track
+the unrestricted problem as open. The follow-up GitHub search
+included the [five-point result](https://github.com/dennisjtaylor/erdos827-n5-le-56/commit/7f4e3fe354e464f6d87b1cc5d63ba635655934b0)
+and the [axiom-based entry](https://github.com/rjwalters/lean-genius/commit/a8995f604abe5b51db765a8f7992b25386829ea0).
+Neither claims the general estimate needed here.
+
 ## 23 December 2026 · Joint recovery up to the curve exponent
 
 [Proof](notes/joint-sides.md). For any fixed $1/3<g<47/140$
