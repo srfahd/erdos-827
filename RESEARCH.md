@@ -1,5 +1,55 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Twelve points and one pivot
+
+[Proof](notes/twelve.md) · [Guide](online-review.md) · [Release record](SUBMISSION.md)
+
+**Where the reduction stops.** Let $W$ count ordered lists of six
+disjoint bases grouped in triples as in the proof. At one common
+input pivot the three radii in each group agree, the two values
+differ and all six pair comparisons are distinct absolutely
+irreducible sextics smooth at that pivot. The pivot itself does
+not contribute a multiplicity to $W$. We obtain
+$$
+          E'\ll n^{7/2}+n^{7/4}W^{1/4}
+$$
+for the sum of squared radius counts pinned at each vertex.
+A uniform $W=O(n^{8-\delta})$ for $0<\delta\le1$ would imply
+$n_k=O(k^{20/(5+\delta)})$. The existing pinned estimate gives
+only exponent $5+34350/8747=8.9270607\ldots$ for this count.
+The gap is in an exponent, so it cannot be closed by improving
+the number of possible pivots by a constant factor.
+
+**Failed approach and progress.** Direct use of proper factors
+left a term $n^4$ in the pinned energy. On real incidences,
+irreducible real factors splitting over the complex numbers
+force singularities. The directions of the gradients, including
+a separate count at diameters, reduce all singular incidences
+to $O(n^3)$. Selecting triples and then pairing them gives the
+bound above. Two adversarial checks verified the counting,
+the exclusions and the probabilistic step. The two common
+endpoints further reduce the candidate count from 28 to 20.
+
+**Next step.** The factor $n^5 E'$ in the upper bound for $W$
+comes from maximizing both the number of triples at a pivot
+and the number of choices of a third base. Replace one of
+these maxima by a distributional bound. For fixed two bases
+of the first triple, restrict the pivot to their smooth sextic
+and count the possible second triples there, separating those
+whose comparison curves share a tangent. Bounding each pair
+of curves by Bézout already loses the required power. The
+combinatorial estimate in §3 uses no restriction on tangencies.
+There is no general solution at present.
+
+**Checks and delivery.** The 28 files changed since a56212f at
+[4788a69](https://github.com/srfahd/erdos-827/tree/4788a692423ddeec49a5db3dbc671b7d759b7c58)
+matched a fresh download. All six exact programs passed on that
+copy using Python 3.13, SymPy 1.14.0 and disabled assertions.
+The twelve-point argument was added afterward. No RunPod
+compute was used in this round. The form reached its daily cap
+on the prior attempted amendment. This later supplement is
+public on GitHub and has no separate receipt.
+
 ## 23 December 2026 · Internal recovery on half the input
 
 [Guide](online-review.md) · [Proof](notes/repeated-recovery.md)

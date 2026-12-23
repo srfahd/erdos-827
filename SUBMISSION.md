@@ -1,5 +1,41 @@
 # Erdős Problem a Day submission log
 
+## Sharp thresholds for two colors · public supplement, not submitted
+
+The [review guide](online-review.md) and its proofs and checks
+postdate the attempt below. No new receipt or outside review
+is claimed. The form reported its daily cap. The following text
+is prepared for the same research thread.
+
+### Proposed partial result for joint review with xvnepu
+
+Fahd Afwallah · Erdős 827 · Partial progress
+
+I give sharp sufficient local field degree tests for partitioning a
+configuration into two rainbow classes. In any fixed order the
+degree of the two coordinates of each arriving point over any
+at most eight earlier points must exceed 28, over nine it must
+exceed 16 and over ten it must exceed 8. This suffices even for
+arbitrary lists of two colors at each arrival. Weakening any one
+strict inequality at size 8, 9 or 10 to allow equality can make
+even an ordinary two-coloring impossible. The proof combines
+intersection counts, the geometry of shared components,
+parametrizations of the generic fibers and a sparse hypergraph.
+The three computations of intersection degree use exact arithmetic.
+
+For arbitrary inputs with $\alpha\le n^{1/4+o(1)}$, at least
+half the vertices can be kept so that each has at least
+$n^{3/8-o(1)}$ pairwise disjoint sets of up to six other retained
+points giving bounded lists that contain it. One such list per
+point alone permits quartically many outputs in genuine general
+position. We give a further reduction to two disjoint sets of
+six inputs at the same pivot. The unrestricted threshold is open.
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched
+for related work, wrote the programs, ran exact checks and performed
+adversarial reviews under Fahd Afwallah's direction. No independent
+human verification is claimed.
+
 ## Unique recovery and a cubic exceptional set · attempted amendment to xvnepu
 
 On 23 December 2026 the [form](https://erdosproblemaday.com/submit)

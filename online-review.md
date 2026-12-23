@@ -53,6 +53,14 @@ for two colors. The unrestricted $n_k$ is still open.
    the task of counting how many outputs can also act as inputs
    in these repeated comparisons.
 
+5. [Two disjoint six-input recoveries](notes/twelve.md). This
+   isolates a sufficient counting estimate. Write $W$ for the
+   number of ordered configurations of twelve points specified
+   there. We bound the pinned energy by
+   $O(n^{7/2}+n^{7/4}W^{1/4})$. A uniform saving below $n^8$
+   for $W$ is missing. The existing estimates here only give
+   $W\le n^{8.927061+o(1)}$.
+
 A [separate extension on two incident sides](notes/joint-sides.md)
 recovers all but $O_\epsilon(\alpha^{140/47+\epsilon})$ points,
 for small fixed $\epsilon>0$, from one sample of size
