@@ -1,5 +1,41 @@
 # Erdős Problem a Day submission log
 
+## Six anchors and a degree-18 example · form at capacity
+
+On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
+reported the daily intake cap after submission of this partial
+result. It assigned no new ID. We requested publication under
+Fahd Afwallah's name and joint review with **xvnepu**.
+
+The public archive at [c52a442](https://github.com/srfahd/erdos-827/tree/c52a44274634fff4fb913202b5bd4b2c32c36703)
+matched the local copies of all 11 files changed since 5930a6d.
+All four checks in the [guide](six-anchor-review.md) ran successfully
+from that archive with Python 3.13, SymPy 1.14.0 and optimization
+enabled. The earlier [verified review of the seven-cube](https://erdosproblemaday.com/submission/ame9zv)
+covers only the exact value $f(7)=24$.
+
+### Links entered in the form
+
+- [Guide](https://github.com/srfahd/erdos-827/blob/c52a44274634fff4fb913202b5bd4b2c32c36703/six-anchor-review.md)
+- [Six earlier anchors](https://github.com/srfahd/erdos-827/blob/c52a44274634fff4fb913202b5bd4b2c32c36703/notes/six-anchors.md)
+- [Modular and integer checks](https://github.com/srfahd/erdos-827/blob/c52a44274634fff4fb913202b5bd4b2c32c36703/experiments/six_anchors.py)
+- [Two transverse equalities](https://github.com/srfahd/erdos-827/blob/c52a44274634fff4fb913202b5bd4b2c32c36703/notes/linked-pairs.md)
+- [Gradient lines](https://github.com/srfahd/erdos-827/blob/c52a44274634fff4fb913202b5bd4b2c32c36703/notes/gradient-lines.md)
+
+### Text entered in the form
+
+Partial result for #827. Please review together with xvnepu. The unrestricted threshold is open.
+
+In some ordering of n points in general position, suppose the two coordinates of each point have joint degree greater than 18 over the field of every set of at most six earlier points. I obtain O(n^4) for the sum of squared radius multiplicities and a rainbow subset of size Omega(n^(2/5)). For arbitrary inputs a single pass keeps O(alpha^(5/2)) points and recovers each skipped point on a list of at most 18 candidates from at most six earlier retained points, where alpha is the maximum rainbow size.
+
+Two radius comparisons with opposite anchors a,c in common have at most 18 residual intersections in the coprime sextic case. An exact example with integer anchors attains field degree 18 at a transverse real intersection. This establishes sharpness for the intersection step only. The first three links give the guide, main proof and verifier.
+
+A separate reduction for unrestricted sets counts six anchors with two transverse equalities R(xab)=R(xcd) and R(xah)=R(xci) at a common input point x. The remaining estimate below the power 9/2 is open. The guide links the full conditions and dependencies.
+
+### Disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Sharp thresholds for two colors · public supplement, not submitted
 
 The [review guide](online-review.md) and its proofs and checks

@@ -74,6 +74,11 @@ the literature and GitHub, including [Ye and Tao](https://github.com/yeezy888/er
 [Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-827-distinct-circumradii),
 did not identify a proof of the general threshold.
 
+**Public archive.** At [c52a442](https://github.com/srfahd/erdos-827/tree/c52a44274634fff4fb913202b5bd4b2c32c36703)
+all eleven changed files matched the public archive and all
+four programs passed from that copy. The form reached its daily
+intake cap, with no new receipt. See [the record](SUBMISSION.md).
+
 **Next experiment.** In §5 of the two-equality reduction take
 $B=\lfloor n^{1/8}\rfloor$. Split the first free endpoint $b$
 in each cell into $B$ consecutive ranges by $R(xab)$. Treat
