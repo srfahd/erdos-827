@@ -1,5 +1,92 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Adding and multiplying the radii
+
+**Status.** [New proofs, scope and checks](expansion-review.md).
+The [catalogue](https://erdosproblemaday.com/problem/827) still
+lists the full question as open. We did not find an answer by
+checking for products, multiplicative rank and circumradii on the
+web and GitHub. One related use of a unit equation in geometry is
+[Schwartz on directions of unit edges](https://arxiv.org/abs/1211.4948).
+A prior [internal audit](audit/energia-anclada.md) applied such
+equations to parameters of a rectangular hyperbola. Here the
+restriction is directly on radii in an arbitrary point set.
+We make no claim of established priority. No new external
+verdict was visible. All computations ran locally without RunPod.
+
+**From angles to radii.** For a fixed $x,y$, put every other
+point in the plane of the two slopes at $x,y$. The ratio of
+squared radii becomes a ratio of squared sines. For $L$ prescribed
+ratios other than 1 this gives at most
+$n^{15/11+o(1)}L^{9/11}$ bases by
+[Sharir–Zahl](https://arxiv.org/pdf/1604.07877#page=5).
+[Products](products.md) averages the gaps between consecutive
+nearby records after scaling by each multiplier in an auxiliary
+list. It forces $|AB|^2/|B|\gtrsim n^{23/18}u^{53/18}$
+if list $A$ accounts for $u n^3$ records.
+[Sums](sums.md) proves the same inequality for $A+B$ by
+specializing the variable endpoint at a common complex zero.
+That specialization fails for the ratio equation, which
+vanishes at $(0,0)$, hence the separate irreducibility check.
+
+**A route for sparse classes.** Trying to constrain a dense list
+by equations between four bases suggested using multiplicative
+rank. Three disjoint bases suffice. Their three rational radius
+functions are algebraically dependent. On any residual curve
+where none is constant, two must be multiplicatively independent.
+For a common parameter with integral powers, change its sign
+of exponent to obtain either three zeros or two poles and a
+zero. Both are impossible even at infinity.
+[Unit equations](https://arxiv.org/pdf/math/0409604#page=2)
+and [weak PFR](https://arxiv.org/pdf/2311.05762#page=2)
+give the [cover criterion](cosets.md). The cost of the five-point
+conflicts under sampling initially exceeded the budget by $1/15$
+with the elementary bound. The previous harmonic theorem
+saves $823/131205$ beyond the required exponent. The
+conditional threshold is $k^{15/4+o(1)}$ for subpower
+multiplicative doubling on the heavy classes. The general
+exponent in this project remains $8747/1877$.
+
+**Other routes and objections.** A new
+[abstract coloring](notes/grid-colors.md) answers the previous
+partition question negatively at the level of counting alone.
+It works even for all subfamilies with agreement summed over all
+pivots. It need not obey the same incidence estimates for varying
+subsets of pivots. A simultaneous anisotropic cut of motion
+histories also stalled, since the wall tested at a child depends
+on its parent. [Vector collisions](notes/rotated.md) cost
+$n^{18/5+o(1)}$ with arbitrary rotations per base. We also
+control [relative phases](notes/relative-phase.md) and
+[three lists of vectors](notes/vector-lists.md). Symbolic
+calculation corrected a derivative at infinity in the last
+proof. For lengths alone, two ratios at three fixed pivots
+leave two degrees of freedom in the base, so the first endpoint
+need not lie on a curve. Four pivots cost three ratios,
+giving only a $2/3$ exponent in the corresponding simple
+count, below $7/9$. Independent AI adversarial reviews checked
+these results, including the probability estimates for the grid
+model, both geometric tests for the sum and product proofs, the
+bounded-degree constants in the unit equation, and the sample
+sizes. No outstanding issue from these checks is known.
+External review is still needed.
+
+**Next experiment.** Work with the actual dyadic class, then
+the graph on its values of pairs witnessed on a common base at
+two nearby pivots. A doubled list of unrestricted values cannot
+model that graph. For instance adding one generic pivot creates
+quadratically many new radii multiplicatively independent modulo
+the old ones, since the functions of this pivot have separate
+line poles. Avoid countably many proper algebraic equations.
+Padding an arbitrary list with this many independent values
+makes its quotient set large without any useful change in
+density. Test instead whether dyadic multiplicities and the
+actual base labels exclude many distinct differences **and**
+ratios on a sparse graph of consecutive ranks. In particular
+one wants to charge a pair with a ratio unique on the graph
+to a smaller family than all curves for that ratio. A common
+gap in the sorted list by itself does not identify a common
+difference or ratio.
+
 ## 22 December 2026 · Joint three-pivot tail and the limits of counting agreements
 
 **Status.** The [new proofs and checks](triples-review.md) are

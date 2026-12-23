@@ -8,6 +8,17 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Sums, products and low multiplicative rank · [Review guide](expansion-review.md) · 23 December 2026**
+
+If $A$ is the set of realized circumradii, each of $A+A,A-A,AA,A/A$
+has size at least $n^{23/36-o(1)}|A|^{1/2}$ by the
+[product](products.md) and [sum](sums.md) arguments.
+A [separate bound](cosets.md) for lists of low multiplicative
+rank gives a conditional threshold exponent $15/4$.
+The [new grid coloring](notes/grid-colors.md) limits what can
+be obtained from the comparison counts alone. The sharp
+threshold remains open.
+
 **Three-pivot multiplicities · [Review guide and checks](triples-review.md) · 22 December 2026**
 
 On any input one can keep $\gg_\epsilon n^{125/149-\epsilon}$
