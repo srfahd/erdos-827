@@ -1,5 +1,63 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Reduction with cubic exceptional set
+
+[Guide and checks](unique-review.md) · [Global reconstruction](notes/global-pivots.md) · [Two-pivot energy](notes/two-pivot-energy.md)
+
+**Result.** For $P$ of size $n$ and rainbow number $\alpha$ we
+can reconstruct all but $O(\alpha^3)$ points from one sample of
+size $O(\alpha(1+\log^+(n/\alpha^3)))$. Each recovered point is
+the unique complex solution of three comparisons with at most
+15 distinct inputs. On any $n>C\alpha^3$ points, a sample of
+$O(\alpha)$ points suffices for at least $n/8$ recoveries.
+Consequently an upper bound $O(k^3)$ in the class reconstructed
+from $O(k)$ sample points would suffice for the general upper
+bound $O(k^3)$. This implication leaves the sharp threshold open.
+
+**Path.** We removed the concentration term in the two-pivot
+estimate by separating supports and treating mixed pairs using
+a fixed exceptional polynomial. For arbitrary sets in general
+position the squared norm for two pivots is $O(n^{8/3})$,
+whereas for one real pivot and two bounded-degree eligible
+curves it is $O_D((mn)^{5/4})$ for populations $m,n$.
+The opposite points on a rectangular hyperbola show why a
+change at just one pivot can preserve all entries. A list
+estimate still limits the number of records that also agree
+with an unchanged pivot to $O(n^{19/7})$.
+
+**What did not work.** Using only rich pairs of pivots gave
+$O(\alpha^{35/9})$ exceptions. Removing triangles on rich
+hyperbolas brought this to $O(\alpha^{15/4})$. Treating
+heavy vertices on the diagonal, choosing light vertices one
+at a time and using their own current energy instead gives
+the cubic exception count. The smallest margins in the
+hyperbola and false-location arguments are $1/60$ and $1/24$.
+A uniform second-moment bound for two pivots alone cannot
+give the needed tail on nearby pairs in [the rank test](paired-pivots.md).
+
+**Review.** Independent adversarial passes checked the choices
+of complex pivots, signs and lengths, the resultant and
+partition, the selected incidence count, the two types of
+tests, all exponent margins and the reduction. We made the
+common-radius condition in the diagonal tests explicit.
+The remaining open step is to bound the number of reconstructed
+points with no rainbow $k$-subset. Next, order their certificates
+by the intersections of their input sets. Count repeated
+two-point inputs using the fixed-pivot estimate, and check
+whether large disjoint subfamilies can force a rainbow set.
+We have no proof of such an implication. The method would have
+to use the geometry of the comparisons since mere membership
+in a common coordinate field does not restrict rational inputs.
+
+**References checked.** [Statement](https://erdosproblemaday.com/problem/827),
+[popular curves](https://arxiv.org/pdf/1504.05012#page=8),
+[four variables](https://arxiv.org/pdf/1607.03600#page=2),
+[proximity](https://arxiv.org/pdf/2211.13294#page=5).
+A new GitHub pass included [Ye and Tao](https://github.com/yeezy888/erdos827-lean),
+[janm67](https://github.com/janm67/erdos-827-lean) and
+[Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-827-distinct-circumradii).
+We did not identify a solution to the unrestricted threshold.
+
 ## 23 December 2026 · Shared choices in the reconstruction
 
 **Progress.** [At most two unordered base pairs](notes/two-bases.md)

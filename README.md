@@ -8,6 +8,19 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Unique recovery · [Review guide and checks](unique-review.md) · 23 December 2026**
+
+If $n>C\alpha^3$, [three comparisons per point](notes/global-pivots.md)
+recover at least $n/8$ points from one sample of size $O(\alpha)$.
+This reduces a cubic upper bound to the class of sets recovered
+from $O(k)$ sample points. The bound on that class is open.
+[Two fixed pivots](notes/two-pivot-energy.md) give at least
+$\Omega(n^{4/3})$ distinct pairs of radii on any input in general
+position. In the reverse direction, away from a cover by two
+plane equations and with unequal nonzero lengths, at most
+[two pairs of unordered bases](notes/two-bases.md) are possible.
+The latter bound is sharp.
+
 **Finite recovery in both directions · [Review guide](fiber-review.md) · 23 December 2026**
 
 If $\alpha\le n^{1/4+1/10000}$, [almost every equal-radius
