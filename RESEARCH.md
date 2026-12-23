@@ -2,6 +2,13 @@
 
 ## 23 December 2026 · A power saving below one eighth
 
+**Release.** The [form and confirmation email](SUBMISSION.md)
+both gave **zx9z83** for the partial supplement. All 13 changed
+files matched the public [archive](https://github.com/srfahd/erdos-827/tree/dc73787e4c9c8e8df5a6f960b2eaa6320e90b429)
+and all four checks passed on that copy. The submission also
+links the previous supplement on three bases. External review
+is pending.
+
 **Status.** [Proof guide and finite checks](marked-review.md).
 The [motion theorem](notes/marked-rank.md) gives
 $$

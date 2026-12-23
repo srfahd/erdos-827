@@ -1,5 +1,43 @@
 # Erdős Problem a Day submission log
 
+## Weighted comparisons and local lists · zx9z83
+
+On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
+accepted this **partial result** under Fahd Afwallah's name
+with consent to publish. The receipt and confirmation email
+both give **zx9z83**. External review is pending. We requested
+joint review with **xu9kjq**. The links include the earlier
+supplement on three bases and local lists that had encountered
+the intake cap. No separate email was sent for these results.
+
+All 13 files changed since d1abe4d matched the public GitHub
+archive at [dc73787](https://github.com/srfahd/erdos-827/tree/dc73787e4c9c8e8df5a6f960b2eaa6320e90b429).
+All four programs in the guide passed on the downloaded copy
+with Python 3.13 and assertions disabled.
+
+### Links submitted
+
+* [Review guide and checks](https://github.com/srfahd/erdos-827/blob/dc73787e4c9c8e8df5a6f960b2eaa6320e90b429/marked-review.md)
+* [Marked positions and the motion bound](https://github.com/srfahd/erdos-827/blob/dc73787e4c9c8e8df5a6f960b2eaa6320e90b429/notes/marked-rank.md)
+* [Eliminating dense bases](https://github.com/srfahd/erdos-827/blob/dc73787e4c9c8e8df5a6f960b2eaa6320e90b429/notes/dense-bases-rank.md)
+* [Four seeds for a large block](https://github.com/srfahd/erdos-827/blob/dc73787e4c9c8e8df5a6f960b2eaa6320e90b429/notes/four-seeds.md)
+* [Independent lists at each side](https://github.com/srfahd/erdos-827/blob/dc73787e4c9c8e8df5a6f960b2eaa6320e90b429/notes/side-lists.md)
+* [Earlier supplement on three bases and lists](https://github.com/srfahd/erdos-827/blob/dc73787e4c9c8e8df5a6f960b2eaa6320e90b429/recovery-review.md)
+
+### Text submitted
+
+Partial supplement to xu9kjq for #827. Please review these related results together. The sharp threshold and the unrestricted exponent four question remain open.
+
+Let alpha be the maximum size of a rainbow subset. For all sufficiently large n, if alpha <= n^(1/4+1/20000), the infinitesimal motions preserving equal squared circumradii of disjoint triangles have projected dimension at most n^(23/200) on all but fewer than n^(1-1/20000) vertices. The same bound holds for the transcendence degree of their coordinates. All equations on the original input are used. This improves the previous 1/8 by 1/100. Section 6 gives 39/320 with earlier incidence estimates.
+
+We orient high-overlap comparisons by local radius degrees and record witnesses on at most two positions. A third would violate an energy bound on a smaller set. Five or nine comparisons cancel the marked velocities. A separate dense-base argument retains one scalar per radius. The rank result uses no arithmetic uniformity assumption.
+
+The guides include reconstruction from four seeds per block with given labels and a separate conditional result using the genus-five input U5. In that result the label lists can vary at each side. The three-base proof and the earlier local-list supplement are linked for completeness. The latter was previously declined at intake due to the daily cap. Four new exact-check programs accompany the proofs, including two rational configurations of 22 points.
+
+### Disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Three bases and local lists · supplement to xu9kjq
 
 On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
