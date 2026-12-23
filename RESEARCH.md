@@ -79,6 +79,12 @@ all eleven changed files matched the public archive and all
 four programs passed from that copy. The form reached its daily
 intake cap, with no new receipt. See [the record](SUBMISSION.md).
 
+**Email follow-up.** With explicit authorization, one message
+on 23 December at 04:29 UTC combined the three outstanding
+amendments for xvnepu, including the degree-18 test and proof.
+The sent copy matched the prepared body. See [the record](SUBMISSION.md).
+There is no verdict on these amendments yet.
+
 **Next experiment.** In §5 of the two-equality reduction take
 $B=\lfloor n^{1/8}\rfloor$. Split the first free endpoint $b$
 in each cell into $B$ consecutive ranges by $R(xab)$. Treat
