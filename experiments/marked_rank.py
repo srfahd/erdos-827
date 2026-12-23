@@ -84,6 +84,33 @@ def test(h):
         print("Verified 126 five-pivot cancellations on one fixed base.")
 
 
+def explicit_saving():
+    gamma, lam, rho, c = Q(1, 300), Q(1, 1200), Q(1, 310), Q(1, 320)
+    eta = delta = Q(1, 10000)
+    beta = Q(43097, 8747)
+    check(gamma > rho and 2*gamma+lam < Q(1, 128), "dense slack")
+    check(136*delta+35*eta < 1 and (Q(5, 4)+5*delta)/(1-eta) < Q(5, 4)+lam,
+          "local energy")
+    check((1-eta)*(Q(7, 8)+rho) > Q(7, 8)+c, "projection")
+    check(Q(1, 8)-c == Q(39, 320), "global exponent")
+    nu = Q(15, 16)+gamma/2
+    # The worst s is the largest possible. Other inequalities are
+    # affine on the triangle 0 <= q <= u+lam, u <= 2*gamma.
+    for q, u in ((0, -lam), (0, 2*gamma), (2*gamma+lam, 2*gamma)):
+        t, mu, s = 3-q, Q(7, 4)+u, Q(7, 8)+gamma
+        w = Q(7, 8)+q+gamma
+        check(t+mu+3*(mu-s) > 3+w*beta, "three marked positions")
+        check(t-1 > 2*nu, "one triangle")
+        for h in range(3):
+            minimal_p = t+mu+h*(mu-s)
+            slots = [2+mu, 1+s, 0][h]
+            saving = minimal_p-h-2*h*w-slots
+            check(saving == [1-q, 1-3*q+2*u-4*gamma, 1-5*q+3*u-6*gamma][h],
+                  "comparison groups")
+            check(saving >= 1-5*lam-10*gamma > nu, "different comparisons")
+    print("Verified the explicit 39/320 estimate at every exponent vertex.")
+
+
 def exponents():
     p = lambda h: Q(19, 4)+Q(7*h, 8)
     d = lambda h: p(h)-Q(11*h, 4)
@@ -108,5 +135,6 @@ def exponents():
 
 if __name__ == "__main__":
     exponents()
+    explicit_saving()
     test(1)
     test(2)

@@ -12,14 +12,14 @@ between disjoint triangles in $H$. A motion is a vector in
 $\ker J_H$. Write $\pi_U$ for restriction to the velocity
 coordinates of vertices in $U$.
 
-**Theorem.** There are absolute constants $c,\delta,\eta>0$
-such that for all large $n$, if $\alpha(P)\le n^{1/4+\delta}$,
+**Theorem.** Put $c=1/320$ and $\delta=\eta=1/10000$.
+For all large $n$, if $\alpha(P)\le n^{1/4+\delta}$,
 there is $V\subseteq P$ with $|P\setminus V|<n^{1-\eta}$ and
 $$
      \operatorname{trdeg}_{\mathbb Q}\mathbb Q(V)
      \le \dim\pi_V(\ker J_P)\le n^{1/8-c}.                      \tag{1}
 $$
-This improves the exponent $1/8$ in [the star argument](../star-rank.md),
+The exponent $1/8-c=39/320$ improves $1/8$ in [the star argument](../star-rank.md),
 denoted by S. We use no arithmetic uniformity assumption. The
 conclusion is an inverse result for [Erdős 827](https://erdosproblemaday.com/problem/827).
 The possibility of configurations of small transcendence degree
@@ -37,8 +37,12 @@ estimate on small sets.
 
 ## 1. A local target and a matrix observation
 
-We prove there exist $\lambda,\rho>0$ such that every set $H$
-of $N$ sufficiently many points in general position with
+Set
+$$
+          \gamma=1/300,\qquad \lambda=1/1200,\qquad \rho=1/310 .
+$$
+We prove that for $N$ sufficiently large, every set $H$
+of $N$ points in general position with
 $$
                        E(H)\ge N^{19/4-\lambda}
 $$
@@ -46,17 +50,17 @@ has a nonempty subset $U$ satisfying
 $$
                \dim\pi_U(\ker J_H)\le |U| N^{-7/8-\rho}.       \tag{2}
 $$
-If not, take a sequence with $N\to\infty$ failing (2) for
-$\lambda=\rho\to0$. One may take $\lambda=\rho=1/j$ and
-$N\ge j$ at step $j$. We pass to subsequences freely.
-An estimate with any fixed positive saving beyond $7/8$
-and a factor $N^{o(1)}$ contradicts this sequence.
+If not, take a sequence of counterexamples with $N\to\infty$.
+We pass to subsequences freely and use limiting exponents in
+base $N$. An estimate with saving $\gamma$ beyond $7/8$
+and a factor $N^{o(1)}$ contradicts this sequence since
+$\gamma>\rho$.
 
 We recall a consequence of S §2. Suppose a multiset of $W$
 nonzero rows annihilating the motions has bounded support per
 row, in two-dimensional vertex blocks. Suppose each pair of
 distinct vertices occurs together in at most $W N^{-15/8-a}$
-rows for some fixed $a>0$, and at each vertex any prescribed
+rows for some fixed $a>\rho$, and at each vertex any prescribed
 direction of a nonzero block accounts for $o(W/N)$ rows
 uniformly. Then (2) holds with a fixed saving. Indeed peel
 vertices used by fewer than $W/(4N)$ rows, deleting their
@@ -82,31 +86,37 @@ allows rational row weights after clearing denominators.
 Take a dyadic class of radii carrying $T=N^{t+o(1)}$ triangles,
 each radius occurring $\asymp m=N^{\mu+o(1)}$ times, with
 $$
-                t+\mu\ge19/4,\qquad t\le3,\qquad \mu\le2 .
+                t+\mu\ge19/4-\lambda,\qquad t\le3,\qquad \mu\le2 .
 $$
 This is possible since there are $O(\log N)$ classes, and a
 side allows at most two triangles at a given radius by general
 position. We take limits of the exponents on a subsequence.
 The number of radii is $L=N^{t-\mu+o(1)}$. Let $d_e$ be the
-number of triangles on side $e$ in this family. Then
+number of triangles on side $e$ in this family. Assign each
+triangle to its side of maximum degree, resolving ties
+arbitrarily. Group by that degree dyadically, retaining a
+class of $N^{t+o(1)}$ triangles. Write $a$ for the limiting
+exponent of the chosen degree. We have
 $$
-             d_e\le\min(N,2L)\le N^{t-15/8+o(1)}.
+                 a\le\min(1,t-\mu)
 $$
-Indeed $t\ge23/8$ or $\mu\ge15/8$. The exponent has fixed
-slack except possibly at $(t,\mu)=(23/8,15/8)$.
+by $d_e\le\min(N,2L)$. Suppose $a\ge t-15/8-\gamma$. Then
+$t\le23/8+\gamma$ and $\mu\le15/8+\gamma$. Consequently
+$$
+        t\ge23/8-\gamma-\lambda,\qquad
+        t-a\le15/8+\gamma,\qquad t-\mu\le1+2\gamma+\lambda.
+$$
+The chosen records have at most $N^{t-a+o(1)}$ bases by
+the sum of original degrees. Thus we can invoke the
+[dense bases argument](dense-bases-rank.md) with
+$\theta=1/128$ since $2\gamma+\lambda=3/400<1/128$.
+The relative saving $1/16-7/128=1/128$ exceeds $\rho$,
+giving the contradiction.
 
-In this exceptional case assign each triangle to its side
-of maximum degree, resolving ties arbitrarily. Group by that
-degree dyadically, retaining a class of $N^{t+o(1)}$ triangles.
-If the limiting degree exponent is one, we have
-$N^{23/8+o(1)}$ records on at most $N^{15/8+o(1)}$ bases
-by the sum of the original degrees. With $N^{1+o(1)}$
-available radii, the [dense bases argument](dense-bases-rank.md)
-gives the contradiction. Otherwise every side in the retained
-family has a power saving. Thus in all remaining cases we have
-for some fixed $b>0$
+We are left with $a<t-15/8-\gamma$. Every side among
+the retained triangles has the bound
 $$
-                    \max_e d_e\le N^{t-15/8-b}.              \tag{3}
+                    d_e\le N^{t-15/8-\gamma}.                \tag{3}
 $$
 After a restriction to $N^{t+o(1)}$ triangles, a further
 dyadic choice by current radius multiplicity retains this
@@ -120,17 +130,21 @@ For each triangle choose its vertex of maximum current
 multiplicity at its radius. Group by this multiplicity
 dyadically. Retain a class of $N^{t+o(1)}$ triangles and
 let $s$ be the limiting exponent of that maximum. If
-$s>7/8$, take every chosen star $(z,R)$ represented in
+$s>7/8+\gamma$, take every chosen star $(z,R)$ represented in
 this class and use its **whole** set of $d=d_{zR}$ triangles
 before the last grouping. The sum of the star sizes is
 $N^{t+o(1)}$ and $d=N^{s+o(1)}$ throughout. Use the rows
 of S §1 from four triangles through $z$ with disjoint
 opposite sides, eliminating $z$ and the common radius.
+The original radius multiplicity before grouping by maximum
+degree at a vertex is $N^{\mu+o(1)}\gg 9N$, so the auxiliary
+disjoint triangle in S exists even if the last grouping
+has removed it.
 Give each ordered quadruple weight $1/d^3$. Their total
 weight is $N^{t+o(1)}$, with weight $O(1)$ per triangle
 over all rows using it.
 
-If $s\le7/8$ and $\mu>7/4$, use the retained class only.
+If $s\le7/8+\gamma$ and $\mu>7/4+2\gamma$, use the retained class only.
 Group again by its current radius multiplicities to retain
 $N^{t+o(1)}$ triangles with each multiplicity $N^{\mu+o(1)}$.
 Use all ordered pairs of disjoint triangles at each radius,
@@ -143,9 +157,9 @@ $N^{s+o(1)}$.
 For either construction put $D_x$ equal to the vertex degree
 in the family used for the rows. The pair weights satisfy
 $$
-      t_{xy}\ll N^{t-15/8-b}+(D_x+D_y)N^{-7/8-b'}
+      t_{xy}\ll N^{t-15/8-\gamma}+(D_x+D_y)N^{-7/8-\gamma}
 $$
-for a fixed $b'>0$. Indeed (3) bounds same-triangle terms.
+since (3) bounds same-triangle terms.
 With $x$ fixed in one triangle of a quadruple, at most two
 triangles through its center and $y$ have that radius. The
 cost of the cross terms per triangle is $O(1/d)$, as in S.
@@ -157,134 +171,147 @@ are nonzero by S and annihilate the motions.
 
 Use the variable thresholds and pair counts of S §2 with
 $N^{t-\epsilon-1}+D_xN^{-\epsilon}$ in place of its vertex
-threshold, where $0<\epsilon<\min(1/4,b/4,b'/4)$. Their sum
+threshold, where $0<\epsilon<\gamma-\rho$. Their sum
 is $N^{t-\epsilon+o(1)}=o(W)$, and each dominates the
 one-direction bound. After clearing weights, the first term
 of $t_{xy}$ divided by the threshold at $y$ costs at most
-$N^{-7/8-b+\epsilon}$ per surviving vertex in the
+$N^{-7/8-\gamma+\epsilon}$ per surviving vertex in the
 off-diagonal sum. Divide the $D_x$ term by the threshold
 at $x$ and the $D_y$ term by that at $y$, each costing
-$O(N^{-7/8-b'+\epsilon})$ per vertex exactly as in S.
+$O(N^{-7/8-\gamma+\epsilon})$ per vertex exactly as in S.
 This gives the contradiction in both cases.
 
 ## 3. Comparing triangles with marked positions
 
-It remains that $\mu=7/4$, $t=3$ and $s\le7/8$. Keep the
-last chosen maximum-degree class. Remove all right triangles,
-of which there are $O(N^2)$ by fixing the hypotenuse.
-We now have a family $\mathcal F$ of $N^{3+o(1)}$ triangles
-with
+It remains that
 $$
-      L\le N^{5/4+o(1)},\qquad m_R\le N^{7/4+o(1)},\qquad
-      d_{xR}\le N^{7/8+o(1)}.                                 \tag{4}
+     t=3-q,\quad \mu=7/4+u,\quad s\le7/8+\gamma,\qquad
+     0\le q\le u+\lambda,\quad -\lambda\le u\le2\gamma .
+$$
+Keep the last chosen maximum-degree class. Remove all right
+triangles, of which there are $O(N^2)$ by fixing the hypotenuse.
+We now have a family $\mathcal F$ of $N^{t+o(1)}$ triangles with
+$$
+        L\le N^{t-\mu+o(1)},\quad m_R\le N^{\mu+o(1)},\quad
+        d_{xR}\le N^{s+o(1)} .                                \tag{4}
 $$
 Here $m_R,d_{xR}$ count triangles in $\mathcal F$ at radius
 $R$, and at both vertex $x$ and radius $R$, respectively.
 Order the three positions in each triangle once and for all.
 For vertices $x,y$ put
 $$
-      b_{xy}=\sum_R d_{xR}d_{yR}\le N^{23/8+o(1)},\qquad
-      \sum_y b_{xy}\le N^{15/4+o(1)} .                         \tag{5}
+      b_{xy}=\sum_R d_{xR}d_{yR}\le N^{2+s+o(1)},\qquad
+      \sum_y b_{xy}\le N^{2+\mu+o(1)} .                         \tag{5}
 $$
 Indeed $\sum_R d_{xR}\le N^2$ and $\sum_y d_{yR}=3m_R$.
 
 ### An iteration with at most three marks
 
-With $h$ marked positions we maintain $N^{3+7h/8+o(1)}$
-distinct records $(A,\sigma)$, where $A\in\mathcal F$ and
-$\sigma=(v_1,\ldots,v_h)$ is a tuple of vertices, one per
-marked position. The marked positions are the same throughout
-the family. Write $e$ for the ordered tuple of their actual
-vertices in $A$. For any fixed $\sigma$ at most
-$N^{7h/8+o(1)}$ different $e$ are possible, and conversely.
-More precisely, for each position either of its two entries
-(actual vertex and witness) has at most $N^{7/8+o(1)}$
-partners. Initially $h=0$ and all triangles are used.
+An individual record $(A,\sigma)$ consists of a triangle
+$A\in\mathcal F$ of radius $R$ and a tuple $\sigma=(v_1,\ldots,v_h)$
+of witnesses, one vertex per marked position. The $h$ marked
+positions are the same throughout the family. Write $e$ for
+the ordered tuple of their actual vertices in $A$. At stage
+$h$ we impose the following conditions.
 
-For each fixed $R,\sigma$ there are at most $N^{7/4+o(1)}$
-records, and the number of such groups is at most
-$N^{5/4+7h/8+o(1)}$. In fact each witness used below is a
-vertex of a triangle of radius $R$ in $\mathcal F$ and
-satisfies
-$$
-                        d_{v_i R}\ge N^{7/8-o(1)} ,           \tag{6}
-$$
-so there are at most $N^{7/8+o(1)}$ choices by (4).
-Cauchy gives
+* The $i$th witness satisfies $d_{v_iR}=N^{z_i+o(1)}$ for
+  some fixed exponent $z_i\le s$. Thus for a fixed radius $R$
+  there are at most $N^{\mu-z_i+o(1)}$ choices of that witness,
+  since $\sum_y d_{yR}=3m_R$.
+* For a given value of $v_i$, its actual partner in $A$ has
+  at most $N^{w+o(1)}$ possible values, where
+  $w=7/8+q+\gamma$.
+* With
+  $$
+           K=\sum_{i=1}^h(\mu-z_i),                         \tag{6}
+  $$
+  there are $N^{t+K+o(1)}$ distinct records. This attains the
+  upper exponent from the first condition.
+
+All exponent estimates for individual records are uniform.
+Initially $h=0$ and all triangles are used. Group the records
+by $R,\sigma$. Each group has at most $N^{\mu+o(1)}$ records
+and there are at most $N^{t-\mu+K+o(1)}$ groups. Cauchy and
+the upper bound per group give
 $$
           \sum_{\sigma,R} \#\{A:(A,\sigma)\text{ at }R\}^2
-                      =N^{19/4+7h/8+o(1)}.                  \tag{7}
+                      =N^{t+\mu+K+o(1)}.                    \tag{7}
 $$
 Ordered pairs meeting at a vertex are negligible in (7).
 For a fixed first record at most $3N$ second triangles meet
 it by the two-circle rule. Call the disjoint pairs comparisons.
 
 If $h=3$, for each fixed $\sigma$ all triangles in its records
-lie on a set of at most $N^{7/8+o(1)}$ points, by taking the
+lie on a set of at most $N^{w+o(1)}$ points by taking the
 union of the three allowed vertex sets. There are at most
-$N^3$ choices of $\sigma$. By the [harmonic energy bound](../harmonic-threshold.md),
-the sum in (7) is at most
+$N^3$ choices of $\sigma$. By the [harmonic energy bound](../harmonic-threshold.md)
+with $\beta=43097/8747$, the exponent in (7) satisfies
 $$
-             N^{3+(7/8)(43097/8747)+o(1)} ,
+          59/8-q+4u-3\gamma
+          \le t+\mu+3(\mu-s)\le t+\mu+K\le 3+w\beta .
 $$
-which is impossible since $3+(7/8)5=19/4+21/8$.
-Any uniform power saving over the fifth power suffices here.
+This is impossible, since
+$$
+    (1+\beta)q-4u+(\beta+3)\gamma
+    \le (1+\beta)\lambda+(3\beta-3)\gamma
+    <(7/8)(5-\beta).
+$$
 
 For $h<3$, on a comparison $(A,A',\sigma)$ take the maximum
 $b_{xy}$ over the unmarked positions $x$ of $A$ and $y$ of
-$A'$. Keep a largest dyadic class by this maximum and fix a
-pair of positions attaining it, still retaining the exponent
-in (7). Pass to a subsequence so that the exponent of the
-maximum has a limit. If this limit is less than $23/8$, stop.
-All retained comparisons then satisfy for a fixed $a>0$
+$A'$. If at least half the comparisons satisfy
 $$
-                b_{xy}\le N^{23/8-a}                          \tag{8}
+                b_{xy}\le N^{t+\mu-15/8-\gamma}              \tag{8}
 $$
-for every such cross pair of unmarked vertices.
+for every such cross pair, keep those comparisons and stop.
+Otherwise fix positions attaining a violation on a positive
+fraction of comparisons. Mark that position of $A$ with
+witness $y$. For a given $y$, by (5) at most
+$N^{2+15/8-t+\gamma+o(1)}=N^{w+o(1)}$ vertices $x$ can
+occur, as required.
 
-Otherwise, mark the selected position of $A$ and use $y$ as
-its witness. From (5) there are at most $N^{7/8+o(1)}$
-possible partners in either direction for this new position.
-Group once more by the dyadic size of $d_{yR}$, retaining
-the full exponent in (7). For each $(A,\sigma)$ there are
-at most $N^{7/8+o(1)}$ choices of $y$, and for each such
-choice at most $d_{yR}$ choices of $A'$. Comparing (7)
-with the number of records forces the retained degree to
-have exponent $7/8$, proving (6) for the new witness.
-Dropping $A'$ and keeping distinct $(A,\sigma,y)$ loses
-at most a factor $N^{7/8+o(1)}$. This gives the required
-record count at $h+1$ and completes the iteration.
+Group the violations with these positions by the dyadic size
+of $d_{yR}$, retaining a class of $N^{t+\mu+K+o(1)}$ comparisons.
+Let $z$ be the limiting exponent of that degree. Dropping
+$A'$ and keeping distinct $(A,\sigma,y)$ loses at most a
+factor $N^{z+o(1)}$, the number of possibilities for $A'$
+at $R$ through $y$. This is precisely the cost allowed by
+(6) with $z_{h+1}=z$. The upper bound on the new count
+follows by counting witnesses at a fixed radius. This proves
+all conditions at stage $h+1$ and completes the iteration.
 
 ## 4. Cancelling the marked vertices
 
 We have stopped with $0\le h\le2$ and $N^{p+o(1)}$ comparisons
-satisfying (8), where $p=19/4+7h/8$. Group them by
+satisfying (8), where $p=t+\mu+K$. Group them by
 $(\sigma,e,e')$, keeping the actual marked vertices of both
 triangles fixed. The number of groups is at most
-$N^{h+7h/4+o(1)}$. Thus, discarding a negligible portion or
-simply keeping a largest dyadic class by group size, we can
-use $N^{p+o(1)}$ comparisons in groups of sizes between $D$
-and $2D$, where
+$N^{h+2hw+o(1)}$. Keep a dyadic class of group sizes containing
+the most comparisons. This gives $N^{p+o(1)}$ comparisons in
+groups of sizes between $D$ and $2D$, where
 $$
-          D\ge N^{p-11h/4-o(1)}=N^{19/4-15h/8-o(1)} .
+          D\ge N^{p-h-2hw-o(1)} .
 $$
 
-Here is a useful uniform estimate in each group. The number
-of comparisons using a fixed vertex in any unmarked position
-is at most $D N^{-1+o(1)}$. The details are
+In a group, let $M_h$ be an upper bound on the number of
+comparisons using any one fixed vertex in an unmarked
+position. We take
 $$
-\begin{array}{c|c|c|c}
- h & \text{lower exponent for }D &
-   \text{choices for the triangle containing the vertex}&
-   \text{choices for the other triangle}\\ \hline
- 0&19/4&N^2& N^{7/4+o(1)}\\
- 1&23/8&N& N^{7/8+o(1)}\\
- 2&1&1&2
-\end{array}
+    M_0=O(N^{2+\mu+o(1)}),\qquad M_1=O(N^{1+s+o(1)}),
+        \qquad M_2=O(1).
 $$
-The second triangle has the radius of the first and all its
-marked vertices prescribed. The two-circle bound gives the
-last entry. Constant factors from ordering are harmless.
+Indeed, the triangle containing the specified vertex has at
+most $N^{2-h}$ choices. The other triangle has the same radius
+and all its marked vertices prescribed, so the two-circle
+bound gives at most two choices when $h=2$. Use (4) otherwise.
+
+Write $\nu=15/16+\gamma/2$. In each case $M_h/D\le N^{-\nu}$
+for large $N$. Indeed by $K\ge h(\mu-s)$ the limiting lower
+bounds for the exponent of $D/M_h$ are respectively
+$$
+      1-q,\qquad 1-3q+2u-4\gamma,\qquad 1-5q+3u-6\gamma.
+$$
+All are at least $1-5\lambda-10\gamma>\nu$.
 
 Use all ordered tuples of $r=4h+1$ comparisons in a common
 group with no repeated unmarked vertex. The preceding
@@ -303,42 +330,42 @@ blocks occur only once, and we excluded right triangles.
 Every row annihilates $\ker J_H$.
 
 We check the matrix observation in §1. A fixed triangle
-occurs in at most $N^{7h/8+7/4+o(1)}$ comparisons, by counting
+occurs in at most $N^{K+\mu+o(1)}$ comparisons, by counting
 its witness tuples and then the second triangle. Completing
 a comparison to a tuple costs $O(D^{r-1})$. Thus a prescribed
-triangle costs a fraction at most $N^{-3+o(1)}$ of (9).
+triangle costs a fraction at most $N^{-t+o(1)}$ of (9).
 Each nonzero block has the direction of a single contributing
 gradient. For any given vertex and direction there are
 $O(N)$ possible triangles by S, so that fraction is
-$O(N^{-2+o(1)})$.
+$O(N^{1-t+o(1)})$.
 
 For distinct $x,y$ in unmarked positions there are three
 ways the two blocks can appear together.
 
 * In one triangle, there are at most $N$ choices of triangle,
-  again costing a fraction at most $N^{-2+o(1)}$.
+  again costing a fraction at most $N^{1-t+o(1)}$.
 * On opposite sides of one comparison, there are at most
   $2b_{xy}$ choices of the two triangles. By (8) the fraction
   is at most
   $$
-     N^{23/8-a+7h/8-p+o(1)}=N^{-15/8-a+o(1)}
+     N^{t+\mu-15/8-\gamma+K-p+o(1)}=N^{-15/8-\gamma+o(1)}
   $$
   after counting their possible common witnesses.
 * In different comparisons of the same tuple, the group
-  estimate used in (9) costs $O(D^r N^{-2+o(1)})$ tuples
+  estimate used in (9) costs $O(D^r N^{-2\nu+o(1)})$ tuples
   per group. This case is empty for $r=1$. The fraction is
-  at most $N^{-2+o(1)}$.
+  at most $N^{-2\nu+o(1)}$.
 
-Thus §1 gives the required contradiction and proves (2).
+Since $t-1\ge 2-2\gamma-\lambda>15/8+\gamma$ and
+$2\nu=15/8+\gamma$, §1 gives the required contradiction and proves (2).
 
 ## 5. From a local block to almost all vertices
 
-Shrink $\rho,\lambda$ to be less than $1/16$ if necessary.
-Choose $\delta,\eta>0$ so small that
+With the stated choices of $\delta,\eta,c$ we have
 $$
    136\delta+35\eta<1,\quad
    \frac{5/4+5\delta}{1-\eta}<5/4+\lambda,\quad
-   (1-\eta)(7/8+\rho)>7/8 .
+   (1-\eta)(7/8+\rho)>7/8+c .
 $$
 For $\alpha(P)\le n^{1/4+\delta}$, every subset $H$ of
 $N\ge n^{1-\eta}$ vertices satisfies
