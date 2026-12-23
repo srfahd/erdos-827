@@ -1,5 +1,91 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Six anchors, two transverse equalities
+
+[Review guide and reproduction](six-anchor-review.md) · [Publication status](SUBMISSION.md)
+
+**Unrestricted question.** The current proposed upper power
+of $k$ is still $8747/1877$. The [two-equality reduction](notes/linked-pairs.md)
+counts six distinct anchors admitting
+$R(xab)=R(xcd)\ne R(xah)=R(xci)$ at one other input point.
+Only transverse, absolutely irreducible sextics and nonright
+triangles count. The sum of squared pinned multiplicities
+satisfies
+$$
+          E'\le C_\epsilon n^{5257/1452+\epsilon}
+                    + C n^{3/2}\sqrt{S(P)} .
+$$
+A power below $9/2$ for $S$ would cross the fourth power.
+The direct bound is $1+34350/8747=4.9270607\ldots$ as an
+exponent. Bounding the number of possible pivots per sextuple
+by 18 only saves a constant.
+
+**New geometry.** An exact planar partition, including the
+partition wall, handles bounded-fiber graphs defined by a
+gradient line. For collinear gradients a given base has
+only boundedly many parallel equal-length partners on that
+line. Removing these partners changes the worst component
+multiplicity from quadratic to linear in its input population.
+For the [twelve-point method](notes/twelve.md), the
+[pivot tail](notes/pivot-tail.md) gives exponents 8.852622
+and 8.813695 on the input and a suitable half respectively.
+[Gradient lines](notes/gradient-lines.md) gives 8.237745
+and 8.198819 for records with any tangency. All four decimals
+are rounded. When restricting to a pivot subset, estimating
+component multiplicity by the restricted population fails.
+The corrected proof in §7 uses all anchors to bound the
+second moment of weights before restricting incidences.
+
+Instead of pairing two disjoint triples, keep two opposite
+anchors in common. A comparison now contributes in four cells.
+If it has the preferred direction in all four, charge a
+monochromatic rectangle by its degree and the size of one
+line of gradients. For the other comparisons pair across
+directions in one cell. Omitting the preferred direction
+from the second slot would invalidate the lower bound.
+This proof only uses the maximum-line estimate and ordinary
+point-line incidence, independently of the cubic moment.
+
+**Degree cutoff.** The [new local test](notes/six-anchors.md)
+gives the same $\alpha\gg n^{2/5}$ as the older six-anchor
+test with cutoff 18 in place of 28. Assign each triangle to
+its last point, then count exceptional components by selecting
+one of the four possible cells using the zero pattern.
+Two distinct components through the pivot use at most six
+earlier inputs. Two isotropic cross points improve the residual
+degree bound from 20 to 18. An integer example has four real
+roots of a degree-18 irreducible polynomial. A perturbation
+makes the anchors algebraically independent. This proves
+sharpness for that intersection step alone. The six-slot
+list rules in §5 hold even on rational inputs, for which
+the degree test itself fails.
+
+**Checks and prior work.** Adversarial reviews covered the
+incidence ranges, singular and reducible comparisons, the
+partition wall, shared anchors, overlaps and the exact example.
+An independent modular calculation reproduced the resultant.
+The 17-point fixture with eight collinear gradients rules out
+assuming that all triples of gradients are noncollinear.
+The two-equality fixture and the degree-18 example check
+existence only. No GPU was needed. A renewed search of
+[the catalogue](https://erdosproblemaday.com/problem/827),
+the literature and GitHub, including [Ye and Tao](https://github.com/yeezy888/erdos827-lean),
+[janm67](https://github.com/janm67/erdos-827-lean) and
+[Moreno Ruiz](https://github.com/f3rnandomoreno/erdos-827-distinct-circumradii),
+did not identify a proof of the general threshold.
+
+**Next experiment.** In §5 of the two-equality reduction take
+$B=\lfloor n^{1/8}\rfloor$. Split the first free endpoint $b$
+in each cell into $B$ consecutive ranges by $R(xab)$. Treat
+the second endpoint $d$ in the same order forced by the tie.
+A size bound on the ranges gives only $B S_B\ll nE'$.
+Test whether simultaneous ordering on the other three cells
+forces a saving, first on comparisons whose other three cells
+also contain many distinct directions. The missing step is a
+power bound on eligible sextuples, even when both equations
+meet simply. Neither the finite examples nor the algebraic
+degree hypothesis controls that count on arbitrary inputs.
+
 ## 23 December 2026 · Twelve points and one pivot
 
 [Proof](notes/twelve.md) · [Guide](online-review.md) · [Release record](SUBMISSION.md)

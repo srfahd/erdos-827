@@ -8,6 +8,18 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Six anchors · [Proof guide and exact checks](six-anchor-review.md) · 23 December 2026**
+
+For unrestricted inputs we reduce the exponent-four question to
+[counting two transverse radius equalities](notes/linked-pairs.md)
+on six prescribed points and one pivot. The needed estimate
+remains open. For a [local field degree condition](notes/six-anchors.md)
+on at most six earlier points we prove the threshold $O(k^{5/2})$
+with cutoff 18 in place of 28. A real intersection can have
+degree exactly 18. A separate [estimate on gradient lines](notes/gradient-lines.md)
+controls the contribution of tangencies in the earlier twelve-point
+method.
+
 **Two rainbow classes · [Review guide and checks](online-review.md) · 23 December 2026**
 
 There are three [sharp local degree thresholds](notes/online.md)
