@@ -1,5 +1,44 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Internal recovery on half the input
+
+[Guide](online-review.md) · [Proof](notes/repeated-recovery.md)
+· [Delivery record](SUBMISSION.md)
+
+**Latest step.** The previous log entry asked for more than one
+representation. We can now force many at once. If
+$\alpha\le n^{1/4+o(1)}$, there is a single set of at least
+$n/2$ points where each point has at least $n^{3/8-o(1)}$
+disjoint supports with at most six inputs. At eight, nine
+and ten inputs the exponents are $7/12,11/16,3/4$.
+All the input points lie in this same set. The stronger sampling
+version allows any one deletion set of the stated size before
+sampling. Reversing the removal order converts every failure
+into a positive probability of retention in the earlier single
+pass. An adversarial review verified all quantifiers, probabilities,
+the size bound, and the use of the original target $k$ at the end.
+
+**Unresolved.** We have not proved that repeated supports among
+the outputs force a larger rainbow set. The many-output example
+uses independent anchors and only rules out counting one
+representation. The new argument recovers vertices as one of
+a bounded number of possibilities. It neither singles out the
+actual candidate in each list nor makes the supports independent
+as algebraic data. In particular full knowledge of the coordinate
+field cannot exclude sets of rational points. There is still no
+unconditional improvement here to the general proposed exponent
+$8747/1877$. This is a genuine missing geometric estimate.
+
+**Next test.** On the common subset, distinguish the supports
+that use three bases of equal radius through their output from
+the other rule types. For a fixed output and two disjoint
+supports of that type, eliminate the output from four sextics.
+Seek an upper bound on the number of such simultaneous
+incidences on the actual input, including tuples with a common
+factor. The count must use at least two representations per
+output to avoid the example below. The unreviewed abstract
+model is not an input to this argument.
+
 ## 23 December 2026 · A geometric obstruction to counting outputs
 
 [Construction](notes/many-outputs.md) · [Exact Jacobian](experiments/many_outputs.py)

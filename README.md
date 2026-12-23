@@ -8,6 +8,23 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Two rainbow classes · [Review guide and checks](online-review.md) · 23 December 2026**
+
+There are three [sharp local degree thresholds](notes/online.md)
+for guaranteeing a choice from any two colors at each arrival.
+We prove the sharpness of each even for ordinary two-coloring
+with the whole input available. For arbitrary inputs, a
+[single pass](notes/fewer-anchors.md) recovers each skipped
+point on a list of at most 28 candidates using only earlier
+retained points. [Six input slots](notes/many-outputs.md)
+can still give $\Omega(s^4)$ outputs from $s$ retained points.
+[Repeated recovery](notes/repeated-recovery.md) gives a stronger
+necessary condition for a small rainbow number.
+A separate [joint recovery proof](notes/joint-sides.md)
+reduces the exceptional set in the next result below the cubic
+power, using up to 28 inputs per certificate. The unrestricted
+threshold remains open.
+
 **Unique recovery · [Review guide and checks](unique-review.md) · 23 December 2026**
 
 If $n>C\alpha^3$, [three comparisons per point](notes/global-pivots.md)
