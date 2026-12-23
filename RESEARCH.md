@@ -2,6 +2,13 @@
 
 ## 23 December 2026 · A single link and many local lists
 
+**Release check.** All 16 changed files were byte-identical in
+the [GitHub archive](https://github.com/srfahd/erdos-827/tree/789ad0bcbe86e9a2f8c5e9b534248c3afcc4b999).
+All five programs passed again on that copy with assertions
+disabled. The [form](SUBMISSION.md) reported the daily intake
+cap. No new reference was issued. The separate earlier
+amendment to hg6sqa had already been sent by email.
+
 **Current result.** [Review guide and reproduction](recovery-review.md).
 The [several-list theorem](notes/several-lists.md) under U5 gives
 $$

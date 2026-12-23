@@ -1,5 +1,40 @@
 # Erdős Problem a Day submission log
 
+## Three bases and local lists · supplement to xu9kjq
+
+On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
+reported that the daily intake cap had been reached. It did
+not issue a receipt for this **partial result**. The earlier
+receipt **xu9kjq** refers to the previous package only.
+
+All 16 files changed since a0ae8fe matched the public archive at
+[789ad0b](https://github.com/srfahd/erdos-827/tree/789ad0bcbe86e9a2f8c5e9b534248c3afcc4b999).
+All five programs in the guide passed on that copy using
+Python 3.13 and SymPy 1.14.0 with assertions disabled.
+
+### Links entered in the form
+
+* [Review guide and reproducible checks](https://github.com/srfahd/erdos-827/blob/789ad0bcbe86e9a2f8c5e9b534248c3afcc4b999/recovery-review.md)
+* [Several lists at each vertex](https://github.com/srfahd/erdos-827/blob/789ad0bcbe86e9a2f8c5e9b534248c3afcc4b999/notes/several-lists.md)
+* [The three-base lemma and one side](https://github.com/srfahd/erdos-827/blob/789ad0bcbe86e9a2f8c5e9b534248c3afcc4b999/notes/one-side.md)
+* [Simultaneous specialization and counting](https://github.com/srfahd/erdos-827/blob/789ad0bcbe86e9a2f8c5e9b534248c3afcc4b999/label-degree.md)
+* [Galois conjugates](https://github.com/srfahd/erdos-827/blob/789ad0bcbe86e9a2f8c5e9b534248c3afcc4b999/notes/galois-labels.md)
+* [The product estimate](https://github.com/srfahd/erdos-827/blob/789ad0bcbe86e9a2f8c5e9b534248c3afcc4b999/notes/ratio-motion.md)
+
+### Text entered in the form
+
+Partial supplement for #827. Please review together with xu9kjq. The sharp threshold is open.
+
+Three disjoint bases allow at most 36 complex pivots with the three circumradii equal, even though their common value is unspecified. The endpoint restrictions preserve both partial degrees. A quadratic discriminant of degree at most four would have six distinct zeros. This lemma needs no arithmetic hypothesis.
+
+Under the genus-five uniformity input U5 in the guide, assign B lists to each vertex. A list uses at most D real parameters. It allows all roots of degree-D polynomial equations in the label 4R^2 and the parameters, nonzero in the label after evaluation, with coefficients individually of degree at most D over Q. Each triangle can use a list at any one vertex. For the covered triangles we get energy O_{D,eta}(n^(14/3) + B n^(9/2+eta)). If all triangles of multiplicity at least n^(5/3) are covered and B <= n^(1/4-delta), this beats exponent four for every fixed positive delta. We have no such cover in general.
+
+The proof uses arithmetic data at just one link and then recovers points through the three-base lemma. A simultaneous specialization preserves compatible choices from finite lists. The guide also includes a necessary condition using Galois conjugates and a separate product bound with exponent 351/274 at constant density. Five exact check programs accompany the proofs.
+
+### Disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Radius expansion and the three-pivot package · xu9kjq
 
 On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
