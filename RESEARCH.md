@@ -1,5 +1,38 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Shared choices in the reconstruction
+
+**Progress.** [At most two unordered base pairs](notes/two-bases.md)
+are possible away from a cover of total degree 216 when both
+squared lengths are nonzero and unequal. This is sharp even
+over the reals by [the two-chart construction](notes/two-options.md).
+Three candidates on a component projecting dominantly to both
+planes force [independent sign changes](notes/angle-cycles.md).
+The resulting equation of the label surface determines all
+three lengths. The perpendicular exception over the complex
+numbers needs its own calculation.
+
+In the opposite direction [the derivative argument](notes/two-pivot-jets.md)
+gives the bound $O(n^{8/3}+n^2\mu_D)$ on the number of records
+accepting any one false pair of pivots. Here $\mu_D$ is the
+maximum population of a plane curve of fixed bounded degree.
+The proof uses a nonzero resultant modulo 1009 at the full
+degrees, then handles nonreal pivots separately. This reduces
+1296 possibilities to **one** for every pivot pair of the
+[retained family](notes/all-fibers.md).
+
+**Failed routes.** Generic rank alone cannot give uniqueness,
+and two bases cannot be determined uniquely from arbitrary
+pivot data even with strong nonconcentration. Taking products
+of local field degrees misses overlaps. To coordinate them we
+propagate the action on unordered bases through connected
+components, use the inverse reconstruction for free vertices
+and then change which vertices are treated as pivots. The
+[short certificates](notes/short-cuts.md) and [joint recovery](notes/joint-fields.md)
+passed internal review. Next, try to remove the dependence on
+$\mu_D$ in the derivative estimate. No new threshold exponent
+is claimed.
+
 ## 23 December 2026 · Finite recovery from comparisons
 
 **Release.** The [form and confirmation email](SUBMISSION.md)
