@@ -1,5 +1,63 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Finite recovery from comparisons
+
+**Result.** [Guide, proofs and experiments](fiber-review.md).
+The [two-way theorem](notes/all-fibers.md) under
+$\alpha(P)\le n^{1/4+1/10000}$ retains $E-O(n^{4.748})$
+ordered equalities out of $E\gg n^{4.7495}$. For every retained
+pair of triangles and every choice of one pivot on each,
+the two pivots have at most 1296 possibilities given their
+opposite base comparisons. Conversely the four base endpoints
+have at most $10^8$ possibilities with their paired pivots
+prescribed and unequal nonzero base lengths. There are
+$\gg n^{0.748}$ certificates on disjoint sets of 16 points
+for each actual tuple. This gives a finite analogue of the
+marked elimination without requiring a nonsingular Jacobian.
+
+**Failed approach.** A translated copy permits the two
+endpoints to move arbitrarily with their copies. Requiring
+unequal lengths still fails for two ellipses, even if all
+distances are distinct. We found an [explicit family](notes/ellipse-obstruction.md)
+with rank seven and arbitrarily many equations. The 56-point
+rational instance has 1540 distinct distances, and its only
+ties are the 26 prescribed ones. We also verified a rank-eight
+configuration with nine nonzero maximal minors.
+
+**Resolution of the local question.** A moving endpoint forces
+algebraic dependence across the pivot planes. A critical
+value gives the [real-pivot proof](notes/two-mark-fiber.md).
+The [complex-pivot argument](notes/complex-pivots.md) uses
+two zeros of a discriminant and gives total covering degree
+1296. Thus infinitely many alternatives require a cover of
+the pivot pairs by two plane equations. The available exponent
+$3/10$ for curves was too weak at this density. The stronger
+[estimate on curves](curve-threshold.md) puts fewer than
+$n^{0.746}$ points on each such equation, which suffices.
+
+**Review and limits.** Separate adversarial reviews checked the
+curve and discriminant arguments, the [converse pivot lemma](notes/one-mark-fiber.md),
+the ellipse construction, the simultaneous pruning and the
+[marked-group certificates](notes/marked-certificates.md).
+No internal objections remain under the stated assumptions.
+The two scripts check exact examples, exponents and symbolic
+identities. They do not prove the asymptotic statements.
+The computations used CPU only.
+
+**Remaining obstruction.** Even after the local finite lists are
+established the different certificates can all depend on the
+same field extension. A product of the degree bounds grows
+exponentially with the number of tuples, beyond what the
+arithmetic approach can use. The [abstract obstruction](notes/local-blocks.md)
+also rules out starting solely from the count of independent
+equations in bounded blocks. Next, fix two distinct candidate
+base pairs with the same pivot data. Study the two simultaneous
+equations on the four-dimensional space of paired pivots and
+test which doubly dominant components permit a third candidate.
+The critical-value proof above used infinitely many alternatives
+to force separated coordinates and does not resolve that case.
+The unrestricted threshold remains open.
+
 ## 23 December 2026 · A power saving below one eighth
 
 **Release.** The [form and confirmation email](SUBMISSION.md)

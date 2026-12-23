@@ -8,6 +8,17 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Finite recovery in both directions · [Review guide](fiber-review.md) · 23 December 2026**
+
+If $\alpha\le n^{1/4+1/10000}$, [almost every equal-radius
+pair](notes/all-fibers.md) admits finite reconstruction in
+each of nine ways. The two opposite pivots admit at most
+1296 possibilities given enough bases. The four base endpoints
+admit at most $10^8$ possibilities given enough paired pivots
+and unequal base lengths. The [ellipse example](notes/ellipse-obstruction.md)
+shows why unconstrained pivot data can leave infinitely many
+solutions. Joint reconstruction remains open.
+
 **Dimension of motions · [Review guide](marked-review.md) · 23 December 2026**
 
 If $\alpha\le n^{1/4+1/20000}$ for sufficiently large $n$, the
