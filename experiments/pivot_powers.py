@@ -12,6 +12,22 @@ from cube import check, radius2, certify_position
 
 
 def powers():
+    # At m comparable to alpha^3, beta = log_m(alpha) is at most 1/3.
+    beta = F(1, 3)
+    energy = 6-5*beta
+    dirty = F(43, 10)+F(1, 60)
+    check(energy-dirty == F(1, 60), "unclean conflicts")
+    check(energy-F(121, 28) == F(1, 84), "alternative curve bound")
+    check(energy/2-F(17, 8) == F(1, 24), "false pivot")
+    check(4-4*beta == F(8, 3), "heavy diagonal threshold")
+    for f in (4, 5):
+        losses = [f*(1-beta)-max(f-1-j, 0)-j*(1-beta)
+                  for j in range(f-3, f+1)]
+        check(losses == [0, F(1, 3), F(2, 3), 0], "fresh sample")
+    check(4*beta-F(3, 2) < 0 and 5*beta-F(101, 60) < 0, "dirty ratios")
+    print("cubic reduction margins", energy-dirty, energy-F(121, 28),
+          energy/2-F(17, 8))
+    # The earlier, weaker sampling scale in the git history used 19/7.
     e = F(19, 7)
     a = F(9, 35)
     p = F(19, 28)
