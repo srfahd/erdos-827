@@ -149,7 +149,7 @@ original points, even vertices dropped from a later subfamily.
 
 ## 3. Reconstruction from three seeds
 
-For any $1\le L\le n^{4/3}$ labels on the list, we claim that
+For any $1\le L\le n^{4/3}$ labels carried by $\mathcal H$, we claim that
 the number $T$ of remaining triangles carrying them satisfies
 $$
           T\ll_D n^2(n^{2/3}+n^{1/25}L^{18/25}).            \tag{3}

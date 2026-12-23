@@ -1,5 +1,74 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · Specializing the labels, leaving the points free
+
+**Status.** The [catalogue](https://erdosproblemaday.com/problem/827)
+asks for the least threshold $n_k$ and still lists it as open.
+[The proof for the labels](label-degree.md) is a new implication
+under U5, the uniform genus-five input in [arithmetic.md](arithmetic.md).
+It bounds the energy by $O_D(n^{14/3})$ when only the repeatedly
+occurring labels have bounded individual degrees. The coordinates
+are unrestricted. The full hypothesis allows a common purely
+transcendental base and boundedly many further parameters of
+arbitrary degrees. A positive scaling is harmless. It gives
+$\alpha(P)\gg_D n^{4/15}(\log(2n))^{1/5}$ under the stated
+hypotheses, so it crosses exponent four on those inputs.
+We do not know that the hypothesis holds in general.
+
+**The failed reconstruction.** One circle through a prescribed
+base leaves a free point. Two constraints suffice only after
+excluding coincident auxiliary circles. With $(0,0),(4,0),(3,3)$
+as seeds and $(3,1)$ as completion, the two relevant labels
+are both 20. Both bases allow center $(2,1)$, giving a spurious
+whole circle. The true two centers are distinct. The exact
+[example and checks](experiments/label_degree.py) also test
+pruning and expansion on random abstract systems. Those systems
+are not asserted to arise from planar points.
+
+**How the proof changed.** The first approach tried to recover
+each point uniquely by doing a second reconstruction. It suffices
+to keep bounded lists. The ordered roots on one component
+preserve simultaneous zero tests. Recording the ranks of
+evaluation rows alone could introduce a rich irreducible curve
+after specialization. We instead exclude an irreducible equation
+on each small basis using elimination. Counting at an active pair
+with different second and third pools costs a fourth root of the
+growth ratio. Twelve rounds give $(n/k)^{1/24}$ there, with $k$
+the minimum number of completions. Summation over the ranks of
+labels still gives the exact energy bound. Two independent
+internal reviews checked the specialization and the exponents.
+
+**Independent product estimate.** [A single moving pivot](notes/ratio-motion.md)
+improves the exponent at constant density for $|AB|^2/|B|$ from
+$23/18$ to $351/274$ by combining disjoint pairing on a base with
+a path of duration prescribed by the ratio. An independent
+review checked the quartic, the clock term and the failure count.
+We clarified that the stationary tree uses capacities before later
+wall deletions. The [exact program](experiments/ratio_motion.py)
+checks the derivative, the restriction to the line of the pivots
+and all seven harmonic inequalities. Large multiplicative doubling
+can still absorb this improvement.
+
+**Checks against earlier work.** A new GitHub commit search
+for circumradii, 827 and Galois found the five-point projects of
+[Ye and Tao](https://github.com/yeezy888/erdos827-lean),
+[janm67](https://github.com/janm67/erdos-827-lean) and
+[dennisjtaylor](https://github.com/dennisjtaylor/erdos827-n5-le-56).
+We checked the stated scope in their READMEs. We have not
+replayed these Lean proofs and use no result from them. The
+[hyperbola work](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/commit/e1a584bce4a7122a958d1b8e751ecd66f153a610)
+had been considered earlier. We found no proof of the required
+general conclusion. We also checked the [project 08 verification
+report](https://math.mit.edu/~drew/alpoge-anon-claude/projects/08-uniform-mordell-count/index.html).
+We have not independently replayed that project. U5 is an
+explicit input. No RunPod GPU was used.
+
+**Next step.** Test whether simultaneous conjugates of highly
+repeated labels can lie in low-dimensional algebraic families,
+and whether the finite reconstruction works with only one
+prescribed angle. An unrestricted obstruction would have to
+allow algebraic descriptions whose complexity grows with $n$.
+
 ## 23 December 2026 · Adding and multiplying the radii
 
 **Submission.** The form and the confirmation email gave
