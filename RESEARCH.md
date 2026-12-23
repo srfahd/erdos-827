@@ -4,6 +4,11 @@
 
 [Guide and checks](unique-review.md) · [Global reconstruction](notes/global-pivots.md) · [Two-pivot energy](notes/two-pivot-energy.md)
 
+**Delivery.** We compared all 17 changed files with the
+[public archive](https://github.com/srfahd/erdos-827/tree/afea84b35ed02a9171243d72df1dccc80bf48005)
+and ran the three checks on that copy. The form reached its
+daily intake cap. See [the record](SUBMISSION.md) for status.
+
 **Result.** For $P$ of size $n$ and rainbow number $\alpha$ we
 can reconstruct all but $O(\alpha^3)$ points from one sample of
 size $O(\alpha(1+\log^+(n/\alpha^3)))$. Each recovered point is

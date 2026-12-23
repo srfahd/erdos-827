@@ -1,5 +1,39 @@
 # Erdős Problem a Day submission log
 
+## Unique recovery and a cubic exceptional set · attempted amendment to xvnepu
+
+On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
+rejected this **partial result** because of its daily intake cap.
+It assigned no new ID. We requested publication under Fahd
+Afwallah's name and joint review with **xvnepu**.
+
+All 17 changed files since a56212f matched the public archive at
+[afea84b](https://github.com/srfahd/erdos-827/tree/afea84b35ed02a9171243d72df1dccc80bf48005).
+All three programs passed on that copy using Python 3.13,
+SymPy 1.14.0 and disabled assertions.
+
+### Links entered
+
+* [Review guide and checks](https://github.com/srfahd/erdos-827/blob/afea84b35ed02a9171243d72df1dccc80bf48005/unique-review.md)
+* [Cubic exceptional set](https://github.com/srfahd/erdos-827/blob/afea84b35ed02a9171243d72df1dccc80bf48005/notes/global-pivots.md)
+* [Unconditional two-pivot bound](https://github.com/srfahd/erdos-827/blob/afea84b35ed02a9171243d72df1dccc80bf48005/notes/two-pivot-energy.md)
+* [Derivative certificate](https://github.com/srfahd/erdos-827/blob/afea84b35ed02a9171243d72df1dccc80bf48005/notes/two-pivot-jets.md)
+* [Sharp reverse bound](https://github.com/srfahd/erdos-827/blob/afea84b35ed02a9171243d72df1dccc80bf48005/notes/two-bases.md)
+
+### Text entered
+
+Please review this partial result on #827 together with xvnepu. The general threshold remains open.
+
+Let alpha be the maximum rainbow size of an n-point set in general position. One sample of O(alpha (1 + log^+(n/alpha^3))) points uniquely determines all but O(alpha^3) points by three equal-radius comparisons per recovered point, using 12 or 15 distinct inputs and no numerical radii. When n > C alpha^3, O(alpha) inputs suffice for at least n/8 recoveries. A cubic bound would still have to be proved for the resulting restricted class.
+
+For any two distinct real pivots, the sum of squared multiplicities of pairs of circumradii on the bases is O(n^(8/3)), including equal entries. More than C n^(19/7) comparisons on prescribed bases uniquely determine a real pivot pair even among complex solutions of the cleared equations. In the reverse direction, with unequal nonzero squared lengths and no two-plane cover of total degree at most 216, there are at most two pairs of unordered bases. Both can occur over the reals.
+
+The first link gives the dependencies and exact checks. The nonzero resultant in the second derivative argument is certified modulo 1009 at full degrees. No external verification is claimed.
+
+### Disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Finite recovery in both directions · xvnepu
 
 On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
