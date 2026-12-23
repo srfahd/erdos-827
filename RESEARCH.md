@@ -1,5 +1,70 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · A power saving below one eighth
+
+**Status.** [Proof guide and finite checks](marked-review.md).
+The [motion theorem](notes/marked-rank.md) gives
+$$
+      \alpha(P)\le n^{1/4+1/20000}
+       \quad\Longrightarrow\quad
+      \dim\pi_V(\ker J_P)\le n^{23/200},\qquad
+      |P\setminus V|< n^{1-1/20000}
+$$
+for large $n$. The projected dimension bounds the transcendence
+degree of the coordinates on $V$. This saves $1/100$ compared
+with [the star argument](star-rank.md). No U5 is needed here.
+The [unrestricted threshold estimate](harmonic-threshold.md)
+has not changed. The [problem page](https://erdosproblemaday.com/problem/827)
+still lists #827 as open. We repeated the repository searches for
+Erdős 827 and distinct circumradii and compared with our
+[prior checks](PRIOR-ART.md). We found no verified general solution.
+
+**Attempts and changes.** Pairing triangles one radius at a
+time stalled at two limiting densities. A side can have almost
+all points as completions when the triangle count is near
+$n^{23/8}$. [Eliminating that side](notes/dense-bases-rank.md)
+requires five pivots. It helps to retain the common scalar
+derivative at each radius. The other obstruction occurs near
+$n^3$ triangles with $n^{7/4}$ uses per radius. Eliminating
+the center of one star still costs the inverse of its degree
+and stalls at $n^{7/8}$. We now mark positions with large
+overlap and cancel up to four vertices in a group of comparisons.
+Three marks contradict the known energy bound on smaller sets.
+
+The first proof gave an unspecified saving, then $39/320$.
+A reviewer suggested weighting by actual vertex degrees and
+orienting each violating comparison toward a witness of lower
+degree at its radius. These changes give $23/200$. Two other
+agent reviews checked both this version and the alternative
+$39/320$ in §6, including the use of the pinned estimate beyond
+the range of its final corollary. Both proofs are subject to
+their cited incidence results. No unresolved internal objections
+remain. External review is pending.
+
+**Other results.** [Four seeds](notes/four-seeds.md) give rational
+recovery of large blocks if radius labels are supplied. Without
+labels, [the block obstruction](notes/local-blocks.md) shows
+why the equation count alone cannot lower the sampling exponent
+in the abstract setting. Under U5 [one list per side](notes/side-lists.md)
+works by counting every occurrence of each assigned label. Each
+value used has its own polynomial certificate. The [embedding
+tests](notes/log-embeddings.md) allow many choices of tests
+at each side. Pairing raw axes after sampling defeats the block
+test in the multiquadratic example.
+
+**Checks and remaining step.** Four programs passed on Python
+3.13 with assertions disabled, including rational radius checks
+and both sets of exponent margins. No GPU was needed. Low
+transcendence degree does not bound algebraic extension degrees.
+The immediate problem is to exploit *redundant equations* in
+the marked comparison groups to control finite alternatives
+as well as derivatives. Test the $h=2$ case by fixing the free
+vertices of nine comparisons and analyzing the common fiber
+in the eight marked coordinates. Check whether many further
+comparisons exclude spurious solutions uniformly. Ordinary
+Bézout counts alone grow exponentially when iterated across
+many groups.
+
 ## 23 December 2026 · A single link and many local lists
 
 **Release check.** All 16 changed files were byte-identical in

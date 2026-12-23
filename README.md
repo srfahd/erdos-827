@@ -8,6 +8,18 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Dimension of motions · [Review guide](marked-review.md) · 23 December 2026**
+
+If $\alpha\le n^{1/4+1/20000}$ for sufficiently large $n$, the
+[marked comparison proof](notes/marked-rank.md) bounds the
+dimension of infinitesimal motions on all but fewer than
+$n^{1-1/20000}$ points by $n^{23/200}$, improving the earlier
+exponent $1/8$. The equations are imposed on the entire input.
+[Five pivots on a dense family of bases](notes/dense-bases-rank.md)
+handle a separate critical case. The [four-seed proof](notes/four-seeds.md)
+and [lists on sides](notes/side-lists.md) give further results
+when information on the radii is available. These are partial results.
+
 **Reconstruction from a single link · [Review guide](recovery-review.md) · 23 December 2026**
 
 [Three disjoint bases](notes/one-side.md) allow at most 36 positions
