@@ -8,6 +8,15 @@ Let $n_k$ be the least size of a planar point set that guarantees a subset of
 $k$ points whose triangles have pairwise distinct circumradii. General position
 means no three collinear and no four concyclic.
 
+**Reconstruction from a single link · [Review guide](recovery-review.md) · 23 December 2026**
+
+[Three disjoint bases](notes/one-side.md) allow at most 36 positions
+for a pivot at which the three circumradii agree. Under the
+arithmetic input U5, the [local list bound](notes/several-lists.md)
+crosses the exponent four threshold when each heavy triangle
+can use one of at most $n^{1/4-\delta}$ bounded-complexity
+lists at one of its vertices. No such cover is known in general.
+
 **Sums, products and low multiplicative rank · [Review guide](expansion-review.md) · 23 December 2026**
 
 If $A$ is the set of realized circumradii, each of $A+A,A-A,AA,A/A$

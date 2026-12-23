@@ -1,5 +1,70 @@
 # Research log · Erdős 827
 
+## 23 December 2026 · A single link and many local lists
+
+**Current result.** [Review guide and reproduction](recovery-review.md).
+The [several-list theorem](notes/several-lists.md) under U5 gives
+$$
+          E_{\mathcal H}\ll_{D,\eta}n^{14/3}+B n^{9/2+\eta}
+$$
+for triangles that can each choose a vertex with one of its
+$B$ lists containing their label. Different vertices can have
+completely different parameter tuples. The label can also be
+replaced by one other statistic under the stated marking rules.
+If all heavy triangles qualify and $B\le n^{1/4-\delta}$ for
+fixed $\delta>0$, this crosses exponent four. There is still
+no unrestricted improvement from this implication.
+
+**How we got there.** With only one angle known, two parents
+could give the same line. We restricted the first two rounds
+to stars centered away from the angle vertex, and counted
+the subsequent exceptions. A known side was harder since
+the opposite vertex is unconstrained. A first proof required
+20 disjoint bases at a common unspecified radius. Full degree
+at each endpoint shows that **three** suffice. This geometric
+step does not use U5. One attempted example with radius five
+failed the position test. The replacement uses radius 65 and
+passes all determinant and radius tests.
+
+To allow different parameters at each vertex, we first tried
+to propagate them to each new vertex. Only the initial link
+needs arithmetic data. From then on seven opposite pairs of
+the same label contain three disjoint bases. With many lists,
+the initial link can be sparse. Choosing extra seeds reduces
+the starting degree from a constant times $n^{2/3}$ to
+$n^{1/2+\eta}$. Two further rounds recover the lost factor
+in the active pair count. This improved the allowed exponent
+of $B$ for crossing four from $1/12$ to every fixed number
+below $1/4$.
+
+**Review.** Independent agent checks covered the growth,
+complex endpoint data, simultaneous specialization, changes
+of frame, three-base discriminant and all exponents. The
+[Galois argument](notes/galois-labels.md) required a correction
+to the degree convention for varieties of mixed dimensions.
+We count degrees of all irreducible components, so adding
+isolated points costs degree. The removed parts in the
+[vertex argument](notes/ordinary-pairs.md) are fixed before
+sampling embeddings. The final reviews have no outstanding
+mathematical objections under the named assumptions. We did
+not independently formalize the results. All five programs
+ran on CPU. Experiments check specific assertions, not U5 or
+the general theorem.
+
+**Remaining obstruction and next step.** A bounded number
+of seeds and two-neighbor steps can expose only boundedly many
+vertices in the bipartite point-line incidence graph over a prime
+field with nonvertical lines. This limits that rule at degree
+$\sqrt{N/2}$. The graph is abstract. We have no general method
+to supply even one link with enough bounded-degree descriptions
+in a dense family of repeated radii. The orbit argument now
+rules out the use of one fixed-degree polynomial obstruction
+per pivot in a hypothetical high-energy sequence under U5.
+Next test whether *several* vertices and their simultaneous
+rank constraints force a bounded algebraic description of a
+starting set of pairs, without assuming that any one link
+has a dense admissible subgraph.
+
 ## 23 December 2026 · Specializing the labels, leaving the points free
 
 **Status.** The [catalogue](https://erdosproblemaday.com/problem/827)
