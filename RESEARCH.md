@@ -2,6 +2,12 @@
 
 ## 23 December 2026 · Finite recovery from comparisons
 
+**Release.** The [form and confirmation email](SUBMISSION.md)
+both gave **xvnepu**. We requested joint review with zx9z83.
+All 11 changed files matched the public [archive](https://github.com/srfahd/erdos-827/tree/4ace11f3d629ebef058f4b0159f10f842761b49f)
+and the two new programs passed on that copy. The receipt
+confirms intake only.
+
 **Result.** [Guide, proofs and experiments](fiber-review.md).
 The [two-way theorem](notes/all-fibers.md) under
 $\alpha(P)\le n^{1/4+1/10000}$ retains $E-O(n^{4.748})$

@@ -1,5 +1,38 @@
 # Erdős Problem a Day submission log
 
+## Finite recovery in both directions · xvnepu
+
+On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
+accepted this **partial result** under Fahd Afwallah's name
+with consent to publish. The receipt and confirmation email
+both give **xvnepu**. We asked for it to be appended to
+**zx9z83**. External review is pending.
+
+All 11 files changed since 0c47aab matched the public GitHub
+archive at [4ace11f](https://github.com/srfahd/erdos-827/tree/4ace11f3d629ebef058f4b0159f10f842761b49f).
+Both programs in the guide passed on the downloaded copy
+with Python 3.13, SymPy 1.14.0 and assertions disabled.
+
+### Links submitted
+
+* [Review guide and checks](https://github.com/srfahd/erdos-827/blob/4ace11f3d629ebef058f4b0159f10f842761b49f/fiber-review.md)
+* [Two-way recovery](https://github.com/srfahd/erdos-827/blob/4ace11f3d629ebef058f4b0159f10f842761b49f/notes/all-fibers.md)
+* [Unknown bases with complex pivots](https://github.com/srfahd/erdos-827/blob/4ace11f3d629ebef058f4b0159f10f842761b49f/notes/complex-pivots.md)
+* [Unknown pivots](https://github.com/srfahd/erdos-827/blob/4ace11f3d629ebef058f4b0159f10f842761b49f/notes/one-mark-fiber.md)
+* [Two moving bases on ellipses](https://github.com/srfahd/erdos-827/blob/4ace11f3d629ebef058f4b0159f10f842761b49f/notes/ellipse-obstruction.md)
+
+### Text submitted
+
+Please append this partial result to zx9z83 on #827. It concerns finite alternatives for the local equations, including singular solutions. The general threshold remains open.
+
+For n points in general position let alpha be the largest rainbow size and E the sum of squared radius multiplicities. If alpha <= n^(1/4+1/10000) and n is sufficiently large, keep all but O(n^4.748) of the E ordered equalities, where E is at least a constant times n^4.7495. For each retained equality and all nine choices of one pivot in each triangle, fixing the comparison bases permits at most 1296 pivot pairs. Conversely fixing the paired pivots permits at most 10^8 ordered base tuples with nonzero unequal squared lengths. Each true tuple has many disjoint certificates on 16 other points.
+
+Infinitely many base solutions force a cover by two plane equations. The complex proof recovers a base from two simple zeros of a discriminant. On two ellipses, infinitely many alternatives are possible even with distinct interpoint distances. The 56-point example has rank seven and exactly 26 prescribed ties. Two reproducible checks accompany the proofs. No U5 hypothesis is used.
+
+### Disclosure
+
+OpenAI Codex (GPT-6) and its agents developed the proofs, searched for related work, wrote the programs, ran exact checks and performed adversarial reviews. Fahd Afwallah directed the research. No independent human verification is claimed.
+
 ## Weighted comparisons and local lists · zx9z83
 
 On 23 December 2026 the [form](https://erdosproblemaday.com/submit)
