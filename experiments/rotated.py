@@ -1,4 +1,4 @@
-"""Exact checks for notes/rotated.md and notes/relative-phase.md.
+"""Exact checks for notes/{rotated,relative-phase,vector-lists}.md.
 
 Run with Python 3.13, SymPy 1.14.0, and python -B -O. These checks cover
 identities and examples. They do not prove the geometric partition bounds.
@@ -154,6 +154,36 @@ def endpoint_examples():
     print("Relative-angle endpoint polynomials and reducible sextic passed")
 
 
+def vector_lists():
+    x, y, X, Y, z, w, r, s, t = symbols("x y X Y z w r s t")
+    P, Q = x*X+t*x*r+X*z/t, y*Y+t*y*s+Y*w/t
+    H = Q-P
+    N = Q*(x*t+z)-P*(y*t+w)
+    M = Q*(X/t+r)-P*(Y/t+s)
+    # Multiplication by t or t^2 clears negative powers.
+    D, A, B = [Poly(cancel(expr), t) for expr in (t*H, t*N, t**2*M)]
+    check(A.degree(), 3, "third vector degree")
+    check(D.nth(2), y*s-x*r, "H1")
+    check(D.nth(1), y*Y-x*X, "H0")
+    check(A.nth(3), x*y*(s-r), "N2")
+    check(A.nth(2), x*y*(Y-X)+y*s*z-x*r*w, "N1")
+    check(B.nth(3), r*s*(y-x), "M1")
+    check(B.nth(2), (y-x)*(X*s+Y*r), "M0")
+    check((A.nth(2)-z*D.nth(2)).subs({w: z, s: r}),
+          x*y*(Y-X), "equal-vector obstruction")
+    slope = A.nth(3)*(B.nth(2)*D.nth(2)-B.nth(3)*D.nth(1))/D.nth(2)**3
+    check(slope, x*y*(y-x)*(s-r)*(X*y*s**2-Y*x*r**2)/(y*s-x*r)**3, "slope at infinity")
+    # Compare against a separately computed circumcenter.
+    a, b, p, q, rotation = 2+3*I, 3-4*I, F(1), 5*I, (3+4*I)/5
+    general_position((a, b, p, q, F(0)))
+    c, u, v = [cancel(rotation*(center(a, b, j)-j)) for j in (0, p, q)]
+    data = {x: p, y: q, X: conjugate(p), Y: conjugate(q), z: u, w: v,
+            r: conjugate(u), s: conjugate(v), t: rotation}
+    check((N/H).subs(data), c, "third center vector")
+    check((M/H).subs(data), conjugate(c), "conjugate third vector")
+    print("Three-vector rational curve, equal inputs and slope passed")
+
+
 def exponents():
     dimensions = {5: 3, 4: 2, 3: 1, 2: 1, 1: 0}
     for D, energy, distinct, threshold in ((5, F(18, 5), F(7, 5), F(3, 20)),
@@ -169,6 +199,8 @@ def exponents():
             check(4+alpha+loss+6*(beta-1), beta, "six vertices")
 
     H = [sum(F(1, i) for i in range(1, j+1)) for j in range(10)]
+    check(max(1/H[j]+2*(1-1/(j*H[j])) for j in range(1, 5)),
+          F(56, 25), "three vector lists")
     D7, D9 = 7*H[7]-1, 9*H[9]-1
     check(D7, F(343, 20), "seven harmonic coefficient")
     check(D9, F(6849, 280), "nine harmonic coefficient")
@@ -192,4 +224,5 @@ if __name__ == "__main__":
     fixed_pair()
     planes()
     endpoint_examples()
+    vector_lists()
     exponents()
