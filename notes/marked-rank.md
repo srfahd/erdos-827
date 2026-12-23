@@ -12,14 +12,14 @@ between disjoint triangles in $H$. A motion is a vector in
 $\ker J_H$. Write $\pi_U$ for restriction to the velocity
 coordinates of vertices in $U$.
 
-**Theorem.** Put $c=1/320$ and $\delta=\eta=1/10000$.
+**Theorem.** Put $c=1/100$ and $\delta=\eta=1/20000$.
 For all large $n$, if $\alpha(P)\le n^{1/4+\delta}$,
 there is $V\subseteq P$ with $|P\setminus V|<n^{1-\eta}$ and
 $$
      \operatorname{trdeg}_{\mathbb Q}\mathbb Q(V)
      \le \dim\pi_V(\ker J_P)\le n^{1/8-c}.                      \tag{1}
 $$
-The exponent $1/8-c=39/320$ improves $1/8$ in [the star argument](../star-rank.md),
+The exponent $1/8-c=23/200$ improves $1/8$ in [the star argument](../star-rank.md),
 denoted by S. We use no arithmetic uniformity assumption. The
 conclusion is an inverse result for [Erdős 827](https://erdosproblemaday.com/problem/827).
 The possibility of configurations of small transcendence degree
@@ -39,7 +39,7 @@ estimate on small sets.
 
 Set
 $$
-          \gamma=1/300,\qquad \lambda=1/1200,\qquad \rho=1/310 .
+          \gamma=1/98,\qquad \lambda=1/3000,\qquad \rho=1/99 .
 $$
 We prove that for $N$ sufficiently large, every set $H$
 of $N$ points in general position with
@@ -56,30 +56,39 @@ base $N$. An estimate with saving $\gamma$ beyond $7/8$
 and a factor $N^{o(1)}$ contradicts this sequence since
 $\gamma>\rho$.
 
-We recall a consequence of S §2. Suppose a multiset of $W$
-nonzero rows annihilating the motions has bounded support per
-row, in two-dimensional vertex blocks. Suppose each pair of
-distinct vertices occurs together in at most $W N^{-15/8-a}$
-rows for some fixed $a>\rho$, and at each vertex any prescribed
-direction of a nonzero block accounts for $o(W/N)$ rows
-uniformly. Then (2) holds with a fixed saving. Indeed peel
-vertices used by fewer than $W/(4N)$ rows, deleting their
-rows at each step. At least $3W/4$ rows survive, supported
-on a nonempty set $U$. At each surviving vertex we can choose
-$\gg W/N$ disjoint pairs of rows with independent blocks.
-Use the same number $k\asymp W/N$ of such pairs at each
-vertex, duplicating the multiset first if necessary. A row is
-copied at most a bounded number of times in these choices,
-one per vertex it uses. The scaling and off-diagonal estimate
-of S §2 then give
+Here is the weighted consequence of S §2 that we will use.
+Suppose rows of total weight $W>0$, with positive rational
+weights, bounded support and at least one nonzero vertex
+block each, annihilate the motions. For nonnegative numbers
+$l_x$ assume $\sum_x l_x\le N^{o(1)}$. Suppose the weight
+$t_{xy}$ of rows using any two different vertices satisfies
 $$
-          \dim \pi_U(\ker J_H)
-           \ll |U| W N^{-15/8-a}/k\ll |U|N^{-7/8-a}.
+     t_{xy}\le W(N^{-1}+l_x+l_y)N^{-7/8-\gamma+o(1)}.
 $$
-Indeed the normalized Gram matrix has identity diagonal blocks
-and the sum of products of squared row-block norms over rows
-and second blocks is $2k$ at each first block. The same proof
-allows rational row weights after clearing denominators.
+Assume also that at any vertex, rows using its block with a
+given direction have total weight $\le W N^{-3/2+o(1)}$.
+This contradicts the choice of sequence.
+
+Indeed choose $0<\epsilon<\gamma-\rho$. Peel vertices with
+remaining incident weight below
+$A_x=W N^{-\epsilon}(N^{-1}+l_x)$ and delete their rows.
+At most $\sum_x A_x=o(W)$ weight is lost. For the remaining
+nonempty set $U$, clear weights with a common multiplier $Q$
+and take copies. At each surviving vertex independently,
+select $k_x\asymp Q A_x$ disjoint pairs of rows with independent
+blocks, possible greedily by the direction bound, increasing
+$Q$ if needed. Each row copy is selected at most a bounded
+number of times. Scaling as in S §2 gives
+$$
+             \dim \pi_U(\ker J_H)
+        \ll Q\sum_{x\ne y}\frac{t_{xy}}{k_x k_y}
+                         \sum_i a_{ix}a_{iy},
+$$
+where $a_{ix}$ is the squared norm of the scaled row block,
+$\sum_x a_{ix}=1$ and $\sum_i a_{ix}=2k_x$. Divide the
+$N^{-1}+l_x$ term by $k_x$, sum over $i,x$ first and use
+symmetry on the $l_y$ term. This bounds the dimension by
+$|U|N^{-7/8-\gamma+\epsilon+o(1)}$, as required.
 
 ## 2. Two critical ranges
 
@@ -107,11 +116,27 @@ $$
         t-a\le15/8+\gamma,\qquad t-\mu\le1+2\gamma+\lambda.
 $$
 The chosen records have at most $N^{t-a+o(1)}$ bases by
-the sum of original degrees. Thus we can invoke the
-[dense bases argument](dense-bases-rank.md) with
-$\theta=1/128$ since $2\gamma+\lambda=3/400<1/128$.
-The relative saving $1/16-7/128=1/128$ exceeds $\rho$,
-giving the contradiction.
+the sum of original degrees. We apply (1) of the
+[dense bases argument](dense-bases-rank.md). Its §3 gives
+pinned energy at most $N^{61/16+\gamma+o(1)}$ since
+the number $B$ of bases is at most $N^{15/8+\gamma+o(1)}$.
+Only the base count enters the proof of that pinned bound.
+The exponent of the bound there for absolutely irreducible
+sextics increases by $(726/761)\gamma$, the other costs
+by at most $\gamma$. This direct use of §3 allows $\gamma$
+above the range of its final corollary. The same energy
+bound covers $B^2$ since $\gamma<1/16$.
+
+Here $t\ge23/8-\gamma-\lambda$ and
+$\mu\ge15/8-\gamma-\lambda$, so the record count dominates
+$N(N+L)$ by a power. The set $U$ returned has size at least
+$N^{a+o(1)}$, where $a\ge1-2\gamma-\lambda$. Thus the upper
+exponent of the dimension divided by $|U|$ is at most
+$$
+     61/16+\gamma-2\min(t-1,\mu)-a
+       \le -15/16+5\gamma+3\lambda<-7/8-\rho .
+$$
+This contradicts the choice of sequence.
 
 We are left with $a<t-15/8-\gamma$. Every side among
 the retained triangles has the bound
@@ -169,17 +194,10 @@ is $O(N)$ by S §1, since fixing one other vertex determines
 at most one circumcenter along the given line. All rows
 are nonzero by S and annihilate the motions.
 
-Use the variable thresholds and pair counts of S §2 with
-$N^{t-\epsilon-1}+D_xN^{-\epsilon}$ in place of its vertex
-threshold, where $0<\epsilon<\gamma-\rho$. Their sum
-is $N^{t-\epsilon+o(1)}=o(W)$, and each dominates the
-one-direction bound. After clearing weights, the first term
-of $t_{xy}$ divided by the threshold at $y$ costs at most
-$N^{-7/8-\gamma+\epsilon}$ per surviving vertex in the
-off-diagonal sum. Divide the $D_x$ term by the threshold
-at $x$ and the $D_y$ term by that at $y$, each costing
-$O(N^{-7/8-\gamma+\epsilon})$ per vertex exactly as in S.
-This gives the contradiction in both cases.
+Take $l_x=D_x N^{-t}$. Their sum is at most $N^{o(1)}$.
+Since $t\ge11/4-\lambda$, the direction bound $O(N)$ is
+also sufficient. The weighted observation in §1 gives the
+contradiction for either construction.
 
 ## 3. Comparing triangles with marked positions
 
@@ -198,10 +216,10 @@ $$
 Here $m_R,d_{xR}$ count triangles in $\mathcal F$ at radius
 $R$, and at both vertex $x$ and radius $R$, respectively.
 Order the three positions in each triangle once and for all.
-For vertices $x,y$ put
+Write $D_x=\sum_R d_{xR}$. For vertices $x,y$ put
 $$
       b_{xy}=\sum_R d_{xR}d_{yR}\le N^{2+s+o(1)},\qquad
-      \sum_y b_{xy}\le N^{2+\mu+o(1)} .                         \tag{5}
+      \sum_y b_{xy}\le D_x N^{\mu+o(1)} .                         \tag{5}
 $$
 Indeed $\sum_R d_{xR}\le N^2$ and $\sum_y d_{yR}=3m_R$.
 
@@ -220,7 +238,8 @@ $h$ we impose the following conditions.
   since $\sum_y d_{yR}=3m_R$.
 * For a given value of $v_i$, its actual partner in $A$ has
   at most $N^{w+o(1)}$ possible values, where
-  $w=7/8+q+\gamma$.
+  $w=7/8+\gamma$. If the actual vertex of this position is
+  $x_i$, require also $d_{x_iR}\ge d_{v_iR}$.
 * With
   $$
            K=\sum_{i=1}^h(\mu-z_i),                         \tag{6}
@@ -241,34 +260,45 @@ Ordered pairs meeting at a vertex are negligible in (7).
 For a fixed first record at most $3N$ second triangles meet
 it by the two-circle rule. Call the disjoint pairs comparisons.
 
+For any two distinct marked positions $i,j$ we have $z_i+z_j\le\mu$.
+Indeed, for fixed $R,\sigma$ the actual vertices at these
+positions have at most $N^{2\mu-z_i-z_j+o(1)}$ possible ordered
+pairs by their lower degree bounds. Each pair allows at most
+two triangles. Multiply by $N^{t-\mu+K+o(1)}$ groups and
+compare with the number of records. Thus $K\ge\mu$ for
+$h=2$ and $K\ge3\mu/2$ for $h=3$, by adding the three
+pair inequalities in the latter case.
+
 If $h=3$, for each fixed $\sigma$ all triangles in its records
 lie on a set of at most $N^{w+o(1)}$ points by taking the
 union of the three allowed vertex sets. There are at most
-$N^3$ choices of $\sigma$. By the [harmonic energy bound](../harmonic-threshold.md)
-with $\beta=43097/8747$, the exponent in (7) satisfies
+$N^3$ choices of $\sigma$. Use the [shorter harmonic energy
+bound](../harmonic-threshold.md#5-a-shorter-route-to-a-slightly-weaker-exponent),
+with $\beta=6-1035/968=4773/968$. The exponent in (7) satisfies
 $$
-          59/8-q+4u-3\gamma
-          \le t+\mu+3(\mu-s)\le t+\mu+K\le 3+w\beta .
+          59/8-q+5u/2=t+5\mu/2\le t+\mu+K\le 3+w\beta .
 $$
 This is impossible, since
 $$
-    (1+\beta)q-4u+(\beta+3)\gamma
-    \le (1+\beta)\lambda+(3\beta-3)\gamma
-    <(7/8)(5-\beta).
+    q-5u/2+\beta\gamma
+    \le 5\lambda/2+\beta\gamma <(7/8)(5-\beta).
 $$
 
-For $h<3$, on a comparison $(A,A',\sigma)$ take the maximum
-$b_{xy}$ over the unmarked positions $x$ of $A$ and $y$ of
-$A'$. If at least half the comparisons satisfy
+For $h<3$, if at least half the comparisons $(A,A',\sigma)$
+satisfy
 $$
-                b_{xy}\le N^{t+\mu-15/8-\gamma}              \tag{8}
+              b_{xy}\le (D_x+D_y)N^{\mu-7/8-\gamma}         \tag{8}
 $$
-for every such cross pair, keep those comparisons and stop.
-Otherwise fix positions attaining a violation on a positive
-fraction of comparisons. Mark that position of $A$ with
-witness $y$. For a given $y$, by (5) at most
-$N^{2+15/8-t+\gamma+o(1)}=N^{w+o(1)}$ vertices $x$ can
-occur, as required.
+for every unmarked vertex $x$ of $A$ and unmarked vertex
+$y$ of $A'$, keep those comparisons and stop.
+Otherwise pick a violating pair in each bad comparison and
+orient the comparison so that $d_{xR}\ge d_{yR}$. Exchanging
+the two records is allowed and loses at most a factor two.
+Fix the two positions of $x,y$ on a positive fraction of the
+resulting comparisons. Mark the position of $x$ in $A$ with
+witness $y$. For fixed $y$, by (5) and the violation of (8)
+there are at most $N^{7/8+\gamma+o(1)}=N^{w+o(1)}$ possibilities
+for $x$, since $D_y>0$.
 
 Group the violations with these positions by the dyadic size
 of $d_{yR}$, retaining a class of $N^{t+\mu+K+o(1)}$ comparisons.
@@ -306,12 +336,12 @@ and all its marked vertices prescribed, so the two-circle
 bound gives at most two choices when $h=2$. Use (4) otherwise.
 
 Write $\nu=15/16+\gamma/2$. In each case $M_h/D\le N^{-\nu}$
-for large $N$. Indeed by $K\ge h(\mu-s)$ the limiting lower
+for large $N$. Indeed by $K\ge\mu-s$ for $h=1$ and $K\ge\mu$ for $h=2$, the limiting lower
 bounds for the exponent of $D/M_h$ are respectively
 $$
-      1-q,\qquad 1-3q+2u-4\gamma,\qquad 1-5q+3u-6\gamma.
+      1-q,\qquad 1-q+2u-4\gamma,\qquad 1-q+2u-4\gamma.
 $$
-All are at least $1-5\lambda-10\gamma>\nu$.
+All are at least $1-2\lambda-4\gamma>\nu$.
 
 Use all ordered tuples of $r=4h+1$ comparisons in a common
 group with no repeated unmarked vertex. The preceding
@@ -348,16 +378,19 @@ ways the two blocks can appear together.
   $2b_{xy}$ choices of the two triangles. By (8) the fraction
   is at most
   $$
-     N^{t+\mu-15/8-\gamma+K-p+o(1)}=N^{-15/8-\gamma+o(1)}
+     (D_x+D_y)N^{\mu-7/8-\gamma+K-p+o(1)}
+     =(l_x+l_y)N^{-7/8-\gamma+o(1)}
   $$
-  after counting their possible common witnesses.
+  after counting their possible common witnesses, where
+  $l_x=D_x N^{-t}$ as in §2.
 * In different comparisons of the same tuple, the group
   estimate used in (9) costs $O(D^r N^{-2\nu+o(1)})$ tuples
   per group. This case is empty for $r=1$. The fraction is
   at most $N^{-2\nu+o(1)}$.
 
 Since $t-1\ge 2-2\gamma-\lambda>15/8+\gamma$ and
-$2\nu=15/8+\gamma$, §1 gives the required contradiction and proves (2).
+$2\nu=15/8+\gamma$, the weighted observation in §1 applies
+and proves (2).
 
 ## 5. From a local block to almost all vertices
 
@@ -383,6 +416,30 @@ a transcendence basis chosen from the coordinates of $V$ to
 one for $P$. The corresponding partial derivatives extend to
 the coordinate field in characteristic zero. Differentiating
 the equalities gives motions independent on $V$ as in S §3.
+
+## 6. Alternative with earlier incidence estimates
+
+The same argument proves (1) with
+$$
+     c=1/320,\quad\delta=\eta=1/10000,\quad
+     \gamma=1/300,\quad\lambda=1/1200,\quad\rho=1/310
+$$
+without using the harmonic bound. For §3 take $\beta=169/34$
+from [the center sweep estimate](../many-radii.md#1-why-the-six-vertex-energy-must-be-large)
+and Cauchy over pivots. Then
+$5\lambda/2+\beta\gamma<(7/8)(5-\beta)$ still holds.
+For §2 use [dense bases §4](dense-bases-rank.md#4-a-version-without-the-harmonic-incidence-bound)
+with exponent $2095/544+\gamma$ in place of $61/16+\gamma$.
+Indeed its count of available quadruples is now at most
+$N^{175/68+\gamma+o(1)}$, and each incidence term has exponent
+at most one in the quadruple count. The other costs there
+increase by at most $N^{\gamma+o(1)}$ as well, including
+the count $O(NB)$ on large curves. The new exponent also
+covers $B^2$. The final inequality of the dense case becomes
+$$
+                  -489/544+5\gamma+3\lambda<-7/8-\rho .
+$$
+All other strict margins hold with these constants.
 
 **Disclosure.** Developed by OpenAI Codex (GPT-6) and its agents
 under Fahd Afwallah's direction. External review is pending.
